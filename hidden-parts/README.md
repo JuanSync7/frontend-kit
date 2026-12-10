@@ -97,6 +97,7 @@ case in the code), then the id, name and description. A part made for no one sce
 | `lane` | Floor lane | queue, lane, path, pipeline, stream, inbound, waiting line, traffic, route | 2 × 0.44 × 0.02 | floor | – | top top | – | – |
 | `parcel` | Parcel | request, message, job, packet, task, payload, item, event, order, call, ticket, command | 0.26 × 0.242 × 0.302 | any | – | – | carried whole | body |
 | `barrier-gate` | Barrier gate | gate, barrier, admission, auth, access control, rate limit, budget check, firewall, policy check, approval, checkpoint, deny, block, interceptor, hook | 0.202 × 0.28 × 0.52 | floor | west, east | – | boom (turnX) | boom |
+| `lane-stop` | Pop-up lane stop | brakes, brake, lane stop, pop-up stop, halt, emergency stop, refuse, fail closed, wedge barrier, stop before it runs | 0.44 × 0.56 × 0.08 | any | – | – | plate (turnZ) | plate |
 | `conveyor` | Belt conveyor | conveyor, pipeline, assembly line, workflow, stages, process, flow, steps, delivery | 2.26 × 0.49 × 0.621 | floor | – | top belt, bay over | slats (moveX) | – |
 | `task-station` | Task station | task, step, stage, worker, agent, transform, tool, function, processing, job runner | 0.34 × 0.63 × 0.482 | top | – | – | – | – |
 | `cube` | Workpiece, square | work item, artifact, output, unit of work, typed data, square input, product | 0.15 × 0.15 × 0.15 | any | – | – | carried whole | body |

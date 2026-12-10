@@ -207,6 +207,70 @@
       "from": "2026-12-09-garmr"
     },
     {
+      "id": "lane-stop",
+      "name": "Pop-up lane stop",
+      "depicts": "A pop-up stop set into a parcel lane, 44 cm along it: two low steel cheeks and a 40 cm plate with chevrons, hinged at its far end, that a ram tilts up to stop the next thing before it passes",
+      "labels": [
+        "brakes",
+        "brake",
+        "lane stop",
+        "pop-up stop",
+        "halt",
+        "emergency stop",
+        "refuse",
+        "fail closed",
+        "wedge barrier",
+        "stop before it runs"
+      ],
+      "category": "flow",
+      "size": [
+        0.44,
+        0.56,
+        0.08
+      ],
+      "box": [
+        -0.22,
+        0,
+        -0.28,
+        0.22,
+        0.08,
+        0.28
+      ],
+      "foot": [
+        -0.22,
+        -0.28,
+        0.22,
+        0.28
+      ],
+      "stands": "any",
+      "front": "z",
+      "params": {
+        "width": {
+          "default": 0.56,
+          "min": 0.3,
+          "max": 0.96,
+          "means": "across the lane (z), metres"
+        }
+      },
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "plate",
+          "motions": [
+            "turnZ"
+          ],
+          "means": "the plate: turnZ 0 lying flat in the lane, −0.95 tilted up across it"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "plate"
+      ],
+      "from": "2026-12-10-agentbrakes"
+    },
+    {
       "id": "conveyor",
       "name": "Belt conveyor",
       "depicts": "A 2.26 m belt on legs with side rails and slats; stations straddle it",
