@@ -2437,6 +2437,81 @@
       "from": "2026-11-21-trnrt"
     },
     {
+      "id": "tape-recorder",
+      "name": "Reel-to-reel tape recorder",
+      "depicts": "A floor-standing reel-to-reel recorder, 50 by 80 by 100 cm: two 30 cm reels on the +x face over a head block, a row of knobs and two level meters below, vents on its side; the reels turn",
+      "labels": [
+        "recording",
+        "tape recorder",
+        "replay",
+        "playback",
+        "tape",
+        "capture",
+        "recorded behaviour",
+        "fixture",
+        "snapshot",
+        "reel"
+      ],
+      "category": "machine",
+      "size": [
+        0.55,
+        0.8,
+        1
+      ],
+      "box": [
+        -0.25,
+        0,
+        -0.4,
+        0.3,
+        1,
+        0.4
+      ],
+      "foot": [
+        -0.25,
+        -0.4,
+        0.25,
+        0.4
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {
+        "jack": {
+          "at": [
+            0.25,
+            0.1,
+            -0.3
+          ],
+          "kind": "port",
+          "means": "a lead into the front, low on the left"
+        }
+      },
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "reel-a",
+          "motions": [
+            "turnX"
+          ],
+          "means": "the left reel, paying tape out: turnX"
+        },
+        {
+          "name": "reel-b",
+          "motions": [
+            "turnX"
+          ],
+          "means": "the right reel, taking tape up: turnX"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "reel-a",
+        "reel-b"
+      ],
+      "from": "2026-11-22-rust-anything"
+    },
+    {
       "id": "pallet",
       "name": "Pallet",
       "depicts": "A 1 by 0.9 m pallet: three runners under seven deck boards, 13 cm high",

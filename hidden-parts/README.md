@@ -129,6 +129,7 @@ case in the code), then the id, name and description. A part made for no one sce
 | `test-socket` | Chip in a test socket | chip, silicon, tape-out, test socket, device under test, ASIC, bring-up, processor, die, evaluation board, CPU core | 0.24 × 0.18 × 0.048 | top | lead | – | lid (turnX); chip (moveY) | chip, lid |
 | `circuit-board` | Circuit board | circuit board, PCB, firmware, embedded, microcontroller, electronics, hardware, driver, signal path | 0.3 × 0.22 × 0.022 | top | header | – | traces (reveal) | traces |
 | `trainium-tray` | Trainium2 server tray | Trainium, Trainium2, trn2, AWS Trainium, NeuronCore, fused kernel, megakernel, tensor parallel, serving box, inference accelerator | 0.8 × 0.78 × 0.1 | top | uplink | – | kernel (moveY, moveZ) | kernel |
+| `tape-recorder` | Reel-to-reel tape recorder | recording, tape recorder, replay, playback, tape, capture, recorded behaviour, fixture, snapshot, reel | 0.55 × 0.8 × 1 | floor | jack | – | reel-a (turnX); reel-b (turnX) | reel-a, reel-b |
 | `pallet` | Pallet | pallet, shipping, delivery, logistics, release, batch, staging | 1 × 0.9 × 0.13 | floor | – | top top | – | – |
 | `crate` | Shipping crate | crate, package, shipment, release, deliverable, product, ship, deploy, artifact | 0.91 × 0.84 × 0.71 | any | – | – | – | – |
 <!-- catalogue:end -->
