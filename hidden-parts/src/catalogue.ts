@@ -98,7 +98,11 @@ function scoreOf(part: Part, word: string): number {
  *  scored by the sum of `scoreOf` over the words. */
 export function search(words: readonly string[]): { id: string; score: number; labels: readonly string[] }[] {
   const ws = words.map((w) => w.toLowerCase().trim()).filter(Boolean);
-  return PARTS.map((part) => ({ id: part.id, score: ws.reduce((s, w) => s + scoreOf(part, w), 0), labels: part.labels })) // prettier-ignore
+  return PARTS.map((part) => ({
+    id: part.id,
+    score: ws.reduce((s, w) => s + scoreOf(part, w), 0),
+    labels: part.labels,
+  })) // prettier-ignore
     .filter((r) => r.score > 0)
     .sort((a, b) => b.score - a.score || (a.id < b.id ? -1 : 1));
 }

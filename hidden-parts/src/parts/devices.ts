@@ -145,9 +145,29 @@ export const checkTerminal = definePart({
     const zz = z + 0.0005;
     k.moving('verdict', [0, 0, TD], () => {
       if (num(p, 'cross') >= 0.5) {
-        k.line([[-0.08, y0 + 0.03, zz], [0.08, y1 - 0.03, zz]], tier);
-        k.line([[-0.08, y1 - 0.03, zz], [0.08, y0 + 0.03, zz]], tier);
-      } else k.line([[-0.09, 0.22, zz], [-0.03, y0 + 0.03, zz], [0.1, y1 - 0.02, zz]], tier);
+        k.line(
+          [
+            [-0.08, y0 + 0.03, zz],
+            [0.08, y1 - 0.03, zz],
+          ],
+          tier,
+        );
+        k.line(
+          [
+            [-0.08, y1 - 0.03, zz],
+            [0.08, y0 + 0.03, zz],
+          ],
+          tier,
+        );
+      } else
+        k.line(
+          [
+            [-0.09, 0.22, zz],
+            [-0.03, y0 + 0.03, zz],
+            [0.1, y1 - 0.02, zz],
+          ],
+          tier,
+        );
     });
   },
 });
