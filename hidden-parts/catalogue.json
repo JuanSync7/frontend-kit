@@ -2872,6 +2872,71 @@
       "from": "2026-12-01-diderot"
     },
     {
+      "id": "chained-log",
+      "name": "Chained log",
+      "depicts": "A tamper-evident log on a 160 by 36 cm plinth: four ledger volumes in a row, each chained to the next by a pair of links, and a fifth volume hanging above the end of the row ready to be set down and chained on",
+      "labels": [
+        "chain",
+        "hash chain",
+        "audit log",
+        "tamper-evident",
+        "audit trail",
+        "chained log",
+        "immutable log",
+        "blockchain",
+        "record",
+        "verify",
+        "fingerprint"
+      ],
+      "category": "record",
+      "size": [
+        1.6,
+        0.36,
+        0.59
+      ],
+      "box": [
+        -0.8,
+        0,
+        -0.18,
+        0.8,
+        0.59,
+        0.18
+      ],
+      "foot": [
+        -0.8,
+        -0.18,
+        0.8,
+        0.18
+      ],
+      "stands": "any",
+      "front": "z",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "entry",
+          "motions": [
+            "moveY"
+          ],
+          "means": "the new volume: moveY 0 hangs above the end of the row, −0.25 set down on the plinth"
+        },
+        {
+          "name": "links",
+          "motions": [
+            "reveal"
+          ],
+          "means": "the pair of links that chain the new volume to the last"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "entry"
+      ],
+      "from": "2026-12-02-enterplace"
+    },
+    {
       "id": "pallet",
       "name": "Pallet",
       "depicts": "A 1 by 0.9 m pallet: three runners under seven deck boards, 13 cm high",

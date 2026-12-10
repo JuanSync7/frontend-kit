@@ -136,6 +136,7 @@ case in the code), then the id, name and description. A part made for no one sce
 | `citation-board` | Diff board with a citation cursor | citation, diff, hunk, line number, file and line, cited line, line range, review comment, pull request, changed lines | 0.4 × 0.8 × 1.13 | floor | – | – | cursor (moveY) | cursor |
 | `xray-scanner` | Baggage X-ray scanner | scanner, scan, security scan, x-ray, checkpoint, baggage, inspect, static analysis, security check, vulnerability scan | 1.4 × 0.6 × 1.01 | floor | – | – | tray (moveX) | tray |
 | `card-catalogue` | Card catalogue | memory, team memory, catalogue, card index, citation, retrieval, index, library, lookup, knowledge, Diderot | 0.501 × 0.72 × 1 | floor | – | – | drawer (moveX) | drawer |
+| `chained-log` | Chained log | chain, hash chain, audit log, tamper-evident, audit trail, chained log, immutable log, blockchain, record, verify, fingerprint | 1.6 × 0.36 × 0.59 | any | – | – | entry (moveY); links (reveal) | entry |
 | `pallet` | Pallet | pallet, shipping, delivery, logistics, release, batch, staging | 1 × 0.9 × 0.13 | floor | – | top top | – | – |
 | `crate` | Shipping crate | crate, package, shipment, release, deliverable, product, ship, deploy, artifact | 0.91 × 0.84 × 0.71 | any | – | – | – | – |
 <!-- catalogue:end -->
