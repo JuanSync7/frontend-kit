@@ -132,6 +132,7 @@ case in the code), then the id, name and description. A part made for no one sce
 | `tape-recorder` | Reel-to-reel tape recorder | recording, tape recorder, replay, playback, tape, capture, recorded behaviour, fixture, snapshot, reel | 0.55 × 0.8 × 1 | floor | jack | – | reel-a (turnX); reel-b (turnX) | reel-a, reel-b |
 | `skill-gauge` | Skill go/no-go gauge | skill, skill check, harness check, description limit, loads, go/no-go, limit gauge, static check, well formed, agent harness | 0.67 × 0.54 × 0.45 | top | lead | – | card (moveX) | card |
 | `stamp-press` | Bench stamp press | stamp, evidence stamp, provenance, verdict stamp, seal, sign-off, certified, real tool, proof, approval | 0.36 × 0.4 × 0.77 | any | – | – | ram (moveY) | ram |
+| `diagram-board` | Diagram layout board | diagram, architecture diagram, layout board, flowchart, system map, boxes and lines, clearance, named error, layout check, diagram as code | 0.4 × 1 × 1.5 | floor | – | – | gauge (moveY); links (reveal) | gauge |
 | `pallet` | Pallet | pallet, shipping, delivery, logistics, release, batch, staging | 1 × 0.9 × 0.13 | floor | – | top top | – | – |
 | `crate` | Shipping crate | crate, package, shipment, release, deliverable, product, ship, deploy, artifact | 0.91 × 0.84 × 0.71 | any | – | – | – | – |
 <!-- catalogue:end -->

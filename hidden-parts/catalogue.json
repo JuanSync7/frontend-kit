@@ -2636,6 +2636,70 @@
       "from": "2026-11-27-silicon-forge"
     },
     {
+      "id": "diagram-board",
+      "name": "Diagram layout board",
+      "depicts": "A standing layout board, 100 by 70 cm on two posts, 40 by 100 by 120 cm over its feet: three raised panels (boxes with a header), the lines between them, and a clearance gauge, a 14 cm plate that comes down into the gap between two panels",
+      "labels": [
+        "diagram",
+        "architecture diagram",
+        "layout board",
+        "flowchart",
+        "system map",
+        "boxes and lines",
+        "clearance",
+        "named error",
+        "layout check",
+        "diagram as code"
+      ],
+      "category": "machine",
+      "size": [
+        0.4,
+        1,
+        1.5
+      ],
+      "box": [
+        -0.2,
+        0,
+        -0.5,
+        0.2,
+        1.5,
+        0.5
+      ],
+      "foot": [
+        -0.2,
+        -0.5,
+        0.2,
+        0.5
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "gauge",
+          "motions": [
+            "moveY"
+          ],
+          "means": "the clearance gauge: moveY 0 raised above the gap, −0.4 down in it"
+        },
+        {
+          "name": "links",
+          "motions": [
+            "reveal"
+          ],
+          "means": "the lines between the panels, drawn in as they are routed"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "gauge"
+      ],
+      "from": "2026-11-28-open-diagram"
+    },
+    {
       "id": "pallet",
       "name": "Pallet",
       "depicts": "A 1 by 0.9 m pallet: three runners under seven deck boards, 13 cm high",
