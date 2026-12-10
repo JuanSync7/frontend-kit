@@ -8,7 +8,7 @@ import { PARTS } from '../src/catalogue.ts';
 import { checkSpec } from '../src/coherence.ts';
 import { compositionIssues } from '../src/composition.ts';
 import { definePart } from '../src/part.ts';
-import { checkVariety, reuseOf } from '../src/variety.ts';
+import { checkVariety, originIssues, reuseOf } from '../src/variety.ts';
 import { search } from '../src/catalogue.ts';
 import { stem } from '../src/words.ts';
 import { garmr } from './fixtures/garmr.ts';
@@ -40,6 +40,8 @@ const good = {
 const part = (over) => definePart({ ...good, ...over });
 
 const partCases = [
+  // A footprint whose centre is not the part's origin: a scene placing it by `at` would stand it 4 cm off.
+  ['foot', { box: (p) => [-0.2, 0, -0.2, 0.28, p.h + 0.02, 0.2], foot: () => [-0.2, -0.2, 0.28, 0.2] }],
   ['name', { id: 'Fixture_Box' }],
   ['name', { category: 'gadget' }],
   ['label', { labels: ['box', 'box'] }],
@@ -163,6 +165,8 @@ const specCases = [
   ['concept', (s) => void ((inst(s, 'ledger-desk').role = 'host'), (s.concepts[3].parts = ['ledger-store', 'ledger']), (s.source += ' at a desk'), (s.signature = { part: 'ledger-desk', noun: 'desk' }))], // prettier-ignore
   ['motion', (s) => void (s.motion.tracks = s.motion.tracks.filter((t) => t.channel === 'reveal'))],
   ['hot', (s) => void (s.motion.tracks = s.motion.tracks.filter((t) => t.mover !== 'budget.hold'))],
+  // Reuse reaches back to the first radar day: garmr, not marked its run's origin, reuses only the table.
+  ['reuse', (s) => void delete s.origin],
 ];
 
 let failed = 0;
@@ -207,6 +211,12 @@ try {
   clean('a good composition', compose({}));
   const compositions = [['compose', { floor: 0.2 }], ['compose', { floor: 0.7 }], ['compose', { quarters: { ...fine.quarters, left: 0 } }], ['compose', { card: 0.1 }], ['prominence', { signature: 0.002 }], ['prominence', { hot: 0.0005 }], ['prominence', { hotPhone: 30 }]]; // prettier-ignore
   compositions.forEach(([code, over], i) => expect(`composition case ${i} (${code})`, code, compose(over)));
+  // One finding gives every number at once: a card too small also prints the floor, each quarter and the hot pixels.
+  const all = compose({ card: 0.1 }).find((f) => f.includes('every number at rest'));
+  if (!all || !['floor 0.300', 'left 0.30', 'card 0.100', 'signature 0.0500', '500 whole px'].every((x) => all.includes(x))) {
+    failed++;
+    console.log(`  MISSED every number at once on a compose finding: got ${all ?? 'no such line'}`);
+  }
   // A spec of the wrong shape gives findings, never a crash: every field left out, each given the wrong type,
   // then 400 seeded random breaks anywhere in garmr. Every finding carries its code.
   const coded = (label, run) => {
@@ -251,6 +261,7 @@ try {
   const own = part({ id: 'own-box', from: '2026-12-11-own' });
   PARTS.push(own);
   const ownScene = scene((s) => {
+    delete s.origin;
     s.id = '2026-12-11-own';
     s.day = '2026-12-11';
     for (const id of ['queue-1', 'queue-2', 'provider']) inst(s, id).part = 'own-box';
@@ -263,6 +274,7 @@ try {
   const later = part({ id: 'later-box', from: '2026-12-20-later' });
   PARTS.push(later);
   const laterScene = scene((s) => {
+    delete s.origin;
     s.id = '2026-12-11-own';
     s.day = '2026-12-11';
     for (const p of s.parts) if (!['queue-1', 'queue-2', 'provider', 'budget'].includes(p.id)) p.part = 'later-box';
@@ -270,6 +282,16 @@ try {
     for (const p of s.parts) if (p.part === 'later-box') delete p.params;
   });
   expect('scene drawn from parts of a later scene (reuse)', 'reuse', checkSpec(laterScene));
+  // An origin that places a part first drawn for another dated scene was not drawn first; two origins in one
+  // run are one too many; garmr alone is the origin of its run.
+  const otherDay = part({ id: 'other-box', from: '2026-12-01-other' });
+  PARTS.push(otherDay);
+  const borrowed = scene((s) => void ((inst(s, 'provider').part = 'other-box'), delete inst(s, 'provider').params));
+  expect('an origin that places a part of another scene (reuse)', 'reuse', checkSpec(borrowed));
+  PARTS.pop();
+  const second = scene((s) => void ((s.id = '2026-12-10-garmr'), (s.day = '2026-12-10')));
+  expect('two origins in one run (reuse)', 'reuse', originIssues([garmr, second]));
+  clean('one origin in a run (reuse)', originIssues([garmr, scene((s) => void ((s.id = '2026-12-10-garmr'), (s.day = '2026-12-10'), delete s.origin))])); // prettier-ignore
   if (reuseOf(garmr).reused.join() !== 'table') {
     failed++;
     console.log(`  MISSED garmr's reuse: expected [table], got [${reuseOf(garmr).reused.join(', ')}]`);
@@ -286,6 +308,10 @@ try {
   if (!sigFound.some((f) => f.startsWith('[variety] the signature'))) {
     failed++;
     console.log(`  MISSED a signature a recent day placed (variety): got ${sigFound.join(' | ') || 'nothing'}`);
+  }
+  if (!sigFound.some((f) => f.startsWith('[variety]   2026-12-09-garmr: signature budget-column'))) {
+    failed++;
+    console.log(`  MISSED the recent days' parts and signatures on a variety finding: got ${sigFound.join(' | ')}`);
   }
   clean('the first scene (variety)', checkVariety(garmr, []));
   const week = Array.from({ length: 7 }, (_, i) => day({ parts: [garmr.parts[0]] }, `2026-12-1${i}`));
@@ -307,7 +333,7 @@ try {
       failed++;
       console.log(`  MISSED search '${w}': expected ${id}`);
     }
-  total = partCases.length + specCases.length + 4 + 2 + words.length + 1 + 3 + compositions.length + r2.length;
+  total = partCases.length + specCases.length + 4 + 2 + 4 + words.length + 1 + 3 + compositions.length + r2.length;
 } catch (e) {
   console.error(`hidden-parts selftest: could not build the fixtures: ${e instanceof Error ? e.stack : e}`);
   console.log('hidden-parts selftest: exit 2 CANNOT: the fixtures could not be built');

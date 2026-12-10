@@ -12,6 +12,8 @@ const SHOWN: [number, number] = [0, 4.6];
 export const garmr: Spec = {
   id: '2026-12-09-garmr',
   day: '2026-12-09',
+  // The run's origin: drawn first, before any other scene had a part to reuse (Spec.origin, R-SC-6).
+  origin: true,
   source: 'repo: Garmr, an LLM gateway that reserves a request’s worst-case cost against a budget, then settles it',
   concepts: [
     { concept: 'request queue', why: 'requests wait their turn at the gateway', parts: ['lane', 'queue-1', 'queue-2', 'request'] }, // prettier-ignore

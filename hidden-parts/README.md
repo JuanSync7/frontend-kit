@@ -65,15 +65,19 @@ figure audit freezes, and an estimate of how much of the card changes, which mus
 `auditMotion` by `motionMargin`), `hot` (one piece, the one the motion moves, nothing else in the signal),
 `signature` (from `varietyFrom` on: the part that shows the source's own distinctive thing, named with the
 noun the source uses and the part's labels hold) and `reuse` (a scene reuses at least two parts first drawn
-for earlier scenes: dated earlier, or the library's), `compose` (at rest the parts stand over `floorFill` of
+for earlier scenes: dated earlier, or the library's; the run's one origin, `origin: true`, the scene drawn
+before any other, is exempt while it places no part first drawn for another dated scene, and `originIssues`
+fails a run with two), `compose` (at rest the parts stand over `floorFill` of
 the floor and over at least `quarterMin` of each quarter of it, and cover at least `cardFill` of the card)
 and `prominence` (the signature covers at least `signatureMin` of the card, the hot piece at least `hotMin`
-with `hotPhoneMin` whole pixels on the `phoneCard` px phone card). `compositionOf` gives the numbers. A
+with `hotPhoneMin` whole pixels on the `phoneCard` px phone card). `compositionOf` gives the numbers, and with
+any `compose` or `prominence` finding one more line gives all of them at once (`compositionLine`). A
 motion of reveals only is a `motion` finding too. The numbers are in `src/limits.ts`.
 
 `checkVariety(spec, scenes)` holds a series: code `variety` when the scene shares more than `varietyMax` of
 its parts (Jaccard, by catalogue id) with one of the last `varietyWindow` earlier scenes, or its signature
-part was already used by one of them. `screenChange` is the motion estimate on its own.
+part was already used by one of them; with either, it lists what each of those scenes placed and its
+signature (`recentListing`), to pick against. `screenChange` is the motion estimate on its own.
 
 A part's audit also fails a port more than `portTopMax` above its footing on a part that stands on a top,
 so the lead can run down to the surface it stands on; and it places each part at the centre of a 2.6 m floor,
@@ -156,16 +160,19 @@ Pieces drawn inside parts, not placed on their own: `legs`, `padlock`, `drawerFr
    or a named piece or mover. A piece that can be hot is drawn `toneOf(o, piece)`. Inside
    `k.moving(name, pivot, …)` draw about the pivot ((0, 0, 0) is the pivot), and never open a `k.object`
    there: the mover is already its own object, and a nested one places the part a second time.
-3. Add it to `PARTS` in `src/catalogue.ts`, then `npm run part:done`: it writes the catalogue and runs the
-   check. The check draws it alone at its default, least and largest params and fails a box that is not its
-   real size, then places it on a floor as a scene would.
+3. Add it to `PARTS` in `src/catalogue.ts`, then `npm run part:done`: it formats the source as the site does
+   (Prettier 3.8.3 at 120 columns) and fails a file over the site's 200 lines of code, writes the catalogue and
+   runs the check. The check draws it alone at its default, least and largest params and fails a box that is
+   not its real size or a foot whose centre is not the origin, then places it on a floor as a scene would.
+4. Commit only the package: `git add hidden-parts`, never `git add -A` (a `node_modules` link in a worktree is
+   not matched by the ignore pattern `node_modules/` and would be committed).
 
 ## Working on it
 
 ```sh
 npm run build
-npm run check     # types, the catalogue in step with the code, every part's audit, the selftest
-npm run part:done # after adding or changing a part: writes the catalogue, then runs the check
+npm run check     # types, formatting and length, the catalogue in step with the code, every part's audit, the selftest
+npm run part:done # after adding or changing a part: formats, writes the catalogue, then runs the check
 ```
 
 `npm run selftest` proves each check still catches what it is for: a broken part or scene for each code,

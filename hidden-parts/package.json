@@ -16,15 +16,17 @@
   "sideEffects": false,
   "scripts": {
     "build": "esbuild src/index.ts --bundle --format=esm --outfile=dist/index.js && tsc -p .",
-    "check": "tsc -p . --noEmit --emitDeclarationOnly false && tsx scripts/catalogue.mjs --check && tsx scripts/check.mjs && tsx scripts/selftest.mjs",
-    "part:done": "tsx scripts/catalogue.mjs && npm run check",
+    "check": "tsc -p . --noEmit --emitDeclarationOnly false && tsx scripts/format.mjs --check && tsx scripts/catalogue.mjs --check && tsx scripts/check.mjs && tsx scripts/selftest.mjs",
+    "part:done": "tsx scripts/format.mjs && tsx scripts/catalogue.mjs && npm run check",
     "selftest": "tsx scripts/selftest.mjs",
+    "format": "tsx scripts/format.mjs",
     "catalogue": "tsx scripts/catalogue.mjs",
     "search": "tsx scripts/search.mjs",
     "prepublishOnly": "npm run build && npm run check"
   },
   "devDependencies": {
     "esbuild": "^0.24.0",
+    "prettier": "3.8.3",
     "tsx": "^4.19.0",
     "typescript": "~5.5.3"
   }
