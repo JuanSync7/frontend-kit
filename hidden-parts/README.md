@@ -134,6 +134,7 @@ case in the code), then the id, name and description. A part made for no one sce
 | `stamp-press` | Bench stamp press | stamp, evidence stamp, provenance, verdict stamp, seal, sign-off, certified, real tool, proof, approval | 0.36 × 0.4 × 0.77 | any | – | – | ram (moveY) | ram |
 | `diagram-board` | Diagram layout board | diagram, architecture diagram, layout board, flowchart, system map, boxes and lines, clearance, named error, layout check, diagram as code | 0.4 × 1 × 1.5 | floor | – | – | gauge (moveY); links (reveal) | gauge |
 | `citation-board` | Diff board with a citation cursor | citation, diff, hunk, line number, file and line, cited line, line range, review comment, pull request, changed lines | 0.4 × 0.8 × 1.13 | floor | – | – | cursor (moveY) | cursor |
+| `xray-scanner` | Baggage X-ray scanner | scanner, scan, security scan, x-ray, checkpoint, baggage, inspect, static analysis, security check, vulnerability scan | 1.4 × 0.6 × 1.01 | floor | – | – | tray (moveX) | tray |
 | `pallet` | Pallet | pallet, shipping, delivery, logistics, release, batch, staging | 1 × 0.9 × 0.13 | floor | – | top top | – | – |
 | `crate` | Shipping crate | crate, package, shipment, release, deliverable, product, ship, deploy, artifact | 0.91 × 0.84 × 0.71 | any | – | – | – | – |
 <!-- catalogue:end -->

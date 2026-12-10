@@ -2757,6 +2757,63 @@
       "from": "2026-11-29-briefcheck"
     },
     {
+      "id": "xray-scanner",
+      "name": "Baggage X-ray scanner",
+      "depicts": "A checkpoint baggage scanner, 140 by 60 by 98 cm: a cabinet with a belt, a roller table at each end, a lead-curtained tunnel hood open at both ends with a beacon on top, and a 40 cm tray that rides the belt into the tunnel",
+      "labels": [
+        "scanner",
+        "scan",
+        "security scan",
+        "x-ray",
+        "checkpoint",
+        "baggage",
+        "inspect",
+        "static analysis",
+        "security check",
+        "vulnerability scan"
+      ],
+      "category": "machine",
+      "size": [
+        1.4,
+        0.6,
+        1.01
+      ],
+      "box": [
+        -0.7,
+        0,
+        -0.3,
+        0.7,
+        1.01,
+        0.3
+      ],
+      "foot": [
+        -0.7,
+        -0.3,
+        0.7,
+        0.3
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "tray",
+          "motions": [
+            "moveX"
+          ],
+          "means": "the tray: moveX 0 waits on the infeed table, −0.5 in the tunnel, −1.0 out at the far end"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "tray"
+      ],
+      "from": "2026-11-30-safe-anything"
+    },
+    {
       "id": "pallet",
       "name": "Pallet",
       "depicts": "A 1 by 0.9 m pallet: three runners under seven deck boards, 13 cm high",
