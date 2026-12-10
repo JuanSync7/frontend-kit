@@ -13,7 +13,8 @@ import { search } from '../src/catalogue.ts';
 import { stem } from '../src/words.ts';
 import { garmr } from './fixtures/garmr.ts';
 
-/** A good part: a box on the floor with a port, a top, a lid that turns and may be hot. */
+/** A good part: a box on the floor with a port, a top, a lid that turns, and a tag on the lid that turns with it
+ *  and may be hot: a small accent on the object, never the lid itself. */
 const good = {
   id: 'fixture-box',
   name: 'Fixture box',
@@ -24,20 +25,53 @@ const good = {
   front: 'any',
   from: '2026-12-10-fixture',
   params: { h: { default: 0.4, min: 0.3, max: 0.5, means: 'height, metres' } },
-  box: (p) => [-0.2, 0, -0.2, 0.2, p.h + 0.02, 0.2],
+  box: (p) => [-0.2, 0, -0.2, 0.2, p.h + 0.025, 0.2],
   foot: () => [-0.2, -0.2, 0.2, 0.2],
   anchors: () => ({ port: { at: [-0.2, 0.1, 0], kind: 'port', means: 'a lead' } }),
   tops: (p) => ({ top: { y: p.h + 0.02, area: [-0.2, -0.2, 0.2, 0.2] } }),
-  movers: (p) => [{ name: 'lid', pivot: [0, p.h, 0], motions: ['turnX'], means: 'the lid' }],
-  hot: ['lid'],
+  movers: (p) => [
+    { name: 'lid', pivot: [0, p.h, 0], motions: ['turnX'], means: 'the lid' },
+    { name: 'tag', pivot: [0, p.h, 0], motions: ['turnX'], means: 'the tag on the lid' },
+  ],
+  hot: ['tag'],
   build(k, p, o) {
     k.object('body', () => k.box(-0.2, 0, -0.2, 0.2, p.h, 0.2));
-    k.moving('lid', [0, p.h, 0], () =>
-      k.box(-0.2, 0, -0.2, 0.2, 0.02, 0.2, { tier: o.hot === 'lid' ? 'hot' : 'edge' }),
-    );
+    k.moving('lid', [0, p.h, 0], () => k.box(-0.2, 0, -0.2, 0.2, 0.02, 0.2));
+    k.moving('tag', [0, p.h, 0], () => tag(k, o.hot === 'tag' ? 'hot' : 'edge'));
   },
 };
+/** The tag on the lid: a small card with a line written on it, a hair (1 mm) proud of it. */
+function tag(k, tier, line = 0.025) {
+  k.box(-0.06, 0.02, -0.04, 0.06, 0.024, 0.04, { tier });
+  k.line([[-0.04, line, 0], [0.04, line, 0]], tier === 'hot' ? 'hot' : 'soft'); // prettier-ignore
+}
 const part = (over) => definePart({ ...good, ...over });
+/** The box and its lid, drawn plain; `rest` draws what else the case needs. */
+const plain = (k, p) => {
+  k.object('body', () => k.box(-0.2, 0, -0.2, 0.2, p.h, 0.2));
+  k.moving('lid', [0, p.h, 0], () => k.box(-0.2, 0, -0.2, 0.2, 0.02, 0.2));
+};
+const drawer = (more) => (p) => [...good.movers(p), ...more.map((name) => ({ name, pivot: [0, 0, 0], motions: ['moveX'], means: name }))]; // prettier-ignore
+const HOT = { fill: 'signal', tier: 'hot' };
+
+/** The file in the drawer (the knowledge card's sheet): a drawer that slides and a thin file standing in it, its
+ *  lines written a hair proud: the hot piece, drawn the same hot or not but for its tier. */
+const fileInDrawer = part({
+  hot: ['file'],
+  movers: drawer(['drawer', 'file']),
+  build(k, p, o) {
+    good.build(k, p, { hot: null });
+    k.moving('drawer', [0, 0, 0], () => {
+      k.box(-0.15, 0.05, -0.15, 0.18, 0.06, 0.15);
+      k.box(0.18, 0.05, -0.15, 0.2, 0.15, 0.15);
+    });
+    const tier = o.hot === 'file' ? 'hot' : 'soft';
+    k.moving('file', [0, 0, 0], () => {
+      k.box(-0.004, 0.06, -0.08, 0.004, 0.2, 0.08, { tier: o.hot === 'file' ? 'hot' : 'edge' });
+      for (let r = 0; r < 4; r++) k.line([[0.005, 0.18 - r * 0.025, -0.06], [0.005, 0.18 - r * 0.025, 0.06]], tier); // prettier-ignore
+    });
+  },
+});
 
 const partCases = [
   // A footprint whose centre is not the part's origin: a scene placing it by `at` would stand it 4 cm off.
@@ -85,9 +119,8 @@ const partCases = [
     {
       build: (k, p, o) => {
         k.object('body', () => k.box(-0.2, 0, -0.2, 0.2, p.h, 0.2));
-        k.moving('lid', [0, p.h, 0], () =>
-          k.object('lid-plate', () => k.box(-0.2, 0, -0.2, 0.2, 0.02, 0.2, { tier: o.hot === 'lid' ? 'hot' : 'edge' })),
-        );
+        k.moving('lid', [0, p.h, 0], () => k.object('lid-plate', () => k.box(-0.2, 0, -0.2, 0.2, 0.02, 0.2)));
+        k.moving('tag', [0, p.h, 0], () => tag(k, o.hot === 'tag' ? 'hot' : 'edge'));
       },
     },
   ],
@@ -100,7 +133,8 @@ const partCases = [
       tops: (p) => ({ top: { y: p.h + 0.02, area: [-1.4, -0.2, 1.4, 0.2] } }),
       build: (k, p, o) => {
         k.object('body', () => k.box(-1.4, 0, -0.2, 1.4, p.h, 0.2));
-        k.moving('lid', [0, p.h, 0], () => k.box(-1.4, 0, -0.2, 1.4, 0.02, 0.2, { tier: o.hot === 'lid' ? 'hot' : 'edge' })); // prettier-ignore
+        k.moving('lid', [0, p.h, 0], () => k.box(-1.4, 0, -0.2, 1.4, 0.02, 0.2));
+        k.moving('tag', [0, p.h, 0], () => tag(k, o.hot === 'tag' ? 'hot' : 'edge'));
       },
     },
   ],
@@ -113,6 +147,20 @@ const partCases = [
       },
     },
   ],
+  // The hot thing is a small accent on the object, and the hot tone changes colour, never shape (the owner, 10
+  // December 2026). Caught: the lid made hot (a slab on the box's top); the whole box made hot; a drawer whose
+  // front is filled with the signal over its handle; a front made its own piece, laid on its drawer; a hot that
+  // adds a line, and one that drops one; a tag filled with the signal undeclared; a tag declared a plain solid
+  // with a line on it; a tag whose line lies on its face, not proud of it.
+  ['hot-shape', { hot: ['lid'], build: (k, p, o) => (k.object('body', () => k.box(-0.2, 0, -0.2, 0.2, p.h, 0.2)), k.moving('lid', [0, p.h, 0], () => k.box(-0.2, 0, -0.2, 0.2, 0.02, 0.2, { tier: o.hot === 'lid' ? 'hot' : 'edge' })), k.moving('tag', [0, p.h, 0], () => tag(k, 'edge'))) }], // prettier-ignore
+  ['hot-shape', { hot: ['body'], build: (k, p, o) => (k.object('body', () => k.box(-0.2, 0, -0.2, 0.2, p.h, 0.2, { tier: o.hot === 'body' ? 'hot' : 'edge' })), k.moving('lid', [0, p.h, 0], () => k.box(-0.2, 0, -0.2, 0.2, 0.02, 0.2)), k.moving('tag', [0, p.h, 0], () => tag(k, 'edge'))) }], // prettier-ignore
+  ['hot-shape', { hot: ['drawer'], movers: drawer(['drawer']), build: (k, p, o) => (good.build(k, p, { hot: null }), k.moving('drawer', [0, 0, 0], () => (k.box(-0.15, 0.05, -0.15, 0.18, 0.15, 0.15), k.box(0.18, 0.05, -0.15, 0.2, 0.15, 0.15, o.hot === 'drawer' ? HOT : {}), k.line([[0.201, 0.1, -0.05], [0.201, 0.1, 0.05]], 'soft')))) }], // prettier-ignore
+  ['hot-shape', { hot: ['front'], movers: drawer(['drawer', 'front']), build: (k, p, o) => (good.build(k, p, { hot: null }), k.moving('drawer', [0, 0, 0], () => k.box(-0.15, 0.05, -0.15, 0.18, 0.15, 0.15)), k.moving('front', [0, 0, 0], () => k.box(0.18, 0.05, -0.15, 0.2, 0.15, 0.15, { tier: o.hot === 'front' ? 'hot' : 'edge' }))) }], // prettier-ignore
+  ['hot-shape', { build: (k, p, o) => (good.build(k, p, o), o.hot === 'tag' && k.moving('tag', [0, p.h, 0], () => k.line([[-0.04, 0.025, 0.02], [0.04, 0.025, 0.02]], 'hot'))) }], // prettier-ignore
+  ['hot-shape', { build: (k, p, o) => (plain(k, p), k.moving('tag', [0, p.h, 0], () => (k.box(-0.06, 0.02, -0.04, 0.06, 0.024, 0.04, { tier: o.hot === 'tag' ? 'hot' : 'edge' }), o.hot !== 'tag' && k.line([[-0.04, 0.025, 0], [0.04, 0.025, 0]], 'soft')))) }], // prettier-ignore
+  ['hot-shape', { build: (k, p, o) => (plain(k, p), k.moving('tag', [0, p.h, 0], () => k.box(-0.06, 0.02, -0.04, 0.06, 0.024, 0.04, o.hot === 'tag' ? HOT : {}))) }], // prettier-ignore
+  ['hot-shape', { hotFill: { tag: 'solid' }, build: (k, p, o) => (plain(k, p), k.moving('tag', [0, p.h, 0], () => (k.box(-0.06, 0.02, -0.04, 0.06, 0.024, 0.04, o.hot === 'tag' ? HOT : {}), k.line([[-0.04, 0.025, 0], [0.04, 0.025, 0]], o.hot === 'tag' ? 'hot' : 'soft')))) }], // prettier-ignore
+  ['hot-shape', { build: (k, p, o) => (plain(k, p), k.moving('tag', [0, p.h, 0], () => tag(k, o.hot === 'tag' ? 'hot' : 'edge', 0.024))) }], // prettier-ignore
 ];
 
 /** garmr with one change: `edit` gets a deep copy to break. */
@@ -164,7 +212,7 @@ const specCases = [
   ['concept', (s) => void ((inst(s, 'ledger-store').role = 'host'), (s.concepts[3].parts = ['ledger-desk', 'ledger']))], // prettier-ignore
   ['concept', (s) => void ((inst(s, 'ledger-desk').role = 'host'), (s.concepts[3].parts = ['ledger-store', 'ledger']), (s.source += ' at a desk'), (s.signature = { part: 'ledger-desk', noun: 'desk' }))], // prettier-ignore
   ['motion', (s) => void (s.motion.tracks = s.motion.tracks.filter((t) => t.channel === 'reveal'))],
-  ['hot', (s) => void (s.motion.tracks = s.motion.tracks.filter((t) => t.mover !== 'budget.hold'))],
+  ['hot', (s) => void (s.motion.tracks = s.motion.tracks.filter((t) => t.mover !== 'budget.tag'))],
   // Reuse reaches back to the first radar day: garmr, not marked its run's origin, reuses only the table.
   ['reuse', (s) => void delete s.origin],
 ];
@@ -187,6 +235,7 @@ const clean = (label, findings) => {
 let [total, shapes] = [0, 0];
 try {
   clean('part fixture-box', auditPart(part({})));
+  clean('a file in a drawer (hot-shape)', auditPart(fileInDrawer));
   clean('scene garmr', checkSpec(garmr));
   partCases.forEach(([code, over], i) => expect(`part case ${i} (${code})`, code, auditPart(part(over))));
   expect('catalogue with a twice-used id', 'name', auditCatalogue([part({}), part({})]));
@@ -202,18 +251,18 @@ try {
     console.log(`  MISSED a reveal-only motion: got ${revealOnly.join(' | ') || 'nothing'}`);
   }
   // Each limit of the composition, at the edge of a good composition.
-  const fine = { floor: 0.3, quarters: { back: 0.3, right: 0.3, left: 0.3, front: 0.3 }, card: 0.2, signature: 0.05, hot: 0.01, hotPhone: 500 }; // prettier-ignore
+  const fine = { floor: 0.3, quarters: { back: 0.3, right: 0.3, left: 0.3, front: 0.3 }, card: 0.2, signature: 0.05, hotInk: 120 }; // prettier-ignore
   const compose = (over) => {
     const out = [];
     compositionIssues({ ...fine, ...over }, garmr, (c, m) => void out.push(`[${c}] ${m}`));
     return out;
   };
   clean('a good composition', compose({}));
-  const compositions = [['compose', { floor: 0.2 }], ['compose', { floor: 0.7 }], ['compose', { quarters: { ...fine.quarters, left: 0 } }], ['compose', { card: 0.1 }], ['prominence', { signature: 0.002 }], ['prominence', { hot: 0.0005 }], ['prominence', { hotPhone: 30 }]]; // prettier-ignore
+  const compositions = [['compose', { floor: 0.2 }], ['compose', { floor: 0.7 }], ['compose', { quarters: { ...fine.quarters, left: 0 } }], ['compose', { card: 0.1 }], ['prominence', { signature: 0.002 }], ['prominence', { hotInk: 30 }]]; // prettier-ignore
   compositions.forEach(([code, over], i) => expect(`composition case ${i} (${code})`, code, compose(over)));
   // One finding gives every number at once: a card too small also prints the floor, each quarter and the hot pixels.
   const all = compose({ card: 0.1 }).find((f) => f.includes('every number at rest'));
-  if (!all || !['floor 0.300', 'left 0.30', 'card 0.100', 'signature 0.0500', '500 whole px'].every((x) => all.includes(x))) {
+  if (!all || !['floor 0.300', 'left 0.30', 'card 0.100', 'signature 0.0500', 'hot ink 120 px'].every((x) => all.includes(x))) {
     failed++;
     console.log(`  MISSED every number at once on a compose finding: got ${all ?? 'no such line'}`);
   }
@@ -333,7 +382,7 @@ try {
       failed++;
       console.log(`  MISSED search '${w}': expected ${id}`);
     }
-  total = partCases.length + specCases.length + 4 + 2 + 4 + words.length + 1 + 3 + compositions.length + r2.length;
+  total = partCases.length + specCases.length + 5 + 2 + 4 + words.length + 1 + 3 + compositions.length + r2.length;
 } catch (e) {
   console.error(`hidden-parts selftest: could not build the fixtures: ${e instanceof Error ? e.stack : e}`);
   console.log('hidden-parts selftest: exit 2 CANNOT: the fixtures could not be built');

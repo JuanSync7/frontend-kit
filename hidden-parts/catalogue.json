@@ -73,7 +73,7 @@
     {
       "id": "parcel",
       "name": "Parcel",
-      "depicts": "A taped box with a label on its side, 26 by 24 by 30 cm",
+      "depicts": "A taped box with a label on its side, 26 by 24 by 30 cm; the label is what may be hot",
       "labels": [
         "request",
         "message",
@@ -121,7 +121,7 @@
         "moveZ"
       ],
       "hot": [
-        "body"
+        "label"
       ],
       "from": "2026-12-09-garmr"
     },
@@ -209,7 +209,7 @@
     {
       "id": "lane-stop",
       "name": "Pop-up lane stop",
-      "depicts": "A pop-up stop set into a parcel lane, 44 cm along it: two low steel cheeks and a 40 cm plate with chevrons, hinged at its far end, that a ram tilts up to stop the next thing before it passes",
+      "depicts": "A pop-up stop set into a parcel lane, 44 cm along it: two low steel cheeks and a 40 cm plate with a chevron band across it, hinged at its far end, that a ram tilts up to stop the next thing before it passes",
       "labels": [
         "brakes",
         "brake",
@@ -262,11 +262,18 @@
             "turnZ"
           ],
           "means": "the plate: turnZ 0 lying flat in the lane, −0.95 tilted up across it"
+        },
+        {
+          "name": "band",
+          "motions": [
+            "turnZ"
+          ],
+          "means": "the chevron band across the plate: tilts with it (the same turnZ)"
         }
       ],
       "carried": [],
       "hot": [
-        "plate"
+        "band"
       ],
       "from": "2026-12-10-agentbrakes"
     },
@@ -558,7 +565,7 @@
     {
       "id": "budget-column",
       "name": "Budget column",
-      "depicts": "A board with a scale up both sides, a column of what is spent, a hold that stands on it, and a cap stop above",
+      "depicts": "A board with a scale up both sides, a column of what is spent, a hold that stands on it with its tag on the scale level with its top, and a cap stop above",
       "labels": [
         "budget",
         "quota",
@@ -634,11 +641,18 @@
             "scaleY"
           ],
           "means": "the hold standing on what is spent: scaleY 0..1 of its full height"
+        },
+        {
+          "name": "tag",
+          "motions": [
+            "moveY"
+          ],
+          "means": "the hold’s tag at its top, beside it: moveY is the hold’s height (its full height times its scaleY)"
         }
       ],
       "carried": [],
       "hot": [
-        "hold"
+        "tag"
       ],
       "from": "2026-12-09-garmr"
     },
@@ -1037,6 +1051,7 @@
       ],
       "carried": [],
       "hot": [
+        "trace",
         "pen"
       ],
       "from": "visibility"
@@ -1717,7 +1732,7 @@
       "movers": [],
       "carried": [],
       "hot": [
-        "top"
+        "lights"
       ],
       "from": "platform"
     },
@@ -2282,11 +2297,18 @@
             "moveY"
           ],
           "means": "the card: moveY 0 seated in the riser, up to 0.12 lifted out"
+        },
+        {
+          "name": "lights",
+          "motions": [
+            "moveY"
+          ],
+          "means": "the card’s status lights: move with it (the same moveY)"
         }
       ],
       "carried": [],
       "hot": [
-        "card"
+        "lights"
       ],
       "from": "library"
     },
@@ -2361,8 +2383,7 @@
       ],
       "carried": [],
       "hot": [
-        "chip",
-        "lid"
+        "chip"
       ],
       "from": "library"
     },
@@ -2518,7 +2539,7 @@
       ],
       "category": "machine",
       "size": [
-        0.55,
+        0.555,
         0.8,
         1
       ],
@@ -2526,7 +2547,7 @@
         -0.25,
         0,
         -0.4,
-        0.3,
+        0.305,
         1,
         0.4
       ],
@@ -2566,12 +2587,26 @@
             "turnX"
           ],
           "means": "the right reel, taking tape up: turnX"
+        },
+        {
+          "name": "tape-a",
+          "motions": [
+            "turnX"
+          ],
+          "means": "the tape wound on the left reel: turns with it (the same turnX)"
+        },
+        {
+          "name": "tape-b",
+          "motions": [
+            "turnX"
+          ],
+          "means": "the tape wound on the right reel: turns with it (the same turnX)"
         }
       ],
       "carried": [],
       "hot": [
-        "reel-a",
-        "reel-b"
+        "tape-a",
+        "tape-b"
       ],
       "from": "2026-11-22-rust-anything"
     },
@@ -2634,18 +2669,25 @@
             "moveX"
           ],
           "means": "the skill’s card: moveX 0 rests in front of the wall, −0.435 is through the slot"
+        },
+        {
+          "name": "label",
+          "motions": [
+            "moveX"
+          ],
+          "means": "the description label on the card’s face: moves with the card (the same moveX)"
         }
       ],
       "carried": [],
       "hot": [
-        "card"
+        "label"
       ],
       "from": "2026-11-23-skillevaluator"
     },
     {
       "id": "npu-chassis",
       "name": "Accelerator chassis",
-      "depicts": "A bench inference-accelerator chassis, 44 by 30 by 55 cm: four matrix-unit sleds in a row on its face (+z) with a handle each, a fan strip and a status panel under them, vents on top; the first sled draws out 18 cm",
+      "depicts": "A bench inference-accelerator chassis, 44 by 30 by 55 cm: four matrix-unit sleds in a row on its face (+z) with a handle each, a fan strip and a status panel under them, vents on top; the first sled draws out 18 cm, the die on its top",
       "labels": [
         "NPU",
         "accelerator",
@@ -2691,11 +2733,18 @@
             "moveZ"
           ],
           "means": "the first matrix-unit sled: moveZ 0 seated, 0.18 drawn out of its slot"
+        },
+        {
+          "name": "die",
+          "motions": [
+            "moveZ"
+          ],
+          "means": "the matrix unit’s die on the sled’s top, its array of cells: moves with the sled (the same moveZ)"
         }
       ],
       "carried": [],
       "hot": [
-        "unit"
+        "die"
       ],
       "from": "2026-12-05-tesseract-npu"
     },
@@ -2747,12 +2796,19 @@
           "motions": [
             "moveX"
           ],
-          "means": "the tray with its card: moveX 0 at the left hatch, 0.8 at the right hatch"
+          "means": "the tray: moveX 0 at the left hatch, 0.8 at the right hatch"
+        },
+        {
+          "name": "card",
+          "motions": [
+            "moveX"
+          ],
+          "means": "the card on the tray: moves with it (the same moveX)"
         }
       ],
       "carried": [],
       "hot": [
-        "tray"
+        "card"
       ],
       "from": "2026-12-07-skill-transplant"
     },
@@ -2816,7 +2872,7 @@
     {
       "id": "stamp-press",
       "name": "Bench stamp press",
-      "depicts": "A bench press for an evidence stamp, 36 by 40 by 77 cm: a base with a 30 by 24 cm result card on it, a column with an arm, a lever with a ball, and a ram carrying a 20 cm stamp head that comes down onto the card",
+      "depicts": "A bench press for an evidence stamp, 36 by 40 by 77 cm: a base with a 30 by 24 cm result card on it, a column with an arm, a lever with a ball, and a ram carrying a 20 cm stamp head that comes down onto the card and leaves its seal",
       "labels": [
         "stamp",
         "evidence stamp",
@@ -2862,11 +2918,18 @@
             "moveY"
           ],
           "means": "the ram with its stamp head: moveY 0 raised, −0.18 down on the card"
+        },
+        {
+          "name": "seal",
+          "motions": [
+            "reveal"
+          ],
+          "means": "the seal the stamp leaves on the card: drawn in when the head comes down"
         }
       ],
       "carried": [],
       "hot": [
-        "ram"
+        "seal"
       ],
       "from": "2026-11-27-silicon-forge"
     },
@@ -2937,7 +3000,7 @@
     {
       "id": "citation-board",
       "name": "Diff board with a citation cursor",
-      "depicts": "A standing board, 76 by 72 cm on two posts, ruled with numbered lines, two raised bands for the changed hunks, and a 72 cm cursor bar that slides down the lines to the cited one",
+      "depicts": "A standing board, 76 by 72 cm on two posts, ruled with numbered lines, two raised bands for the changed hunks, and a 24 cm cursor that slides down the line numbers to the cited one",
       "labels": [
         "citation",
         "diff",
@@ -2994,7 +3057,7 @@
     {
       "id": "xray-scanner",
       "name": "Baggage X-ray scanner",
-      "depicts": "A checkpoint baggage scanner, 140 by 60 by 98 cm: a cabinet with a belt, a roller table at each end, a lead-curtained tunnel hood open at both ends with a beacon on top, and a 40 cm tray that rides the belt into the tunnel",
+      "depicts": "A checkpoint baggage scanner, 140 by 60 by 98 cm: a cabinet with a belt, a roller table at each end, a lead-curtained tunnel hood open at both ends with a beacon on top, and a 40 cm tray with a bag in it that rides the belt into the tunnel",
       "labels": [
         "scanner",
         "scan",
@@ -3040,18 +3103,25 @@
             "moveX"
           ],
           "means": "the tray: moveX 0 waits on the infeed table, −0.5 in the tunnel, −1.0 out at the far end"
+        },
+        {
+          "name": "bag",
+          "motions": [
+            "moveX"
+          ],
+          "means": "the bag in the tray, what is scanned: moves with it (the same moveX)"
         }
       ],
       "carried": [],
       "hot": [
-        "tray"
+        "bag"
       ],
       "from": "2026-11-30-safe-anything"
     },
     {
       "id": "card-catalogue",
       "name": "Card catalogue",
-      "depicts": "A library card catalogue, 50 by 72 by 100 cm: ten small drawers in two columns of five, each with its label holder and pull, one drawer drawn out 30 cm on its rails with its index cards standing in it",
+      "depicts": "A library card catalogue, 50 by 72 by 100 cm: ten small drawers in two columns of five, each with its label holder and pull, one drawer drawn out 30 cm on its rails with its index cards standing in it, the cited one raised out of it",
       "labels": [
         "memory",
         "team memory",
@@ -3098,18 +3168,26 @@
             "moveX"
           ],
           "means": "the drawer drawn out: moveX 0 shut, 0.3 out on its rails"
+        },
+        {
+          "name": "card",
+          "motions": [
+            "moveX",
+            "moveY"
+          ],
+          "means": "the cited card, last in the drawer: moveX as the drawer (0..0.3), moveY 0..0.1 raised out of it once the drawer is out"
         }
       ],
       "carried": [],
       "hot": [
-        "drawer"
+        "card"
       ],
       "from": "2026-12-01-diderot"
     },
     {
       "id": "chained-log",
       "name": "Chained log",
-      "depicts": "A tamper-evident log on a 160 by 36 cm plinth: four ledger volumes in a row, each chained to the next by a pair of links, and a fifth volume hanging above the end of the row ready to be set down and chained on",
+      "depicts": "A tamper-evident log on a 160 by 36 cm plinth: four ledger volumes in a row, each chained to the next by a pair of links, and a fifth volume, its seal on its face, hanging above the end of the row ready to be set down and chained on",
       "labels": [
         "chain",
         "hash chain",
@@ -3163,18 +3241,25 @@
             "reveal"
           ],
           "means": "the pair of links that chain the new volume to the last"
+        },
+        {
+          "name": "seal",
+          "motions": [
+            "moveY"
+          ],
+          "means": "the new volume’s seal, its fingerprint, on its face: moves with it (the same moveY)"
         }
       ],
       "carried": [],
       "hot": [
-        "entry"
+        "seal"
       ],
       "from": "2026-12-02-enterplace"
     },
     {
       "id": "nail-fixture",
       "name": "Clamshell nail-bed fixture",
-      "depicts": "A clamshell bed-of-nails test fixture, 52 by 60 by 29 cm: a base with a plate of sprung pins, a board with a chip lying on them, two hinge posts at the back, and a 44 by 54 cm lid that swings down onto the board",
+      "depicts": "A clamshell bed-of-nails test fixture, 52 by 60 by 29 cm: a base with a plate of sprung pins, a board with a 14 cm chip lying on them, the planted fault, two hinge posts at the back, and a 44 by 54 cm lid that swings down onto the board",
       "labels": [
         "mutation",
         "mutation gate",
@@ -3220,11 +3305,18 @@
             "turnZ"
           ],
           "means": "the lid: turnZ 0 closed on the board, 1.3 swung open on its hinge"
+        },
+        {
+          "name": "fault",
+          "motions": [
+            "moveY"
+          ],
+          "means": "the planted fault, a chip on the board: moveY 0 seated, up to 0.02 lifted as it is set in"
         }
       ],
       "carried": [],
       "hot": [
-        "lid"
+        "fault"
       ],
       "from": "2026-12-04-ai4fpv"
     },

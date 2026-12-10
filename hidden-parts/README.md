@@ -69,8 +69,9 @@ for earlier scenes: dated earlier, or the library's; the run's one origin, `orig
 before any other, is exempt while it places no part first drawn for another dated scene, and `originIssues`
 fails a run with two), `compose` (at rest the parts stand over `floorFill` of
 the floor and over at least `quarterMin` of each quarter of it, and cover at least `cardFill` of the card)
-and `prominence` (the signature covers at least `signatureMin` of the card, the hot piece at least `hotMin`
-with `hotPhoneMin` whole pixels on the `phoneCard` px phone card). `compositionOf` gives the numbers, and with
+and `prominence` (the signature covers at least `signatureMin` of the card, and the hot piece's lines run at
+least `hotInkMin` px on the `phoneCard` px phone card: the hot thing is a small accent drawn in the hot tier, so
+its lines are what the eye lands on). `compositionOf` gives the numbers, and with
 any `compose` or `prominence` finding one more line gives all of them at once (`compositionLine`). A
 motion of reveals only is a `motion` finding too. The numbers are in `src/limits.ts`.
 
@@ -84,6 +85,16 @@ so the lead can run down to the surface it stands on; and it places each part at
 turned 0 and 90 degrees, as a scene does: `place` when a mark lands anywhere but where its drawing alone lands
 moved there (a `k.object` nested in a `k.moving` places the part twice), `frame` when it leaves the frame.
 
+The hot thing is a small accent on or in an object, never the object or one of its faces: a file in a drawer,
+a padlock on a door, a needle, a plotted line, a token on a belt (the owner, 10 December 2026). Code
+`hot-shape` (`src/hotshape.ts`) draws each hot piece with the pen's calls written down, hot and not, and fails
+a part whose calls differ but for tier and fill, that recolours anything but the piece, whose piece keeps marks
+in their tone (it is more than its accent), that fills a plate with the signal on a piece it does not declare
+a plain solid (`hotFill: { piece: 'solid' }`, no line on it, at most `tokenArea`), whose accent is larger than
+`tokenArea` and `accentShare` of the part (`accentLineShare` for lines only), that lies against another
+solid's face over more than `faceCover` of it (a drawer front, a lid, a plate), or whose line lies on a face
+instead of a hair proud of it.
+
 ## The parts
 
 Generated from the code by `npm run catalogue` (and in `catalogue.json`); never edit the table by hand.
@@ -95,21 +106,21 @@ case in the code), then the id, name and description. A part made for no one sce
 | id | Name | Labels (what it can stand for) | Size w × d × h (m) | Stands on | Anchors | Holds | Movers | May be hot |
 |---|---|---|---|---|---|---|---|---|
 | `lane` | Floor lane | queue, lane, path, pipeline, stream, inbound, waiting line, traffic, route | 2 × 0.44 × 0.02 | floor | – | top top | – | – |
-| `parcel` | Parcel | request, message, job, packet, task, payload, item, event, order, call, ticket, command | 0.26 × 0.242 × 0.302 | any | – | – | carried whole | body |
+| `parcel` | Parcel | request, message, job, packet, task, payload, item, event, order, call, ticket, command | 0.26 × 0.242 × 0.302 | any | – | – | carried whole | label |
 | `barrier-gate` | Barrier gate | gate, barrier, admission, auth, access control, rate limit, budget check, firewall, policy check, approval, checkpoint, deny, block, interceptor, hook | 0.202 × 0.28 × 0.52 | floor | west, east | – | boom (turnX) | boom |
-| `lane-stop` | Pop-up lane stop | brakes, brake, lane stop, pop-up stop, halt, emergency stop, refuse, fail closed, wedge barrier, stop before it runs | 0.44 × 0.56 × 0.08 | any | – | – | plate (turnZ) | plate |
+| `lane-stop` | Pop-up lane stop | brakes, brake, lane stop, pop-up stop, halt, emergency stop, refuse, fail closed, wedge barrier, stop before it runs | 0.44 × 0.56 × 0.08 | any | – | – | plate (turnZ); band (turnZ) | band |
 | `conveyor` | Belt conveyor | conveyor, pipeline, assembly line, workflow, stages, process, flow, steps, delivery | 2.26 × 0.49 × 0.621 | floor | – | top belt, bay over | slats (moveX) | – |
 | `task-station` | Task station | task, step, stage, worker, agent, transform, tool, function, processing, job runner | 0.34 × 0.63 × 0.482 | top | – | – | – | – |
 | `cube` | Workpiece, square | work item, artifact, output, unit of work, typed data, square input, product | 0.15 × 0.15 × 0.15 | any | – | – | carried whole | body |
 | `puck` | Workpiece, round | work item, artifact, output, unit of work, typed data, round output, token | 0.16 × 0.16 × 0.13 | any | – | – | carried whole | body |
 | `floor-duct` | Floor trunking | trunking, cable duct, wiring, network, distribution, backbone, link, rollout | 0.7 × 0.1 × 0.035 | floor | – | – | – | – |
-| `budget-column` | Budget column | budget, quota, cap, limit, spend, reservation, hold, allowance, capacity, credit, threshold | 0.8 × 0.5 × 1.62 | floor | port | – | hold (scaleY) | hold |
+| `budget-column` | Budget column | budget, quota, cap, limit, spend, reservation, hold, allowance, capacity, credit, threshold | 0.8 × 0.5 × 1.62 | floor | port | – | hold (scaleY); tag (moveY) | tag |
 | `ledger-book` | Ledger | ledger, log, journal, audit trail, record, accounting, history, append-only, usage records, receipt, transcript | 0.52 × 0.5 × 0.04 | top | – | – | entry (reveal) | entry |
 | `lectern` | Lectern with clipboard | requirement, spec, brief, customer ask, instructions, prompt, plan, source of truth, contract, instruction file, readme, documentation | 0.33 × 0.4 × 1.04 | floor | clip | – | – | – |
 | `ratchet-wheel` | Ratchet and pawl | ratchet, pawl, one-way lock, typed rule, enforce, guardrail, ratchet level, no going back, escapement | 0.24 × 0.56 × 0.64 | floor | – | – | wheel (turnX); pawl (turnX) | pawl |
 | `pigeonhole-sorter` | Pigeonhole sorter | pigeonholes, mail sorter, sorting, routing, inbox, event log, scoped events, partition, buckets, triage | 0.33 × 0.8 × 0.9 | floor | – | – | slip (moveX) | slip |
 | `analogue-meter` | Analogue meter | meter, measurement, gauge, benchmark, metric, reading, score, evaluation, test result, cost | 0.321 × 0.188 × 0.27 | top | term-a, term-b | – | needle (turnZ) | needle |
-| `chart-recorder` | Chart recorder | chart, plot, time series, forecast, analytics, monitoring, usage, telemetry, trend, dashboard | 0.942 × 0.88 × 0.26 | top | – | – | trace (reveal); gantry (moveX); pen (moveX, moveZ) | pen |
+| `chart-recorder` | Chart recorder | chart, plot, time series, forecast, analytics, monitoring, usage, telemetry, trend, dashboard | 0.942 × 0.88 × 0.26 | top | – | – | trace (reveal); gantry (moveX); pen (moveX, moveZ) | trace, pen |
 | `reference-standard` | Reference calibrator | reference, golden model, simulator, oracle, ground truth, calibration, standard, judge, bit-exact | 0.43 × 0.51 × 0.18 | top | hi, lo | – | readout (reveal) | readout |
 | `table` | Table | table, desk, workspace, counter, surface, station, workplace | 0.64 × 0.64 × 0.72 | floor | – | top top, bay under | – | – |
 | `workbench` | Test bench | bench, test bench, lab bench, workbench, testing, experiment, evaluation, harness | 2.04 × 0.74 × 1.12 | floor | – | top top | – | – |
@@ -120,7 +131,7 @@ case in the code), then the id, name and description. A part made for no one sce
 | `locked-cabinet` | Locked cabinet | private, locked, secure, confidential, customer data, isolation, tenant, permissions, secret | 0.6 × 0.5 × 0.76 | floor | – | – | – | lock |
 | `policy-cabinet` | Policy cabinet | policy, managed settings, admin, governance, config, compliance, IT, control, rules | 0.76 × 0.68 × 1.842 | floor | – | – | – | lock |
 | `service-box` | Service box | provider, upstream, model API, backend, service, endpoint, vendor, server, destination | 0.301 × 0.361 × 0.4 | floor | – | – | – | – |
-| `gateway-appliance` | Gateway appliance | gateway, router, proxy, broker, API gateway, load balancer, hub, single entry point, control plane | 0.44 × 0.501 × 0.82 | floor | in-1, in-2, in-3, out-1, out-2 | – | – | top |
+| `gateway-appliance` | Gateway appliance | gateway, router, proxy, broker, API gateway, load balancer, hub, single entry point, control plane | 0.44 × 0.501 × 0.82 | floor | in-1, in-2, in-3, out-1, out-2 | – | – | lights |
 | `server-rack` | Server rack | cloud, server rack, data centre, hosted model, compute, infrastructure, backend, hosting | 0.55 × 0.772 × 1.82 | floor | gland | – | – | – |
 | `blade-rack` | Blade rack | compute cluster, blade servers, HPC, jobs, workload, batch compute, farm, GPUs, scheduler | 0.9 × 0.66 × 1.9 | floor | foot | – | – | – |
 | `heatsink-module` | Module on a board | module, model, reranker, chip, accelerator, component, board, inference, plugin | 0.42 × 0.27 × 0.13 | top | lead-a, lead-b | – | – | – |
@@ -130,22 +141,22 @@ case in the code), then the id, name and description. A part made for no one sce
 | `mouse` | Mouse | mouse, pointer, click, user input | 0.08 × 0.05 × 0.03 | top | – | – | – | – |
 | `laptop` | Laptop | laptop, user, team, client, developer, consumer, caller, customer | 0.33 × 0.36 × 0.265 | top | port | – | – | – |
 | `check-terminal` | Terminal with a verdict | test run, CI, verdict, pass, test result, green build, lint, assertion, test runner, checks | 0.4 × 0.342 × 0.36 | top | – | – | output (reveal); verdict (reveal) | verdict |
-| `fpga-card` | FPGA accelerator card | FPGA, FPGA card, accelerator card, NPU, PCIe card, hardware, inference card, gateware, bitstream, board | 0.32 × 0.06 × 0.155 | top | power | – | card (moveY) | card |
-| `test-socket` | Chip in a test socket | chip, silicon, tape-out, test socket, device under test, ASIC, bring-up, processor, die, evaluation board, CPU core | 0.24 × 0.18 × 0.048 | top | lead | – | lid (turnX); chip (moveY) | chip, lid |
+| `fpga-card` | FPGA accelerator card | FPGA, FPGA card, accelerator card, NPU, PCIe card, hardware, inference card, gateware, bitstream, board | 0.32 × 0.06 × 0.155 | top | power | – | card (moveY); lights (moveY) | lights |
+| `test-socket` | Chip in a test socket | chip, silicon, tape-out, test socket, device under test, ASIC, bring-up, processor, die, evaluation board, CPU core | 0.24 × 0.18 × 0.048 | top | lead | – | lid (turnX); chip (moveY) | chip |
 | `circuit-board` | Circuit board | circuit board, PCB, firmware, embedded, microcontroller, electronics, hardware, driver, signal path | 0.3 × 0.22 × 0.022 | top | header | – | traces (reveal) | traces |
 | `trainium-tray` | Trainium2 server tray | Trainium, Trainium2, trn2, AWS Trainium, NeuronCore, fused kernel, megakernel, tensor parallel, serving box, inference accelerator | 0.8 × 0.78 × 0.1 | top | uplink | – | kernel (moveY, moveZ) | kernel |
-| `tape-recorder` | Reel-to-reel tape recorder | recording, tape recorder, replay, playback, tape, capture, recorded behaviour, fixture, snapshot, reel | 0.55 × 0.8 × 1 | floor | jack | – | reel-a (turnX); reel-b (turnX) | reel-a, reel-b |
-| `skill-gauge` | Skill go/no-go gauge | skill, skill check, harness check, description limit, loads, go/no-go, limit gauge, static check, well formed, agent harness | 0.67 × 0.54 × 0.45 | top | lead | – | card (moveX) | card |
-| `npu-chassis` | Accelerator chassis | NPU, accelerator, matrix unit, inference engine, compute unit, hardware design, chassis, systolic array, tensor engine, LLM hardware | 0.44 × 0.55 × 0.3 | any | – | – | unit (moveZ) | unit |
-| `glove-box` | Glove box | quarantine, clean room, glove box, sandbox, untrusted, foreign code, isolation, transplant, airlock, wall between | 1.204 × 0.672 × 0.702 | top | – | – | tray (moveX) | tray |
+| `tape-recorder` | Reel-to-reel tape recorder | recording, tape recorder, replay, playback, tape, capture, recorded behaviour, fixture, snapshot, reel | 0.555 × 0.8 × 1 | floor | jack | – | reel-a (turnX); reel-b (turnX); tape-a (turnX); tape-b (turnX) | tape-a, tape-b |
+| `skill-gauge` | Skill go/no-go gauge | skill, skill check, harness check, description limit, loads, go/no-go, limit gauge, static check, well formed, agent harness | 0.67 × 0.54 × 0.45 | top | lead | – | card (moveX); label (moveX) | label |
+| `npu-chassis` | Accelerator chassis | NPU, accelerator, matrix unit, inference engine, compute unit, hardware design, chassis, systolic array, tensor engine, LLM hardware | 0.44 × 0.55 × 0.3 | any | – | – | unit (moveZ); die (moveZ) | die |
+| `glove-box` | Glove box | quarantine, clean room, glove box, sandbox, untrusted, foreign code, isolation, transplant, airlock, wall between | 1.204 × 0.672 × 0.702 | top | – | – | tray (moveX); card (moveX) | card |
 | `page-forme` | Imposing stone with a forme | second edition, rewrite, reprint, replace the clause, supersede, press, page, new edition, errata, edit in place | 0.9 × 0.7 × 0.88 | floor | – | – | clause (moveY) | clause |
-| `stamp-press` | Bench stamp press | stamp, evidence stamp, provenance, verdict stamp, seal, sign-off, certified, real tool, proof, approval | 0.36 × 0.4 × 0.77 | any | – | – | ram (moveY) | ram |
+| `stamp-press` | Bench stamp press | stamp, evidence stamp, provenance, verdict stamp, seal, sign-off, certified, real tool, proof, approval | 0.36 × 0.4 × 0.77 | any | – | – | ram (moveY); seal (reveal) | seal |
 | `diagram-board` | Diagram layout board | diagram, architecture diagram, layout board, flowchart, system map, boxes and lines, clearance, named error, layout check, diagram as code | 0.4 × 1 × 1.5 | floor | – | – | gauge (moveY); links (reveal) | gauge |
 | `citation-board` | Diff board with a citation cursor | citation, diff, hunk, line number, file and line, cited line, line range, review comment, pull request, changed lines | 0.4 × 0.8 × 1.13 | floor | – | – | cursor (moveY) | cursor |
-| `xray-scanner` | Baggage X-ray scanner | scanner, scan, security scan, x-ray, checkpoint, baggage, inspect, static analysis, security check, vulnerability scan | 1.4 × 0.6 × 1.01 | floor | – | – | tray (moveX) | tray |
-| `card-catalogue` | Card catalogue | memory, team memory, catalogue, card index, citation, retrieval, index, library, lookup, knowledge, Diderot | 0.501 × 0.72 × 1 | floor | – | – | drawer (moveX) | drawer |
-| `chained-log` | Chained log | chain, hash chain, audit log, tamper-evident, audit trail, chained log, immutable log, blockchain, record, verify, fingerprint | 1.6 × 0.36 × 0.59 | any | – | – | entry (moveY); links (reveal) | entry |
-| `nail-fixture` | Clamshell nail-bed fixture | mutation, mutation gate, planted bug, fault injection, bed of nails, assertion, test fixture, harness, catch, coverage | 0.521 × 0.6 × 0.225 | top | – | – | lid (turnZ) | lid |
+| `xray-scanner` | Baggage X-ray scanner | scanner, scan, security scan, x-ray, checkpoint, baggage, inspect, static analysis, security check, vulnerability scan | 1.4 × 0.6 × 1.01 | floor | – | – | tray (moveX); bag (moveX) | bag |
+| `card-catalogue` | Card catalogue | memory, team memory, catalogue, card index, citation, retrieval, index, library, lookup, knowledge, Diderot | 0.501 × 0.72 × 1 | floor | – | – | drawer (moveX); card (moveX, moveY) | card |
+| `chained-log` | Chained log | chain, hash chain, audit log, tamper-evident, audit trail, chained log, immutable log, blockchain, record, verify, fingerprint | 1.6 × 0.36 × 0.59 | any | – | – | entry (moveY); links (reveal); seal (moveY) | seal |
+| `nail-fixture` | Clamshell nail-bed fixture | mutation, mutation gate, planted bug, fault injection, bed of nails, assertion, test fixture, harness, catch, coverage | 0.521 × 0.6 × 0.225 | top | – | – | lid (turnZ); fault (moveY) | fault |
 | `pallet` | Pallet | pallet, shipping, delivery, logistics, release, batch, staging | 1 × 0.9 × 0.13 | floor | – | top top | – | – |
 | `crate` | Shipping crate | crate, package, shipment, release, deliverable, product, ship, deploy, artifact | 0.91 × 0.84 × 0.71 | any | – | – | – | – |
 <!-- catalogue:end -->
@@ -158,7 +169,9 @@ Pieces drawn inside parts, not placed on their own: `legs`, `padlock`, `drawerFr
 2. Draw the real object in a file under `src/parts/`, in its own frame (origin at its footprint's centre, y
    up, its detail on +x or +z), with `definePart`: id, name, what it depicts, at least four labels, category,
    box, foot, and its anchors, tops, bays, movers and hot pieces. Every call is inside `k.object('body', …)`
-   or a named piece or mover. A piece that can be hot is drawn `toneOf(o, piece)`. Inside
+   or a named piece or mover. A piece that can be hot is a small accent of its own (a file, a tag, a lamp, a
+   needle, a trace), drawn `toneOf(o, piece)` on its edges and its lines; where it rides a mover it is a mover
+   of its own with the same pivot, and a scene moves both. Inside
    `k.moving(name, pivot, …)` draw about the pivot ((0, 0, 0) is the pivot), and never open a `k.object`
    there: the mover is already its own object, and a nested one places the part a second time.
 3. Add it to `PARTS` in `src/catalogue.ts`, then `npm run part:done`: it formats the source as the site does
