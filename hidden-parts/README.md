@@ -1,0 +1,126 @@
+# Hidden parts
+
+A library of named, labelled parts for 3D isometric hidden-line drawings (one thin line, no shading, every
+hidden line left out), and the kernel that composes a scene from them and checks that it holds together.
+Each part is a real object at its real size in metres: a barrier gate, a ledger, a server rack, a filing
+cabinet. Each carries the words it is found by, where it stands, where cables plug in, what of it moves and
+which piece of it may be the one thing in the signal. It is the kit behind the small hidden-line scenes on
+[juansync.dev](https://juansync.dev).
+
+## Install
+
+```sh
+npm install @juansync7/hidden-parts
+```
+
+The package draws nothing by itself. It draws through a pen you hand it, whose calls match `Pen` (`object`,
+`at`, `moving`, `box`, `cyl`, `lathe`, `ball`, `torus`, `tube`, `slab`, `line`, `circle`, `rect`): a
+hidden-line drawing kernel, or `MeasurePen`, which measures instead of drawing. The checks run on
+`MeasurePen`, so they need no 3D library.
+
+## A scene from a spec
+
+```ts
+import { buildSpec, checkSpec, moveSpec, reuseOf, type Spec } from '@juansync7/hidden-parts';
+
+const spec: Spec = {
+  id: '2026-12-09-garmr', day: '2026-12-09', source: 'garmr, an LLM gateway that holds the most a request could cost',
+  floor: 2.6,
+  concepts: [{ concept: 'budget hold', why: 'it reserves the worst case first', parts: ['budget'] } /* 3 to 5 */],
+  parts: [
+    { id: 'budget', part: 'budget-column', at: [0.7, 0.65], means: 'a member’s budget under its cap' },
+    { id: 'desk', part: 'table', at: [2.1, 0.68], params: { h: 0.7 }, means: 'where the ledger is kept' },
+    { id: 'ledger', part: 'ledger-book', at: [2.1, 0.68], on: 'desk.top', means: 'the settled costs' },
+  ],
+  links: [{ name: 'to-ledger', from: 'gate.east', to: 'store.port', via: [[1.385, 0.1, 1.42] /* … */] }],
+  hot: 'budget.hold',
+  motion: { cycle: 5, says: 'the hold rises, the request passes, the hold shrinks to the real cost', tracks: [
+    { mover: 'budget.hold', channel: 'scaleY', keys: [[0, 0], [0.4, 1], [2.1, 1], [2.5, 0.3]], shown: [0, 4.6] },
+  ] },
+};
+
+checkSpec(spec);                    // [] when it holds together; else findings, each with a [code]
+buildSpec(pen, spec, { cable });    // draws it; your host draws the cables
+moveSpec(moving, spec, t, reveal);  // moves it to time t
+reuseOf(spec);                      // which parts it reused from the catalogue
+```
+
+A part is placed by the centre of its footprint (`at: [x, z]`), turned a quarter at a time (`yaw`), on the
+floor, `on` another part's top, or `in` another part's bay (under a desk). A cable runs from one part's
+anchor to another's through corners, each run along one axis. The scene has one hot thing and one motion:
+keyframed tracks, each driving one channel (`moveX`, `turnX`, `scaleY`, `reveal` …) of one mover.
+
+## What `checkSpec` holds
+
+Every finding starts with a code: `spec`, `concept` (3 to 5 concepts, every part standing for one), `place`
+(a part not in the catalogue, a host not listed first), `name`, `param`, `yaw`, `front` (its detail faces the
+view), `support` (it stands on the floor or on a top it fits, or in a bay it fits), `frame` (on the floor,
+under the frame's top, also in motion), `overlap` (no two parts in one place), `carried`, `link` (anchors
+that exist, runs along one axis, none through a still solid of a part), `motion` (movers and channels that exist, a change
+between the frames the figure audit freezes), `hot` (one piece, the one the motion moves, nothing else in
+the signal) and `reuse` (a scene reuses at least two parts drawn for other scenes). The numbers are in
+`src/limits.ts`.
+
+## The parts
+
+Generated from the code by `npm run catalogue` (and in `catalogue.json`); never edit the table by hand.
+Find parts for a concept with `npm run search -- <words>`.
+
+<!-- catalogue:start -->
+| id | Name | Labels (what it can stand for) | Size w × d × h (m) | Stands on | Anchors | Holds | Movers | May be hot |
+|---|---|---|---|---|---|---|---|---|
+| `lane` | Floor lane | queue, lane, path, pipeline, stream, inbound, waiting line, traffic, route | 2 × 0.44 × 0.02 | floor | – | top top | – | – |
+| `parcel` | Parcel | request, message, job, packet, task, payload, item, event, order, call | 0.26 × 0.242 × 0.302 | any | – | – | carried whole | body |
+| `barrier-gate` | Barrier gate | gate, barrier, admission, auth, access control, rate limit, budget check, firewall, policy check, approval, checkpoint | 0.202 × 0.28 × 0.52 | floor | west, east | – | boom (turnX) | boom |
+| `conveyor` | Belt conveyor | conveyor, pipeline, assembly line, workflow, stages, process, flow, steps, delivery | 2.26 × 0.49 × 0.621 | floor | – | top belt, bay over | slats (moveX) | – |
+| `task-station` | Task station | task, step, stage, worker, agent, transform, tool, function, processing, job runner | 0.34 × 0.63 × 0.482 | top | – | – | – | – |
+| `cube` | Workpiece, square | work item, artifact, output, unit of work, typed data, square input, product | 0.15 × 0.15 × 0.15 | any | – | – | carried whole | body |
+| `puck` | Workpiece, round | work item, artifact, output, unit of work, typed data, round output, token | 0.16 × 0.16 × 0.13 | any | – | – | carried whole | body |
+| `floor-duct` | Floor trunking | trunking, cable duct, wiring, network, distribution, backbone, link, rollout | 0.7 × 0.1 × 0.035 | floor | – | – | – | – |
+| `budget-column` | Budget column | budget, quota, cap, limit, spend, reservation, hold, allowance, capacity, credit, threshold | 0.8 × 0.5 × 1.62 | floor | port | – | hold (scaleY) | hold |
+| `ledger-book` | Ledger | ledger, log, journal, audit trail, record, accounting, history, append-only, usage records, receipt | 0.52 × 0.5 × 0.04 | top | – | – | entry (reveal) | entry |
+| `lectern` | Lectern with clipboard | requirement, spec, brief, customer ask, instructions, prompt, plan, source of truth, contract | 0.33 × 0.4 × 1.04 | floor | clip | – | – | – |
+| `analogue-meter` | Analogue meter | meter, measurement, gauge, benchmark, metric, reading, score, evaluation, test result, cost | 0.962 × 0.565 × 0.81 | top | term-a, term-b | – | needle (turnZ) | needle |
+| `chart-recorder` | Chart recorder | chart, plot, time series, forecast, analytics, monitoring, usage, telemetry, trend, dashboard | 0.942 × 0.88 × 0.26 | top | – | – | trace (reveal); gantry (moveX); pen (moveX, moveZ) | pen |
+| `table` | Table | table, desk, workspace, counter, surface, station, workplace | 0.64 × 0.64 × 0.72 | floor | – | top top, bay under | – | – |
+| `workbench` | Test bench | bench, test bench, lab bench, workbench, testing, experiment, evaluation, harness | 2.04 × 0.74 × 1.12 | floor | – | top top | – | – |
+| `trolley` | Trolley | trolley, cart, mobile, portable, carrier, transport, side table | 1.09 × 1.01 × 0.69 | floor | – | top top | – | – |
+| `office-chair` | Office chair | chair, seat, person, user, engineer, operator, human, worker | 0.51 × 0.49 × 0.98 | floor | – | – | – | – |
+| `drawer-store` | Drawer store | store, database, storage, persistence, records, cache, disk, repository | 0.421 × 0.44 × 0.4 | floor | port | – | – | – |
+| `filing-cabinet` | Filing cabinet | archive, knowledge base, documents, files, retrieval, search, corpus, records, RAG, memory | 0.725 × 0.6 × 1.461 | floor | – | – | drawer (moveX); sheet (moveX, moveY) | sheet |
+| `locked-cabinet` | Locked cabinet | private, locked, secure, confidential, customer data, isolation, tenant, permissions, secret | 0.6 × 0.5 × 0.76 | floor | – | – | – | lock |
+| `policy-cabinet` | Policy cabinet | policy, managed settings, admin, governance, config, compliance, IT, control, rules | 0.76 × 0.68 × 1.842 | floor | – | – | – | lock |
+| `service-box` | Service box | provider, upstream, model API, backend, service, endpoint, vendor, server, destination | 0.301 × 0.361 × 0.4 | floor | – | – | – | – |
+| `gateway-appliance` | Gateway appliance | gateway, router, proxy, broker, API gateway, load balancer, hub, single entry point, control plane | 0.44 × 0.501 × 0.82 | floor | in-1, in-2, in-3, out-1, out-2 | – | – | top |
+| `server-rack` | Server rack | cloud, server rack, data centre, hosted model, compute, infrastructure, backend, hosting | 0.55 × 0.772 × 1.82 | floor | gland | – | – | – |
+| `blade-rack` | Blade rack | compute cluster, blade servers, HPC, jobs, workload, batch compute, farm, GPUs, scheduler | 0.9 × 0.66 × 1.9 | floor | foot | – | – | – |
+| `heatsink-module` | Module on a board | module, model, reranker, chip, accelerator, component, board, inference, plugin | 0.42 × 0.27 × 0.13 | top | lead-a, lead-b | – | – | – |
+| `workstation-tower` | Workstation tower | self-hosted, workstation, local model, GPU, on-prem, private compute, desktop, PC | 0.461 × 0.22 × 0.521 | floor | port | – | – | – |
+| `monitor` | Monitor | screen, terminal, monitor, display, coding, output, console, CLI, developer | 0.16 × 0.6 × 0.52 | top | – | – | screen (reveal) | – |
+| `keyboard` | Keyboard | keyboard, input, typing, user input, command | 0.16 × 0.46 × 0.026 | top | – | – | – | – |
+| `mouse` | Mouse | mouse, pointer, click, user input | 0.08 × 0.05 × 0.03 | top | – | – | – | – |
+| `laptop` | Laptop | laptop, user, team, client, developer, consumer, caller, customer | 0.33 × 0.36 × 0.265 | top | port | – | – | – |
+| `pallet` | Pallet | pallet, shipping, delivery, logistics, release, batch, staging | 1 × 0.9 × 0.13 | floor | – | top top | – | – |
+| `crate` | Shipping crate | crate, package, shipment, release, deliverable, product, ship, deploy, artifact | 0.91 × 0.84 × 0.71 | any | – | – | – | – |
+<!-- catalogue:end -->
+
+Pieces drawn inside parts, not placed on their own: `legs`, `padlock`, `drawerFront`, `slatsX`.
+
+## Adding a part
+
+1. Search first: `npm run search -- <the concept's words>`. Reuse a part whose labels fit, with its params.
+2. Draw the real object in a file under `src/parts/`, in its own frame (origin at its footprint's centre, y
+   up, its detail on +x or +z), with `definePart`: id, name, what it depicts, at least four labels, category,
+   box, foot, and its anchors, tops, bays, movers and hot pieces. Every call is inside `k.object('body', …)`
+   or a named piece or mover. A piece that can be hot is drawn `toneOf(o, piece)`.
+3. Add it to `PARTS` in `src/catalogue.ts`, run `npm run catalogue`, then `npm run check`. The check draws it
+   alone at its default, least and largest params and fails a box that is not its real size.
+
+## Working on it
+
+```sh
+npm run build
+npm run check     # types, every part's audit, the selftest, and the catalogue in step with the code
+```
+
+`npm run selftest` proves each check still catches what it is for: a broken part or scene for each code.

@@ -16,6 +16,7 @@ on:
           - blueprint
           - bricks
           - design-tokens
+          - hidden-parts
 jobs:
   publish:
     runs-on: ubuntu-latest

@@ -1,0 +1,30 @@
+{
+  "name": "@juansync7/hidden-parts",
+  "version": "0.1.0",
+  "description": "A library of named, labelled parts for 3D isometric hidden-line drawings (a gate, a ledger, a rack), and the kernel that composes a scene from them and checks it holds together",
+  "keywords": ["hidden-line", "isometric", "line drawing", "monoline", "3d", "procedural", "scene", "catalogue"],
+  "license": "MIT",
+  "author": "Juan Kok (https://juansync.dev)",
+  "homepage": "https://github.com/JuanSync7/frontend-kit/tree/main/hidden-parts#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/JuanSync7/frontend-kit.git", "directory": "hidden-parts" },
+  "bugs": { "url": "https://github.com/JuanSync7/frontend-kit/issues/new?template=hidden-parts.yml" },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist", "catalogue.json", "LICENSE", "README.md"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --format=esm --outfile=dist/index.js && tsc -p .",
+    "check": "tsc -p . --noEmit --emitDeclarationOnly false && tsx scripts/check.mjs && tsx scripts/selftest.mjs && tsx scripts/catalogue.mjs --check",
+    "selftest": "tsx scripts/selftest.mjs",
+    "catalogue": "tsx scripts/catalogue.mjs",
+    "search": "tsx scripts/search.mjs",
+    "prepublishOnly": "npm run build && npm run check"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "tsx": "^4.19.0",
+    "typescript": "~5.5.3"
+  }
+}

@@ -1,0 +1,1985 @@
+{
+  "schema": "hidden-parts-catalogue/1",
+  "parts": [
+    {
+      "id": "lane",
+      "name": "Floor lane",
+      "depicts": "A flat strip laid on the floor that things wait and travel along",
+      "labels": [
+        "queue",
+        "lane",
+        "path",
+        "pipeline",
+        "stream",
+        "inbound",
+        "waiting line",
+        "traffic",
+        "route"
+      ],
+      "category": "flow",
+      "size": [
+        2,
+        0.44,
+        0.02
+      ],
+      "box": [
+        -1,
+        0,
+        -0.22,
+        1,
+        0.02,
+        0.22
+      ],
+      "foot": [
+        -1,
+        -0.22,
+        1,
+        0.22
+      ],
+      "stands": "floor",
+      "front": "any",
+      "params": {
+        "length": {
+          "default": 2,
+          "min": 0.4,
+          "max": 2.5,
+          "means": "along x, metres"
+        },
+        "width": {
+          "default": 0.44,
+          "min": 0.2,
+          "max": 1,
+          "means": "along z, metres"
+        }
+      },
+      "anchors": {},
+      "tops": {
+        "top": {
+          "y": 0.02,
+          "area": [
+            -1,
+            -0.22,
+            1,
+            0.22
+          ]
+        }
+      },
+      "bays": {},
+      "movers": [],
+      "carried": [],
+      "hot": [],
+      "from": "2026-12-09-garmr"
+    },
+    {
+      "id": "parcel",
+      "name": "Parcel",
+      "depicts": "A taped box with a label on its side, 26 by 24 by 30 cm",
+      "labels": [
+        "request",
+        "message",
+        "job",
+        "packet",
+        "task",
+        "payload",
+        "item",
+        "event",
+        "order",
+        "call"
+      ],
+      "category": "item",
+      "size": [
+        0.26,
+        0.242,
+        0.302
+      ],
+      "box": [
+        -0.13,
+        0,
+        -0.12,
+        0.13,
+        0.302,
+        0.122
+      ],
+      "foot": [
+        -0.13,
+        -0.12,
+        0.13,
+        0.12
+      ],
+      "stands": "any",
+      "front": "z",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [],
+      "carried": [
+        "moveX",
+        "moveY",
+        "moveZ"
+      ],
+      "hot": [
+        "body"
+      ],
+      "from": "2026-12-09-garmr"
+    },
+    {
+      "id": "barrier-gate",
+      "name": "Barrier gate",
+      "depicts": "A cabinet beside a lane with a boom that lifts to let one thing through, vents on its face",
+      "labels": [
+        "gate",
+        "barrier",
+        "admission",
+        "auth",
+        "access control",
+        "rate limit",
+        "budget check",
+        "firewall",
+        "policy check",
+        "approval",
+        "checkpoint"
+      ],
+      "category": "flow",
+      "size": [
+        0.202,
+        0.28,
+        0.52
+      ],
+      "box": [
+        -0.1,
+        0,
+        -0.13,
+        0.102,
+        0.52,
+        0.15
+      ],
+      "foot": [
+        -0.1,
+        -0.13,
+        0.1,
+        0.13
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {
+        "west": {
+          "at": [
+            -0.1,
+            0.1,
+            0.01
+          ],
+          "kind": "port",
+          "means": "a lead out of its back"
+        },
+        "east": {
+          "at": [
+            0.1,
+            0.1,
+            -0.07
+          ],
+          "kind": "port",
+          "means": "a lead out of its front"
+        }
+      },
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "boom",
+          "motions": [
+            "turnX"
+          ],
+          "means": "the boom across the lane (+z): turnX −1.35 lifts it"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "boom"
+      ],
+      "from": "2026-12-09-garmr"
+    },
+    {
+      "id": "conveyor",
+      "name": "Belt conveyor",
+      "depicts": "A 2.26 m belt on legs with side rails and slats; stations straddle it",
+      "labels": [
+        "conveyor",
+        "pipeline",
+        "assembly line",
+        "workflow",
+        "stages",
+        "process",
+        "flow",
+        "steps",
+        "delivery"
+      ],
+      "category": "flow",
+      "size": [
+        2.26,
+        0.49,
+        0.621
+      ],
+      "box": [
+        -1.13,
+        0,
+        -0.245,
+        1.13,
+        0.621,
+        0.245
+      ],
+      "foot": [
+        -1.13,
+        -0.245,
+        1.13,
+        0.245
+      ],
+      "stands": "floor",
+      "front": "z",
+      "params": {},
+      "anchors": {},
+      "tops": {
+        "belt": {
+          "y": 0.62,
+          "area": [
+            -1.11,
+            -0.205,
+            1.11,
+            0.205
+          ]
+        }
+      },
+      "bays": {
+        "over": [
+          -1.13,
+          0.46,
+          -0.315,
+          1.13,
+          0.94,
+          0.315
+        ]
+      },
+      "movers": [
+        {
+          "name": "slats",
+          "motions": [
+            "moveX"
+          ],
+          "means": "the belt running along x"
+        }
+      ],
+      "carried": [],
+      "hot": [],
+      "from": "agents"
+    },
+    {
+      "id": "task-station",
+      "name": "Task station",
+      "depicts": "A hood over a belt with a typed inlet and outlet on its roof (square or round), a panel and a dial",
+      "labels": [
+        "task",
+        "step",
+        "stage",
+        "worker",
+        "agent",
+        "transform",
+        "tool",
+        "function",
+        "processing",
+        "job runner"
+      ],
+      "category": "flow",
+      "size": [
+        0.34,
+        0.63,
+        0.482
+      ],
+      "box": [
+        -0.17,
+        0,
+        -0.315,
+        0.17,
+        0.482,
+        0.315
+      ],
+      "foot": [
+        -0.17,
+        -0.315,
+        0.17,
+        0.315
+      ],
+      "stands": "top",
+      "front": "z",
+      "params": {
+        "inlet": {
+          "default": 1,
+          "min": 0,
+          "max": 1,
+          "means": "1 square, 0 round"
+        },
+        "outlet": {
+          "default": 0,
+          "min": 0,
+          "max": 1,
+          "means": "1 square, 0 round"
+        }
+      },
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [],
+      "carried": [],
+      "hot": [],
+      "from": "agents"
+    },
+    {
+      "id": "cube",
+      "name": "Workpiece, square",
+      "depicts": "A 15 cm cube riding a belt: work in one typed form",
+      "labels": [
+        "work item",
+        "artifact",
+        "output",
+        "unit of work",
+        "typed data",
+        "square input",
+        "product"
+      ],
+      "category": "item",
+      "size": [
+        0.15,
+        0.15,
+        0.15
+      ],
+      "box": [
+        -0.075,
+        0,
+        -0.075,
+        0.075,
+        0.15,
+        0.075
+      ],
+      "foot": [
+        -0.075,
+        -0.075,
+        0.075,
+        0.075
+      ],
+      "stands": "any",
+      "front": "any",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [],
+      "carried": [
+        "moveX",
+        "moveY",
+        "moveZ"
+      ],
+      "hot": [
+        "body"
+      ],
+      "from": "agents"
+    },
+    {
+      "id": "puck",
+      "name": "Workpiece, round",
+      "depicts": "A 16 cm puck riding a belt: work in the other typed form",
+      "labels": [
+        "work item",
+        "artifact",
+        "output",
+        "unit of work",
+        "typed data",
+        "round output",
+        "token"
+      ],
+      "category": "item",
+      "size": [
+        0.16,
+        0.16,
+        0.13
+      ],
+      "box": [
+        -0.08,
+        0,
+        -0.08,
+        0.08,
+        0.13,
+        0.08
+      ],
+      "foot": [
+        -0.08,
+        -0.08,
+        0.08,
+        0.08
+      ],
+      "stands": "any",
+      "front": "any",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [],
+      "carried": [
+        "moveX",
+        "moveY",
+        "moveZ"
+      ],
+      "hot": [
+        "body"
+      ],
+      "from": "agents"
+    },
+    {
+      "id": "floor-duct",
+      "name": "Floor trunking",
+      "depicts": "A low 10 cm duct on the floor that leads run inside; turn it a quarter to run along z",
+      "labels": [
+        "trunking",
+        "cable duct",
+        "wiring",
+        "network",
+        "distribution",
+        "backbone",
+        "link",
+        "rollout"
+      ],
+      "category": "flow",
+      "size": [
+        0.7,
+        0.1,
+        0.035
+      ],
+      "box": [
+        -0.35,
+        0,
+        -0.05,
+        0.35,
+        0.035,
+        0.05
+      ],
+      "foot": [
+        -0.35,
+        -0.05,
+        0.35,
+        0.05
+      ],
+      "stands": "floor",
+      "front": "any",
+      "params": {
+        "length": {
+          "default": 0.7,
+          "min": 0.2,
+          "max": 2.5,
+          "means": "along x, metres"
+        }
+      },
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [],
+      "carried": [],
+      "hot": [],
+      "from": "adoption"
+    },
+    {
+      "id": "budget-column",
+      "name": "Budget column",
+      "depicts": "A board with a scale up both sides, a column of what is spent, a hold that stands on it, and a cap stop above",
+      "labels": [
+        "budget",
+        "quota",
+        "cap",
+        "limit",
+        "spend",
+        "reservation",
+        "hold",
+        "allowance",
+        "capacity",
+        "credit",
+        "threshold"
+      ],
+      "category": "record",
+      "size": [
+        0.8,
+        0.5,
+        1.62
+      ],
+      "box": [
+        -0.4,
+        0,
+        -0.25,
+        0.4,
+        1.62,
+        0.25
+      ],
+      "foot": [
+        -0.4,
+        -0.25,
+        0.4,
+        0.25
+      ],
+      "stands": "floor",
+      "front": "z",
+      "params": {
+        "spent": {
+          "default": 0.5,
+          "min": 0.12,
+          "max": 0.55,
+          "means": "height of what is spent, metres"
+        },
+        "cap": {
+          "default": 1.24,
+          "min": 1.24,
+          "max": 1.5,
+          "means": "height of the cap stop, metres; above spent + hold at their most"
+        },
+        "hold": {
+          "default": 0.66,
+          "min": 0.1,
+          "max": 0.66,
+          "means": "height of the hold at full, metres"
+        }
+      },
+      "anchors": {
+        "port": {
+          "at": [
+            0.28,
+            0.04,
+            0.25
+          ],
+          "kind": "port",
+          "means": "a lead into the front of its base"
+        }
+      },
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "hold",
+          "motions": [
+            "scaleY"
+          ],
+          "means": "the hold standing on what is spent: scaleY 0..1 of its full height"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "hold"
+      ],
+      "from": "2026-12-09-garmr"
+    },
+    {
+      "id": "ledger-book",
+      "name": "Ledger",
+      "depicts": "An open ledger, two ruled pages, with the next line written in by hand",
+      "labels": [
+        "ledger",
+        "log",
+        "journal",
+        "audit trail",
+        "record",
+        "accounting",
+        "history",
+        "append-only",
+        "usage records",
+        "receipt"
+      ],
+      "category": "record",
+      "size": [
+        0.52,
+        0.5,
+        0.04
+      ],
+      "box": [
+        -0.26,
+        0,
+        -0.25,
+        0.26,
+        0.04,
+        0.25
+      ],
+      "foot": [
+        -0.26,
+        -0.25,
+        0.26,
+        0.25
+      ],
+      "stands": "top",
+      "front": "any",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "entry",
+          "motions": [
+            "reveal"
+          ],
+          "means": "the next line, written as it is revealed"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "entry"
+      ],
+      "from": "2026-12-09-garmr"
+    },
+    {
+      "id": "lectern",
+      "name": "Lectern with clipboard",
+      "depicts": "A post on a foot with a board leaning toward +x, a clipboard of written lines on it",
+      "labels": [
+        "requirement",
+        "spec",
+        "brief",
+        "customer ask",
+        "instructions",
+        "prompt",
+        "plan",
+        "source of truth",
+        "contract"
+      ],
+      "category": "record",
+      "size": [
+        0.33,
+        0.4,
+        1.04
+      ],
+      "box": [
+        -0.08,
+        0,
+        -0.2,
+        0.25,
+        1.04,
+        0.2
+      ],
+      "foot": [
+        -0.08,
+        -0.15,
+        0.08,
+        0.15
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {
+        "clip": {
+          "at": [
+            0.006,
+            0.986,
+            0
+          ],
+          "kind": "tie",
+          "means": "a thread tied at the clip"
+        }
+      },
+      "tops": {},
+      "bays": {},
+      "movers": [],
+      "carried": [],
+      "hot": [],
+      "from": "agents"
+    },
+    {
+      "id": "analogue-meter",
+      "name": "Analogue meter",
+      "depicts": "A bench meter: a dial with its scale and an old mark, a needle, two terminals, a range knob and a carry handle",
+      "labels": [
+        "meter",
+        "measurement",
+        "gauge",
+        "benchmark",
+        "metric",
+        "reading",
+        "score",
+        "evaluation",
+        "test result",
+        "cost"
+      ],
+      "category": "record",
+      "size": [
+        0.962,
+        0.565,
+        0.81
+      ],
+      "box": [
+        -0.48,
+        0,
+        -0.26,
+        0.482,
+        0.81,
+        0.305
+      ],
+      "foot": [
+        -0.48,
+        -0.26,
+        0.48,
+        0.26
+      ],
+      "stands": "top",
+      "front": "z",
+      "params": {
+        "mark": {
+          "default": 0.82,
+          "min": 0,
+          "max": 1,
+          "means": "the old reading marked on the scale, 0..1"
+        }
+      },
+      "anchors": {
+        "term-a": {
+          "at": [
+            -0.24,
+            0.08,
+            0.305
+          ],
+          "kind": "port",
+          "means": "the right terminal on its face"
+        },
+        "term-b": {
+          "at": [
+            -0.34,
+            0.08,
+            0.305
+          ],
+          "kind": "port",
+          "means": "the left terminal on its face"
+        }
+      },
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "needle",
+          "motions": [
+            "turnZ"
+          ],
+          "means": "turnZ 0 is mid-scale; a reading v is (60 − 120 v)° in radians"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "needle"
+      ],
+      "from": "measurement"
+    },
+    {
+      "id": "chart-recorder",
+      "name": "Chart recorder",
+      "depicts": "A desk recorder: a pen on a gantry plots use across a gridded chart under a dashed cap, a paper roll behind",
+      "labels": [
+        "chart",
+        "plot",
+        "time series",
+        "forecast",
+        "analytics",
+        "monitoring",
+        "usage",
+        "telemetry",
+        "trend",
+        "dashboard"
+      ],
+      "category": "record",
+      "size": [
+        0.942,
+        0.88,
+        0.26
+      ],
+      "box": [
+        -0.47,
+        0,
+        -0.44,
+        0.472,
+        0.26,
+        0.44
+      ],
+      "foot": [
+        -0.47,
+        -0.44,
+        0.47,
+        0.44
+      ],
+      "stands": "top",
+      "front": "x",
+      "params": {
+        "cap": {
+          "default": 0.82,
+          "min": 0.3,
+          "max": 0.95,
+          "means": "the dashed cap across the chart, 0..1 of its height"
+        }
+      },
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "trace",
+          "motions": [
+            "reveal"
+          ],
+          "means": "the plotted line, revealed as the pen goes"
+        },
+        {
+          "name": "gantry",
+          "motions": [
+            "moveX"
+          ],
+          "means": "the bar across the chart: moveX 0..0.66"
+        },
+        {
+          "name": "pen",
+          "motions": [
+            "moveX",
+            "moveZ"
+          ],
+          "means": "the pen: moveX 0..0.66 along time, moveZ −0.6..0 up the use"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "pen"
+      ],
+      "from": "visibility"
+    },
+    {
+      "id": "table",
+      "name": "Table",
+      "depicts": "A plain top on four square legs, inset 2 cm from its edges; anything may stand on it or under it",
+      "labels": [
+        "table",
+        "desk",
+        "workspace",
+        "counter",
+        "surface",
+        "station",
+        "workplace"
+      ],
+      "category": "furniture",
+      "size": [
+        0.64,
+        0.64,
+        0.72
+      ],
+      "box": [
+        -0.32,
+        0,
+        -0.32,
+        0.32,
+        0.72,
+        0.32
+      ],
+      "foot": [
+        -0.32,
+        -0.32,
+        0.32,
+        0.32
+      ],
+      "stands": "floor",
+      "front": "any",
+      "params": {
+        "w": {
+          "default": 0.64,
+          "min": 0.3,
+          "max": 2.4,
+          "means": "along x, metres"
+        },
+        "d": {
+          "default": 0.64,
+          "min": 0.3,
+          "max": 2.4,
+          "means": "along z, metres"
+        },
+        "h": {
+          "default": 0.72,
+          "min": 0.4,
+          "max": 1.1,
+          "means": "to the top of its top, metres"
+        },
+        "top": {
+          "default": 0.04,
+          "min": 0.02,
+          "max": 0.06,
+          "means": "thickness of the top, metres"
+        },
+        "leg": {
+          "default": 0.04,
+          "min": 0.03,
+          "max": 0.06,
+          "means": "side of a square leg, metres"
+        }
+      },
+      "anchors": {},
+      "tops": {
+        "top": {
+          "y": 0.72,
+          "area": [
+            -0.32,
+            -0.32,
+            0.32,
+            0.32
+          ]
+        }
+      },
+      "bays": {
+        "under": [
+          -0.26,
+          0,
+          -0.26,
+          0.26,
+          0.6799999999999999,
+          0.26
+        ]
+      },
+      "movers": [],
+      "carried": [],
+      "hot": [],
+      "from": "adoption"
+    },
+    {
+      "id": "workbench",
+      "name": "Test bench",
+      "depicts": "A 2 m bench 90 cm high with a low shelf and a back board; instruments stand on it",
+      "labels": [
+        "bench",
+        "test bench",
+        "lab bench",
+        "workbench",
+        "testing",
+        "experiment",
+        "evaluation",
+        "harness"
+      ],
+      "category": "furniture",
+      "size": [
+        2.04,
+        0.74,
+        1.12
+      ],
+      "box": [
+        -1.02,
+        0,
+        -0.37,
+        1.02,
+        1.12,
+        0.37
+      ],
+      "foot": [
+        -1.02,
+        -0.37,
+        1.02,
+        0.37
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {
+        "top": {
+          "y": 0.9,
+          "area": [
+            -1.02,
+            -0.34,
+            1.02,
+            0.37
+          ]
+        }
+      },
+      "bays": {},
+      "movers": [],
+      "carried": [],
+      "hot": [],
+      "from": "measurement"
+    },
+    {
+      "id": "trolley",
+      "name": "Trolley",
+      "depicts": "A two-shelf trolley on four castors, its top at 69 cm",
+      "labels": [
+        "trolley",
+        "cart",
+        "mobile",
+        "portable",
+        "carrier",
+        "transport",
+        "side table"
+      ],
+      "category": "furniture",
+      "size": [
+        1.09,
+        1.01,
+        0.69
+      ],
+      "box": [
+        -0.545,
+        0,
+        -0.505,
+        0.545,
+        0.69,
+        0.505
+      ],
+      "foot": [
+        -0.545,
+        -0.505,
+        0.545,
+        0.505
+      ],
+      "stands": "floor",
+      "front": "any",
+      "params": {},
+      "anchors": {},
+      "tops": {
+        "top": {
+          "y": 0.69,
+          "area": [
+            -0.54,
+            -0.5,
+            0.54,
+            0.5
+          ]
+        }
+      },
+      "bays": {},
+      "movers": [],
+      "carried": [],
+      "hot": [],
+      "from": "visibility"
+    },
+    {
+      "id": "office-chair",
+      "name": "Office chair",
+      "depicts": "A swivel chair: seat, back toward +x, gas column and a five-spoke base on castors",
+      "labels": [
+        "chair",
+        "seat",
+        "person",
+        "user",
+        "engineer",
+        "operator",
+        "human",
+        "worker"
+      ],
+      "category": "furniture",
+      "size": [
+        0.51,
+        0.49,
+        0.98
+      ],
+      "box": [
+        -0.255,
+        0,
+        -0.265,
+        0.255,
+        0.98,
+        0.225
+      ],
+      "foot": [
+        -0.255,
+        -0.265,
+        0.255,
+        0.225
+      ],
+      "stands": "floor",
+      "front": "any",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [],
+      "carried": [],
+      "hot": [],
+      "from": "adoption"
+    },
+    {
+      "id": "drawer-store",
+      "name": "Drawer store",
+      "depicts": "A low unit of three drawers, 42 by 44 by 40 cm, that fits under a desk",
+      "labels": [
+        "store",
+        "database",
+        "storage",
+        "persistence",
+        "records",
+        "cache",
+        "disk",
+        "repository"
+      ],
+      "category": "storage",
+      "size": [
+        0.421,
+        0.44,
+        0.4
+      ],
+      "box": [
+        -0.21,
+        0,
+        -0.22,
+        0.211,
+        0.4,
+        0.22
+      ],
+      "foot": [
+        -0.21,
+        -0.22,
+        0.21,
+        0.22
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {
+        "port": {
+          "at": [
+            -0.21,
+            0.1,
+            0
+          ],
+          "kind": "port",
+          "means": "a lead into its back"
+        }
+      },
+      "tops": {},
+      "bays": {},
+      "movers": [],
+      "carried": [],
+      "hot": [],
+      "from": "2026-12-09-garmr"
+    },
+    {
+      "id": "filing-cabinet",
+      "name": "Filing cabinet",
+      "depicts": "A tall four-drawer cabinet; one drawer slides out on its runners and a document lifts from its hanging folders",
+      "labels": [
+        "archive",
+        "knowledge base",
+        "documents",
+        "files",
+        "retrieval",
+        "search",
+        "corpus",
+        "records",
+        "RAG",
+        "memory"
+      ],
+      "category": "storage",
+      "size": [
+        0.725,
+        0.6,
+        1.461
+      ],
+      "box": [
+        -0.35,
+        0,
+        -0.3,
+        0.375,
+        1.461,
+        0.3
+      ],
+      "foot": [
+        -0.35,
+        -0.3,
+        0.35,
+        0.3
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "drawer",
+          "motions": [
+            "moveX"
+          ],
+          "means": "the third drawer: moveX 0..0.55 pulls it out"
+        },
+        {
+          "name": "sheet",
+          "motions": [
+            "moveX",
+            "moveY"
+          ],
+          "means": "the document: moveX with the drawer, moveY 0..0.42 lifts it"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "sheet"
+      ],
+      "from": "knowledge"
+    },
+    {
+      "id": "locked-cabinet",
+      "name": "Locked cabinet",
+      "depicts": "A two-drawer cabinet shut by a locking bar down its fronts and a padlock",
+      "labels": [
+        "private",
+        "locked",
+        "secure",
+        "confidential",
+        "customer data",
+        "isolation",
+        "tenant",
+        "permissions",
+        "secret"
+      ],
+      "category": "storage",
+      "size": [
+        0.6,
+        0.5,
+        0.76
+      ],
+      "box": [
+        -0.26,
+        0,
+        -0.25,
+        0.34,
+        0.76,
+        0.25
+      ],
+      "foot": [
+        -0.26,
+        -0.25,
+        0.26,
+        0.25
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [],
+      "carried": [],
+      "hot": [
+        "lock"
+      ],
+      "from": "knowledge"
+    },
+    {
+      "id": "policy-cabinet",
+      "name": "Policy cabinet",
+      "depicts": "A tall IT cabinet with a vented door on +x, its handle padlocked, a vent panel on its side and a gland on top",
+      "labels": [
+        "policy",
+        "managed settings",
+        "admin",
+        "governance",
+        "config",
+        "compliance",
+        "IT",
+        "control",
+        "rules"
+      ],
+      "category": "storage",
+      "size": [
+        0.76,
+        0.68,
+        1.842
+      ],
+      "box": [
+        -0.35,
+        0,
+        -0.34,
+        0.41,
+        1.842,
+        0.34
+      ],
+      "foot": [
+        -0.35,
+        -0.34,
+        0.35,
+        0.34
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [],
+      "carried": [],
+      "hot": [
+        "lock"
+      ],
+      "from": "adoption"
+    },
+    {
+      "id": "service-box",
+      "name": "Service box",
+      "depicts": "A low 30 by 36 by 40 cm box with a panel on its +z face and vents on its +x face",
+      "labels": [
+        "provider",
+        "upstream",
+        "model API",
+        "backend",
+        "service",
+        "endpoint",
+        "vendor",
+        "server",
+        "destination"
+      ],
+      "category": "machine",
+      "size": [
+        0.301,
+        0.361,
+        0.4
+      ],
+      "box": [
+        -0.15,
+        0,
+        -0.18,
+        0.151,
+        0.4,
+        0.181
+      ],
+      "foot": [
+        -0.15,
+        -0.18,
+        0.15,
+        0.18
+      ],
+      "stands": "floor",
+      "front": "any",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [],
+      "carried": [],
+      "hot": [],
+      "from": "2026-12-09-garmr"
+    },
+    {
+      "id": "gateway-appliance",
+      "name": "Gateway appliance",
+      "depicts": "A cabinet with a lit appliance on top: a row of front ports and three status lights",
+      "labels": [
+        "gateway",
+        "router",
+        "proxy",
+        "broker",
+        "API gateway",
+        "load balancer",
+        "hub",
+        "single entry point",
+        "control plane"
+      ],
+      "category": "machine",
+      "size": [
+        0.44,
+        0.501,
+        0.82
+      ],
+      "box": [
+        -0.22,
+        0,
+        -0.25,
+        0.22,
+        0.82,
+        0.251
+      ],
+      "foot": [
+        -0.2,
+        -0.23,
+        0.2,
+        0.23
+      ],
+      "stands": "floor",
+      "front": "z",
+      "params": {},
+      "anchors": {
+        "in-1": {
+          "at": [
+            -0.152,
+            0.73,
+            0.25
+          ],
+          "kind": "port",
+          "means": "first port in"
+        },
+        "in-2": {
+          "at": [
+            -0.102,
+            0.73,
+            0.25
+          ],
+          "kind": "port",
+          "means": "second port in"
+        },
+        "in-3": {
+          "at": [
+            -0.052,
+            0.73,
+            0.25
+          ],
+          "kind": "port",
+          "means": "third port in"
+        },
+        "out-1": {
+          "at": [
+            -0.002,
+            0.73,
+            0.25
+          ],
+          "kind": "port",
+          "means": "first port out"
+        },
+        "out-2": {
+          "at": [
+            0.048,
+            0.73,
+            0.25
+          ],
+          "kind": "port",
+          "means": "second port out"
+        }
+      },
+      "tops": {},
+      "bays": {},
+      "movers": [],
+      "carried": [],
+      "hot": [
+        "top"
+      ],
+      "from": "platform"
+    },
+    {
+      "id": "server-rack",
+      "name": "Server rack",
+      "depicts": "A 1.82 m rack of twelve units behind a front frame, each with its light, and a floor gland",
+      "labels": [
+        "cloud",
+        "server rack",
+        "data centre",
+        "hosted model",
+        "compute",
+        "infrastructure",
+        "backend",
+        "hosting"
+      ],
+      "category": "machine",
+      "size": [
+        0.55,
+        0.772,
+        1.82
+      ],
+      "box": [
+        -0.275,
+        0,
+        -0.38,
+        0.275,
+        1.82,
+        0.392
+      ],
+      "foot": [
+        -0.275,
+        -0.38,
+        0.275,
+        0.38
+      ],
+      "stands": "floor",
+      "front": "z",
+      "params": {},
+      "anchors": {
+        "gland": {
+          "at": [
+            -0.035,
+            0.014,
+            0.38
+          ],
+          "kind": "port",
+          "means": "the floor gland at the foot of its front"
+        }
+      },
+      "tops": {},
+      "bays": {},
+      "movers": [],
+      "carried": [],
+      "hot": [],
+      "from": "platform"
+    },
+    {
+      "id": "blade-rack",
+      "name": "Blade rack",
+      "depicts": "A 1.9 m cluster rack of eight blade servers on +x, each with its vents and two lights, its side ribbed",
+      "labels": [
+        "compute cluster",
+        "blade servers",
+        "HPC",
+        "jobs",
+        "workload",
+        "batch compute",
+        "farm",
+        "GPUs",
+        "scheduler"
+      ],
+      "category": "machine",
+      "size": [
+        0.9,
+        0.66,
+        1.9
+      ],
+      "box": [
+        -0.45,
+        0,
+        -0.33,
+        0.45,
+        1.9,
+        0.33
+      ],
+      "foot": [
+        -0.43,
+        -0.31,
+        0.43,
+        0.31
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {
+        "foot": {
+          "at": [
+            0.43,
+            0.014,
+            0.15
+          ],
+          "kind": "port",
+          "means": "a lead out of the foot of its front"
+        }
+      },
+      "tops": {},
+      "bays": {},
+      "movers": [],
+      "carried": [],
+      "hot": [],
+      "from": "visibility"
+    },
+    {
+      "id": "heatsink-module",
+      "name": "Module on a board",
+      "depicts": "A small board with a finned heatsink and an edge connector toward −x, 42 by 27 cm",
+      "labels": [
+        "module",
+        "model",
+        "reranker",
+        "chip",
+        "accelerator",
+        "component",
+        "board",
+        "inference",
+        "plugin"
+      ],
+      "category": "machine",
+      "size": [
+        0.42,
+        0.27,
+        0.13
+      ],
+      "box": [
+        -0.23,
+        0,
+        -0.135,
+        0.19,
+        0.13,
+        0.135
+      ],
+      "foot": [
+        -0.23,
+        -0.135,
+        0.19,
+        0.135
+      ],
+      "stands": "top",
+      "front": "any",
+      "params": {},
+      "anchors": {
+        "lead-a": {
+          "at": [
+            -0.23,
+            0.012,
+            0.025
+          ],
+          "kind": "port",
+          "means": "the edge connector, upper pin"
+        },
+        "lead-b": {
+          "at": [
+            -0.23,
+            0.012,
+            -0.015
+          ],
+          "kind": "port",
+          "means": "the edge connector, lower pin"
+        }
+      },
+      "tops": {},
+      "bays": {},
+      "movers": [],
+      "carried": [],
+      "hot": [],
+      "from": "measurement"
+    },
+    {
+      "id": "workstation-tower",
+      "name": "Workstation tower",
+      "depicts": "A 52 cm PC tower: glass side on +z showing two GPUs, a cooler, memory and a fan; mesh front on +x",
+      "labels": [
+        "self-hosted",
+        "workstation",
+        "local model",
+        "GPU",
+        "on-prem",
+        "private compute",
+        "desktop",
+        "PC"
+      ],
+      "category": "machine",
+      "size": [
+        0.461,
+        0.22,
+        0.521
+      ],
+      "box": [
+        -0.23,
+        0,
+        -0.11,
+        0.231,
+        0.521,
+        0.11
+      ],
+      "foot": [
+        -0.23,
+        -0.11,
+        0.23,
+        0.11
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {
+        "port": {
+          "at": [
+            0.23,
+            0.05,
+            0
+          ],
+          "kind": "port",
+          "means": "the front I/O, low on the mesh"
+        }
+      },
+      "tops": {},
+      "bays": {},
+      "movers": [],
+      "carried": [],
+      "hot": [],
+      "from": "platform"
+    },
+    {
+      "id": "monitor",
+      "name": "Monitor",
+      "depicts": "A desk monitor facing +x on a neck and base; its screen fills with terminal lines",
+      "labels": [
+        "screen",
+        "terminal",
+        "monitor",
+        "display",
+        "coding",
+        "output",
+        "console",
+        "CLI",
+        "developer"
+      ],
+      "category": "item",
+      "size": [
+        0.16,
+        0.6,
+        0.52
+      ],
+      "box": [
+        -0.08,
+        0,
+        -0.3,
+        0.08,
+        0.52,
+        0.3
+      ],
+      "foot": [
+        -0.08,
+        -0.1,
+        0.08,
+        0.1
+      ],
+      "stands": "top",
+      "front": "x",
+      "params": {
+        "variant": {
+          "default": 0,
+          "min": 0,
+          "max": 2,
+          "means": "which of three terminals it shows (whole number)"
+        }
+      },
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "screen",
+          "motions": [
+            "reveal"
+          ],
+          "means": "the terminal lines, typed in order"
+        }
+      ],
+      "carried": [],
+      "hot": [],
+      "from": "adoption"
+    },
+    {
+      "id": "keyboard",
+      "name": "Keyboard",
+      "depicts": "A 46 cm keyboard with four rows of keys",
+      "labels": [
+        "keyboard",
+        "input",
+        "typing",
+        "user input",
+        "command"
+      ],
+      "category": "item",
+      "size": [
+        0.16,
+        0.46,
+        0.026
+      ],
+      "box": [
+        -0.08,
+        0,
+        -0.23,
+        0.08,
+        0.026,
+        0.23
+      ],
+      "foot": [
+        -0.08,
+        -0.23,
+        0.08,
+        0.23
+      ],
+      "stands": "top",
+      "front": "any",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [],
+      "carried": [],
+      "hot": [],
+      "from": "adoption"
+    },
+    {
+      "id": "mouse",
+      "name": "Mouse",
+      "depicts": "A desk mouse, 8 by 5 cm",
+      "labels": [
+        "mouse",
+        "pointer",
+        "click",
+        "user input"
+      ],
+      "category": "item",
+      "size": [
+        0.08,
+        0.05,
+        0.03
+      ],
+      "box": [
+        -0.04,
+        0,
+        -0.025,
+        0.04,
+        0.03,
+        0.025
+      ],
+      "foot": [
+        -0.04,
+        -0.025,
+        0.04,
+        0.025
+      ],
+      "stands": "top",
+      "front": "any",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [],
+      "carried": [],
+      "hot": [],
+      "from": "adoption"
+    },
+    {
+      "id": "laptop",
+      "name": "Laptop",
+      "depicts": "An open laptop, its screen at the −x edge leaning back and facing +x, a keyboard and a trackpad",
+      "labels": [
+        "laptop",
+        "user",
+        "team",
+        "client",
+        "developer",
+        "consumer",
+        "caller",
+        "customer"
+      ],
+      "category": "item",
+      "size": [
+        0.33,
+        0.36,
+        0.265
+      ],
+      "box": [
+        -0.2,
+        0,
+        -0.18,
+        0.13,
+        0.265,
+        0.18
+      ],
+      "foot": [
+        -0.13,
+        -0.18,
+        0.13,
+        0.18
+      ],
+      "stands": "top",
+      "front": "x",
+      "params": {},
+      "anchors": {
+        "port": {
+          "at": [
+            0.01,
+            0.01,
+            0.18
+          ],
+          "kind": "port",
+          "means": "a lead out of its +z side"
+        }
+      },
+      "tops": {},
+      "bays": {},
+      "movers": [],
+      "carried": [],
+      "hot": [],
+      "from": "platform"
+    },
+    {
+      "id": "pallet",
+      "name": "Pallet",
+      "depicts": "A 1 by 0.9 m pallet: three runners under seven deck boards, 13 cm high",
+      "labels": [
+        "pallet",
+        "shipping",
+        "delivery",
+        "logistics",
+        "release",
+        "batch",
+        "staging"
+      ],
+      "category": "freight",
+      "size": [
+        1,
+        0.9,
+        0.13
+      ],
+      "box": [
+        -0.5,
+        0,
+        -0.45,
+        0.5,
+        0.13,
+        0.45
+      ],
+      "foot": [
+        -0.5,
+        -0.45,
+        0.5,
+        0.45
+      ],
+      "stands": "floor",
+      "front": "any",
+      "params": {},
+      "anchors": {},
+      "tops": {
+        "top": {
+          "y": 0.13,
+          "area": [
+            -0.5,
+            -0.45,
+            0.5,
+            0.45
+          ]
+        }
+      },
+      "bays": {},
+      "movers": [],
+      "carried": [],
+      "hot": [],
+      "from": "measurement"
+    },
+    {
+      "id": "crate",
+      "name": "Shipping crate",
+      "depicts": "A 86 by 76 by 71 cm crate: planked sides, a lid, corner battens and a label on +z",
+      "labels": [
+        "crate",
+        "package",
+        "shipment",
+        "release",
+        "deliverable",
+        "product",
+        "ship",
+        "deploy",
+        "artifact"
+      ],
+      "category": "freight",
+      "size": [
+        0.91,
+        0.84,
+        0.71
+      ],
+      "box": [
+        -0.45,
+        0,
+        -0.4,
+        0.46,
+        0.71,
+        0.44
+      ],
+      "foot": [
+        -0.43,
+        -0.38,
+        0.43,
+        0.38
+      ],
+      "stands": "any",
+      "front": "z",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [],
+      "carried": [],
+      "hot": [],
+      "from": "measurement"
+    }
+  ]
+}
