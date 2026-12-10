@@ -2512,6 +2512,73 @@
       "from": "2026-11-22-rust-anything"
     },
     {
+      "id": "skill-gauge",
+      "name": "Skill go/no-go gauge",
+      "depicts": "A bench go/no-go gauge for a skill’s card, 67 by 54 by 45 cm: a base, a wall with a slot cut to the limit, and a 30 by 36 cm card that rests in front of it and is pushed into the slot, or jams",
+      "labels": [
+        "skill",
+        "skill check",
+        "harness check",
+        "description limit",
+        "loads",
+        "go/no-go",
+        "limit gauge",
+        "static check",
+        "well formed",
+        "agent harness"
+      ],
+      "category": "machine",
+      "size": [
+        0.67,
+        0.54,
+        0.45
+      ],
+      "box": [
+        -0.335,
+        0,
+        -0.27,
+        0.335,
+        0.45,
+        0.27
+      ],
+      "foot": [
+        -0.335,
+        -0.27,
+        0.335,
+        0.27
+      ],
+      "stands": "top",
+      "front": "x",
+      "params": {},
+      "anchors": {
+        "lead": {
+          "at": [
+            0.335,
+            0.02,
+            0.15
+          ],
+          "kind": "port",
+          "means": "a lead into the base’s +x end"
+        }
+      },
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "card",
+          "motions": [
+            "moveX"
+          ],
+          "means": "the skill’s card: moveX 0 rests in front of the wall, −0.435 is through the slot"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "card"
+      ],
+      "from": "2026-11-23-skillevaluator"
+    },
+    {
       "id": "pallet",
       "name": "Pallet",
       "depicts": "A 1 by 0.9 m pallet: three runners under seven deck boards, 13 cm high",
