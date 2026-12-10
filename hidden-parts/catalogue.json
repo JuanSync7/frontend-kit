@@ -756,7 +756,7 @@
       "hot": [
         "pawl"
       ],
-      "from": "2026-12-30-ratchet"
+      "from": "library"
     },
     {
       "id": "pigeonhole-sorter",
@@ -813,7 +813,7 @@
       "hot": [
         "slip"
       ],
-      "from": "2026-12-29-diderot"
+      "from": "library"
     },
     {
       "id": "analogue-meter",
