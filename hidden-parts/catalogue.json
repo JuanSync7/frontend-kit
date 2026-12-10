@@ -84,7 +84,9 @@
         "item",
         "event",
         "order",
-        "call"
+        "call",
+        "ticket",
+        "command"
       ],
       "category": "item",
       "size": [
@@ -138,7 +140,11 @@
         "firewall",
         "policy check",
         "approval",
-        "checkpoint"
+        "checkpoint",
+        "deny",
+        "block",
+        "interceptor",
+        "hook"
       ],
       "category": "flow",
       "size": [
@@ -642,7 +648,10 @@
         "prompt",
         "plan",
         "source of truth",
-        "contract"
+        "contract",
+        "instruction file",
+        "readme",
+        "documentation"
       ],
       "category": "record",
       "size": [
@@ -688,7 +697,7 @@
     {
       "id": "analogue-meter",
       "name": "Analogue meter",
-      "depicts": "A bench meter: a dial with its scale and an old mark, a needle, two terminals, a range knob and a carry handle",
+      "depicts": "A bench meter, 32 by 17 by 27 cm: a dial with its scale and an old mark, a needle, two terminals low on its face, a range knob and a carry handle",
       "labels": [
         "meter",
         "measurement",
@@ -703,23 +712,23 @@
       ],
       "category": "record",
       "size": [
-        0.962,
-        0.565,
-        0.81
+        0.321,
+        0.188,
+        0.27
       ],
       "box": [
-        -0.48,
+        -0.16,
         0,
-        -0.26,
-        0.482,
-        0.81,
-        0.305
+        -0.087,
+        0.161,
+        0.27,
+        0.102
       ],
       "foot": [
-        -0.48,
-        -0.26,
-        0.48,
-        0.26
+        -0.16,
+        -0.087,
+        0.16,
+        0.087
       ],
       "stands": "top",
       "front": "z",
@@ -734,18 +743,18 @@
       "anchors": {
         "term-a": {
           "at": [
-            -0.24,
-            0.08,
-            0.305
+            -0.08,
+            0.027,
+            0.102
           ],
           "kind": "port",
           "means": "the right terminal on its face"
         },
         "term-b": {
           "at": [
-            -0.34,
-            0.08,
-            0.305
+            -0.113,
+            0.027,
+            0.102
           ],
           "kind": "port",
           "means": "the left terminal on its face"
@@ -846,6 +855,81 @@
         "pen"
       ],
       "from": "visibility"
+    },
+    {
+      "id": "reference-standard",
+      "name": "Reference calibrator",
+      "depicts": "A bench calibrator, 43 by 47 by 18 cm: a readout window, a keypad, an output knob and two binding posts on its face (+z), vents on its side",
+      "labels": [
+        "reference",
+        "golden model",
+        "simulator",
+        "oracle",
+        "ground truth",
+        "calibration",
+        "standard",
+        "judge",
+        "bit-exact"
+      ],
+      "category": "machine",
+      "size": [
+        0.43,
+        0.51,
+        0.18
+      ],
+      "box": [
+        -0.215,
+        0,
+        -0.235,
+        0.215,
+        0.18,
+        0.275
+      ],
+      "foot": [
+        -0.215,
+        -0.235,
+        0.215,
+        0.235
+      ],
+      "stands": "top",
+      "front": "z",
+      "params": {},
+      "anchors": {
+        "hi": {
+          "at": [
+            0.18,
+            0.04,
+            0.275
+          ],
+          "kind": "port",
+          "means": "the output’s high binding post on its face"
+        },
+        "lo": {
+          "at": [
+            0.12,
+            0.04,
+            0.275
+          ],
+          "kind": "port",
+          "means": "the output’s low binding post on its face"
+        }
+      },
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "readout",
+          "motions": [
+            "reveal"
+          ],
+          "means": "the reference value, its digits lit in order"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "readout"
+      ],
+      "from": "library"
     },
     {
       "id": "table",
@@ -1880,6 +1964,285 @@
       "carried": [],
       "hot": [],
       "from": "platform"
+    },
+    {
+      "id": "check-terminal",
+      "name": "Terminal with a verdict",
+      "depicts": "A boxy desk terminal, 40 by 34 by 36 cm, its screen on +z: lines of test output typed in, then a large tick (or a cross) drawn over them",
+      "labels": [
+        "test run",
+        "CI",
+        "verdict",
+        "pass",
+        "test result",
+        "green build",
+        "lint",
+        "assertion",
+        "test runner",
+        "checks"
+      ],
+      "category": "item",
+      "size": [
+        0.4,
+        0.342,
+        0.36
+      ],
+      "box": [
+        -0.2,
+        0,
+        -0.17,
+        0.2,
+        0.36,
+        0.172
+      ],
+      "foot": [
+        -0.2,
+        -0.17,
+        0.2,
+        0.17
+      ],
+      "stands": "top",
+      "front": "z",
+      "params": {
+        "cross": {
+          "default": 0,
+          "min": 0,
+          "max": 1,
+          "means": "0 draws a tick (the run passed), 1 a cross (it failed)"
+        }
+      },
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "output",
+          "motions": [
+            "reveal"
+          ],
+          "means": "the test output, typed line by line"
+        },
+        {
+          "name": "verdict",
+          "motions": [
+            "reveal"
+          ],
+          "means": "the tick or cross, drawn stroke by stroke over the output"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "verdict"
+      ],
+      "from": "library"
+    },
+    {
+      "id": "fpga-card",
+      "name": "FPGA accelerator card",
+      "depicts": "A full-height accelerator card, 27 by 11 cm, standing in a bench riser: a passive heatsink over the FPGA, a bracket with two network cages, status lights; it lifts out of its slot",
+      "labels": [
+        "FPGA",
+        "FPGA card",
+        "accelerator card",
+        "NPU",
+        "PCIe card",
+        "hardware",
+        "inference card",
+        "gateware",
+        "bitstream",
+        "board"
+      ],
+      "category": "machine",
+      "size": [
+        0.32,
+        0.06,
+        0.155
+      ],
+      "box": [
+        -0.16,
+        0,
+        -0.03,
+        0.16,
+        0.155,
+        0.03
+      ],
+      "foot": [
+        -0.16,
+        -0.03,
+        0.16,
+        0.03
+      ],
+      "stands": "top",
+      "front": "z",
+      "params": {},
+      "anchors": {
+        "power": {
+          "at": [
+            0.16,
+            0.015,
+            0.012
+          ],
+          "kind": "port",
+          "means": "the riser’s power and PCIe lead, low on its end"
+        }
+      },
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "card",
+          "motions": [
+            "moveY"
+          ],
+          "means": "the card: moveY 0 seated in the riser, up to 0.12 lifted out"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "card"
+      ],
+      "from": "library"
+    },
+    {
+      "id": "test-socket",
+      "name": "Chip in a test socket",
+      "depicts": "A chip in a clamshell test socket on a 24 by 18 cm evaluation board on standoffs: the socket, its lid hinged at the back, the chip lifted in and out, pin headers and a lead",
+      "labels": [
+        "chip",
+        "silicon",
+        "tape-out",
+        "test socket",
+        "device under test",
+        "ASIC",
+        "bring-up",
+        "processor",
+        "die",
+        "evaluation board"
+      ],
+      "category": "machine",
+      "size": [
+        0.24,
+        0.18,
+        0.048
+      ],
+      "box": [
+        -0.12,
+        0,
+        -0.09,
+        0.12,
+        0.048,
+        0.09
+      ],
+      "foot": [
+        -0.12,
+        -0.09,
+        0.12,
+        0.09
+      ],
+      "stands": "top",
+      "front": "any",
+      "params": {},
+      "anchors": {
+        "lead": {
+          "at": [
+            0.12,
+            0.012,
+            -0.05
+          ],
+          "kind": "port",
+          "means": "the board’s lead, at its +x edge"
+        }
+      },
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "lid",
+          "motions": [
+            "turnX"
+          ],
+          "means": "the lid: turnX 0 shut, −1.9 open"
+        },
+        {
+          "name": "chip",
+          "motions": [
+            "moveY"
+          ],
+          "means": "the chip: moveY 0 seated, up to 0.08 lifted out"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "chip",
+        "lid"
+      ],
+      "from": "library"
+    },
+    {
+      "id": "circuit-board",
+      "name": "Circuit board",
+      "depicts": "A bare circuit board, 30 by 22 cm, on four standoffs: a microcontroller, a flash chip, a crystal, a pin header and the traces between them",
+      "labels": [
+        "circuit board",
+        "PCB",
+        "firmware",
+        "embedded",
+        "microcontroller",
+        "electronics",
+        "hardware",
+        "driver",
+        "signal path"
+      ],
+      "category": "machine",
+      "size": [
+        0.3,
+        0.22,
+        0.022
+      ],
+      "box": [
+        -0.15,
+        0,
+        -0.11,
+        0.15,
+        0.022,
+        0.11
+      ],
+      "foot": [
+        -0.15,
+        -0.11,
+        0.15,
+        0.11
+      ],
+      "stands": "top",
+      "front": "any",
+      "params": {},
+      "anchors": {
+        "header": {
+          "at": [
+            0.15,
+            0.014,
+            -0.08
+          ],
+          "kind": "port",
+          "means": "the pin header’s lead, at the board’s +x edge"
+        }
+      },
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "traces",
+          "motions": [
+            "reveal"
+          ],
+          "means": "the signal path, lit along its traces from chip to chip"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "traces"
+      ],
+      "from": "library"
     },
     {
       "id": "pallet",

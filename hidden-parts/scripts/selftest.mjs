@@ -7,6 +7,9 @@ import { auditCatalogue, auditPart } from '../src/audit.ts';
 import { PARTS } from '../src/catalogue.ts';
 import { checkSpec } from '../src/coherence.ts';
 import { definePart } from '../src/part.ts';
+import { checkVariety, reuseOf } from '../src/variety.ts';
+import { search } from '../src/catalogue.ts';
+import { stem } from '../src/words.ts';
 import { garmr } from './fixtures/garmr.ts';
 
 /** A good part: a box on the floor with a port, a top, a lid that turns and may be hot. */
@@ -72,6 +75,7 @@ const partCases = [
       },
     },
   ],
+  ['anchor', { stands: 'top' }],
   [
     'hot',
     {
@@ -116,6 +120,13 @@ const specCases = [
   ['motion', (s) => void (s.motion.tracks[1].mover = 'gate.arm')],
   ['motion', (s) => void (s.motion.tracks = s.motion.tracks.map((t) => ({ ...t, keys: t.keys.map(([a, v]) => [2.7 + a * 0.35, v]) })))], // prettier-ignore
   ['frame', (s) => void (s.motion.tracks[2].keys[1][1] = 2.5)],
+  ['link', (s) => void s.links[0].via.slice(0, 3).forEach((c) => (c[0] = 1.12))],
+  ['link', (s) => void [1, 2, 3].forEach((i) => (s.links[1].via[i][1] = 0.3))],
+  ['motion', (s) => void (s.motion.tracks = [{ mover: 'budget.hold', channel: 'scaleY', keys: [[0, 0], [0.4, 1], [2.1, 1], [2.5, 0.9]], shown: [0, 4.6] }])], // prettier-ignore
+  ['signature', (s) => void (delete s.signature, (s.id = '2026-12-11-garmr'), (s.day = '2026-12-11'))],
+  ['signature', (s) => void (s.signature.noun = 'quota')],
+  ['signature', (s) => void (s.signature = { part: 'provider', noun: 'budget' })],
+  ['signature', (s) => void (s.signature.part = 'nowhere')],
   ['hot', (s) => void (s.hot = 'provider')],
   ['hot', (s) => void (s.motion.tracks = s.motion.tracks.filter((t) => t.mover !== 'budget.hold'))],
 ];
@@ -154,7 +165,49 @@ try {
   });
   expect('scene drawn from its own parts (reuse)', 'reuse', checkSpec(ownScene));
   PARTS.pop();
-  total = partCases.length + specCases.length + 2;
+  // A part first drawn for a later scene is not reused: the scene of 2026-12-11 drawn from parts of 2026-12-20.
+  const later = part({ id: 'later-box', from: '2026-12-20-later' });
+  PARTS.push(later);
+  const laterScene = scene((s) => {
+    s.id = '2026-12-11-own';
+    s.day = '2026-12-11';
+    for (const p of s.parts) if (!['queue-1', 'queue-2', 'provider', 'budget'].includes(p.id)) p.part = 'later-box';
+    for (const id of ['queue-1', 'queue-2', 'provider']) inst(s, id).part = 'later-box';
+    for (const p of s.parts) if (p.part === 'later-box') delete p.params;
+  });
+  expect('scene drawn from parts of a later scene (reuse)', 'reuse', checkSpec(laterScene));
+  if (reuseOf(garmr).reused.join() !== 'table') {
+    failed++;
+    console.log(`  MISSED garmr's reuse: expected [table], got [${reuseOf(garmr).reused.join(', ')}]`);
+  }
+  PARTS.pop();
+  // Variety: garmr again a day later is the same scene; a scene whose signature a recent day placed; and the
+  // first scene, or one whose look-alike is past the window, is clean.
+  const day = (s, d) => scene((x) => void ((x.id = `${d}-garmr`), (x.day = d), Object.assign(x, s)));
+  const next = day({}, '2026-12-10');
+  const noBudget = day({ parts: garmr.parts.filter((p) => p.id !== 'budget') }, '2026-12-09');
+  expect('the same parts but the signature a day later (variety)', 'variety', checkVariety(next, [noBudget]));
+  const recentSig = day({ parts: [garmr.parts[5]] }, '2026-12-09');
+  const sigFound = checkVariety(next, [recentSig]);
+  if (!sigFound.some((f) => f.startsWith('[variety] the signature'))) {
+    failed++;
+    console.log(`  MISSED a signature a recent day placed (variety): got ${sigFound.join(' | ') || 'nothing'}`);
+  }
+  clean('the first scene (variety)', checkVariety(garmr, []));
+  const week = Array.from({ length: 7 }, (_, i) => day({ parts: [garmr.parts[0]] }, `2026-12-1${i}`));
+  clean('a look-alike eight days back (variety)', checkVariety(day({}, '2026-12-17'), [day({}, '2026-12-01'), ...week])); // prettier-ignore
+  // Search: stems, synonyms and the words the round-1 eval found nothing for.
+  const words = [['tests', 'workbench'], ['simulator', 'reference-standard'], ['deny', 'barrier-gate'], ['ticket', 'parcel'], ['FPGA', 'fpga-card'], ['logging', 'ledger-book'], ['emulator', 'reference-standard'], ['reject', 'barrier-gate']]; // prettier-ignore
+  for (const [w, id] of words)
+    if (!search([w]).some((r) => r.id === id)) {
+      failed++;
+      console.log(`  MISSED search '${w}': expected ${id}`);
+    }
+  if (search(['log']).some((r) => r.id === 'pallet') || stem('testing') !== stem('tests')) {
+    failed++;
+    console.log("  MISSED words: 'log' must not find logistics, and 'testing' and 'tests' share a stem");
+  }
+  total = partCases.length + specCases.length + 4 + 2 + words.length + 1;
 } catch (e) {
   console.error(`hidden-parts selftest: could not build the fixtures: ${e instanceof Error ? e.stack : e}`);
   console.log('hidden-parts selftest: exit 2 CANNOT: the fixtures could not be built');

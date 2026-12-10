@@ -56,22 +56,35 @@ Every finding starts with a code: `spec`, `concept` (3 to 5 concepts, every part
 (a part not in the catalogue, a host not listed first), `name`, `param`, `yaw`, `front` (its detail faces the
 view), `support` (it stands on the floor or on a top it fits, or in a bay it fits), `frame` (on the floor,
 under the frame's top, also in motion), `overlap` (no two parts in one place), `carried`, `link` (anchors
-that exist, runs along one axis, none through a still solid of a part), `motion` (movers and channels that exist, a change
-between the frames the figure audit freezes), `hot` (one piece, the one the motion moves, nothing else in
-the signal) and `reuse` (a scene reuses at least two parts drawn for other scenes). The numbers are in
-`src/limits.ts`.
+that exist, runs along one axis, none through a still solid of a part, a straight run of at least
+`cableLead` out of each port, and no more than `cableAir` of cable with nothing under or beside it; a lead
+hanging straight down rests), `motion` (movers and channels that exist, a change between the frames the
+figure audit freezes, and an estimate of how much of the card changes, which must clear the audit's
+`auditMotion` by `motionMargin`), `hot` (one piece, the one the motion moves, nothing else in the signal),
+`signature` (from `varietyFrom` on: the part that shows the source's own distinctive thing, named with the
+noun the source uses and the part's labels hold) and `reuse` (a scene reuses at least two parts first drawn
+for earlier scenes: dated earlier, or the library's). The numbers are in `src/limits.ts`.
+
+`checkVariety(spec, scenes)` holds a series: code `variety` when the scene shares more than `varietyMax` of
+its parts (Jaccard, by catalogue id) with one of the last `varietyWindow` earlier scenes, or its signature
+part was already used by one of them. `screenChange` is the motion estimate on its own.
+
+A part's audit also fails a port more than `portTopMax` above its footing on a part that stands on a top,
+so the lead can run down to the surface it stands on.
 
 ## The parts
 
 Generated from the code by `npm run catalogue` (and in `catalogue.json`); never edit the table by hand.
-Find parts for a concept with `npm run search -- <words>`.
+Find parts for a concept with `npm run search -- <words>`. A word matches a label by its stem (`tests` matches a
+`testing` label), then through the synonym groups in `src/synonyms.ts` (data: add a group there, never a special
+case in the code), then the id, name and description. A part made for no one scene is `from: 'library'`.
 
 <!-- catalogue:start -->
 | id | Name | Labels (what it can stand for) | Size w × d × h (m) | Stands on | Anchors | Holds | Movers | May be hot |
 |---|---|---|---|---|---|---|---|---|
 | `lane` | Floor lane | queue, lane, path, pipeline, stream, inbound, waiting line, traffic, route | 2 × 0.44 × 0.02 | floor | – | top top | – | – |
-| `parcel` | Parcel | request, message, job, packet, task, payload, item, event, order, call | 0.26 × 0.242 × 0.302 | any | – | – | carried whole | body |
-| `barrier-gate` | Barrier gate | gate, barrier, admission, auth, access control, rate limit, budget check, firewall, policy check, approval, checkpoint | 0.202 × 0.28 × 0.52 | floor | west, east | – | boom (turnX) | boom |
+| `parcel` | Parcel | request, message, job, packet, task, payload, item, event, order, call, ticket, command | 0.26 × 0.242 × 0.302 | any | – | – | carried whole | body |
+| `barrier-gate` | Barrier gate | gate, barrier, admission, auth, access control, rate limit, budget check, firewall, policy check, approval, checkpoint, deny, block, interceptor, hook | 0.202 × 0.28 × 0.52 | floor | west, east | – | boom (turnX) | boom |
 | `conveyor` | Belt conveyor | conveyor, pipeline, assembly line, workflow, stages, process, flow, steps, delivery | 2.26 × 0.49 × 0.621 | floor | – | top belt, bay over | slats (moveX) | – |
 | `task-station` | Task station | task, step, stage, worker, agent, transform, tool, function, processing, job runner | 0.34 × 0.63 × 0.482 | top | – | – | – | – |
 | `cube` | Workpiece, square | work item, artifact, output, unit of work, typed data, square input, product | 0.15 × 0.15 × 0.15 | any | – | – | carried whole | body |
@@ -79,9 +92,10 @@ Find parts for a concept with `npm run search -- <words>`.
 | `floor-duct` | Floor trunking | trunking, cable duct, wiring, network, distribution, backbone, link, rollout | 0.7 × 0.1 × 0.035 | floor | – | – | – | – |
 | `budget-column` | Budget column | budget, quota, cap, limit, spend, reservation, hold, allowance, capacity, credit, threshold | 0.8 × 0.5 × 1.62 | floor | port | – | hold (scaleY) | hold |
 | `ledger-book` | Ledger | ledger, log, journal, audit trail, record, accounting, history, append-only, usage records, receipt | 0.52 × 0.5 × 0.04 | top | – | – | entry (reveal) | entry |
-| `lectern` | Lectern with clipboard | requirement, spec, brief, customer ask, instructions, prompt, plan, source of truth, contract | 0.33 × 0.4 × 1.04 | floor | clip | – | – | – |
-| `analogue-meter` | Analogue meter | meter, measurement, gauge, benchmark, metric, reading, score, evaluation, test result, cost | 0.962 × 0.565 × 0.81 | top | term-a, term-b | – | needle (turnZ) | needle |
+| `lectern` | Lectern with clipboard | requirement, spec, brief, customer ask, instructions, prompt, plan, source of truth, contract, instruction file, readme, documentation | 0.33 × 0.4 × 1.04 | floor | clip | – | – | – |
+| `analogue-meter` | Analogue meter | meter, measurement, gauge, benchmark, metric, reading, score, evaluation, test result, cost | 0.321 × 0.188 × 0.27 | top | term-a, term-b | – | needle (turnZ) | needle |
 | `chart-recorder` | Chart recorder | chart, plot, time series, forecast, analytics, monitoring, usage, telemetry, trend, dashboard | 0.942 × 0.88 × 0.26 | top | – | – | trace (reveal); gantry (moveX); pen (moveX, moveZ) | pen |
+| `reference-standard` | Reference calibrator | reference, golden model, simulator, oracle, ground truth, calibration, standard, judge, bit-exact | 0.43 × 0.51 × 0.18 | top | hi, lo | – | readout (reveal) | readout |
 | `table` | Table | table, desk, workspace, counter, surface, station, workplace | 0.64 × 0.64 × 0.72 | floor | – | top top, bay under | – | – |
 | `workbench` | Test bench | bench, test bench, lab bench, workbench, testing, experiment, evaluation, harness | 2.04 × 0.74 × 1.12 | floor | – | top top | – | – |
 | `trolley` | Trolley | trolley, cart, mobile, portable, carrier, transport, side table | 1.09 × 1.01 × 0.69 | floor | – | top top | – | – |
@@ -100,6 +114,10 @@ Find parts for a concept with `npm run search -- <words>`.
 | `keyboard` | Keyboard | keyboard, input, typing, user input, command | 0.16 × 0.46 × 0.026 | top | – | – | – | – |
 | `mouse` | Mouse | mouse, pointer, click, user input | 0.08 × 0.05 × 0.03 | top | – | – | – | – |
 | `laptop` | Laptop | laptop, user, team, client, developer, consumer, caller, customer | 0.33 × 0.36 × 0.265 | top | port | – | – | – |
+| `check-terminal` | Terminal with a verdict | test run, CI, verdict, pass, test result, green build, lint, assertion, test runner, checks | 0.4 × 0.342 × 0.36 | top | – | – | output (reveal); verdict (reveal) | verdict |
+| `fpga-card` | FPGA accelerator card | FPGA, FPGA card, accelerator card, NPU, PCIe card, hardware, inference card, gateware, bitstream, board | 0.32 × 0.06 × 0.155 | top | power | – | card (moveY) | card |
+| `test-socket` | Chip in a test socket | chip, silicon, tape-out, test socket, device under test, ASIC, bring-up, processor, die, evaluation board | 0.24 × 0.18 × 0.048 | top | lead | – | lid (turnX); chip (moveY) | chip, lid |
+| `circuit-board` | Circuit board | circuit board, PCB, firmware, embedded, microcontroller, electronics, hardware, driver, signal path | 0.3 × 0.22 × 0.022 | top | header | – | traces (reveal) | traces |
 | `pallet` | Pallet | pallet, shipping, delivery, logistics, release, batch, staging | 1 × 0.9 × 0.13 | floor | – | top top | – | – |
 | `crate` | Shipping crate | crate, package, shipment, release, deliverable, product, ship, deploy, artifact | 0.91 × 0.84 × 0.71 | any | – | – | – | – |
 <!-- catalogue:end -->
