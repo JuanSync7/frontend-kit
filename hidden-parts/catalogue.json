@@ -2693,6 +2693,63 @@
       "from": "2026-12-07-skill-transplant"
     },
     {
+      "id": "page-forme",
+      "name": "Imposing stone with a forme",
+      "depicts": "A printer’s imposing stone, 90 by 70 by 90 cm: a steel-legged table with a 40 by 52 cm chase on it holding eight lines of type, and a tall slug standing on the fourth line, lifted out of the page to be set again",
+      "labels": [
+        "second edition",
+        "rewrite",
+        "reprint",
+        "replace the clause",
+        "supersede",
+        "press",
+        "page",
+        "new edition",
+        "errata",
+        "edit in place"
+      ],
+      "category": "machine",
+      "size": [
+        0.9,
+        0.7,
+        0.88
+      ],
+      "box": [
+        -0.45,
+        0,
+        -0.35,
+        0.45,
+        0.88,
+        0.35
+      ],
+      "foot": [
+        -0.45,
+        -0.35,
+        0.45,
+        0.35
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "clause",
+          "motions": [
+            "moveY"
+          ],
+          "means": "the clause: moveY 0 locked in its row, 0.22 lifted out of the page"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "clause"
+      ],
+      "from": "2026-12-08-relock"
+    },
+    {
       "id": "stamp-press",
       "name": "Bench stamp press",
       "depicts": "A bench press for an evidence stamp, 36 by 40 by 77 cm: a base with a 30 by 24 cm result card on it, a column with an arm, a lever with a ball, and a ram carrying a 20 cm stamp head that comes down onto the card",
