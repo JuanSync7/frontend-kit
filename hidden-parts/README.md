@@ -131,6 +131,7 @@ case in the code), then the id, name and description. A part made for no one sce
 | `trainium-tray` | Trainium2 server tray | Trainium, Trainium2, trn2, AWS Trainium, NeuronCore, fused kernel, megakernel, tensor parallel, serving box, inference accelerator | 0.8 × 0.78 × 0.1 | top | uplink | – | kernel (moveY, moveZ) | kernel |
 | `tape-recorder` | Reel-to-reel tape recorder | recording, tape recorder, replay, playback, tape, capture, recorded behaviour, fixture, snapshot, reel | 0.55 × 0.8 × 1 | floor | jack | – | reel-a (turnX); reel-b (turnX) | reel-a, reel-b |
 | `skill-gauge` | Skill go/no-go gauge | skill, skill check, harness check, description limit, loads, go/no-go, limit gauge, static check, well formed, agent harness | 0.67 × 0.54 × 0.45 | top | lead | – | card (moveX) | card |
+| `stamp-press` | Bench stamp press | stamp, evidence stamp, provenance, verdict stamp, seal, sign-off, certified, real tool, proof, approval | 0.36 × 0.4 × 0.77 | any | – | – | ram (moveY) | ram |
 | `pallet` | Pallet | pallet, shipping, delivery, logistics, release, batch, staging | 1 × 0.9 × 0.13 | floor | – | top top | – | – |
 | `crate` | Shipping crate | crate, package, shipment, release, deliverable, product, ship, deploy, artifact | 0.91 × 0.84 × 0.71 | any | – | – | – | – |
 <!-- catalogue:end -->
