@@ -2700,6 +2700,63 @@
       "from": "2026-11-28-open-diagram"
     },
     {
+      "id": "citation-board",
+      "name": "Diff board with a citation cursor",
+      "depicts": "A standing board, 76 by 72 cm on two posts, ruled with numbered lines, two raised bands for the changed hunks, and a 72 cm cursor bar that slides down the lines to the cited one",
+      "labels": [
+        "citation",
+        "diff",
+        "hunk",
+        "line number",
+        "file and line",
+        "cited line",
+        "line range",
+        "review comment",
+        "pull request",
+        "changed lines"
+      ],
+      "category": "record",
+      "size": [
+        0.4,
+        0.8,
+        1.13
+      ],
+      "box": [
+        -0.2,
+        0,
+        -0.4,
+        0.2,
+        1.13,
+        0.4
+      ],
+      "foot": [
+        -0.2,
+        -0.4,
+        0.2,
+        0.4
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "cursor",
+          "motions": [
+            "moveY"
+          ],
+          "means": "the cursor bar: moveY 0 at the top line, −0.2 on a cited line inside a hunk"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "cursor"
+      ],
+      "from": "2026-11-29-briefcheck"
+    },
+    {
       "id": "pallet",
       "name": "Pallet",
       "depicts": "A 1 by 0.9 m pallet: three runners under seven deck boards, 13 cm high",
