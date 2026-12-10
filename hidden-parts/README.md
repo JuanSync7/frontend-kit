@@ -32,7 +32,7 @@ const spec: Spec = {
     { id: 'desk', part: 'table', at: [2.1, 0.68], params: { h: 0.7 }, means: 'where the ledger is kept' },
     { id: 'ledger', part: 'ledger-book', at: [2.1, 0.68], on: 'desk.top', means: 'the settled costs' },
   ],
-  links: [{ name: 'to-ledger', from: 'gate.east', to: 'store.port', via: [[1.385, 0.1, 1.42] /* … */] }],
+  links: [{ name: 'to-ledger', from: 'gate.east', to: 'store.port', via: [[1.385, 0.1, 1.42] /* … */] }], // optional
   hot: 'budget.hold',
   motion: { cycle: 5, says: 'the hold rises, the request passes, the hold shrinks to the real cost', tracks: [
     { mover: 'budget.hold', channel: 'scaleY', keys: [[0, 0], [0.4, 1], [2.1, 1], [2.5, 0.3]], shown: [0, 4.6] },
@@ -52,7 +52,9 @@ keyframed tracks, each driving one channel (`moveX`, `turnX`, `scaleY`, `reveal`
 
 ## What `checkSpec` holds
 
-Every finding starts with a code: `spec`, `concept` (3 to 5 concepts, every part standing for one), `place`
+It never throws: a value not shaped like a `Spec` gives `spec` findings field by field (`shapeIssues`), and
+`links` may be left out. Every finding starts with a code: `spec`, `concept` (3 to 5 concepts, every part
+standing for one but a `role: 'host'` that only carries parts that do), `place`
 (a part not in the catalogue, a host not listed first), `name`, `param`, `yaw`, `front` (its detail faces the
 view), `support` (it stands on the floor or on a top it fits, or in a bay it fits), `frame` (on the floor,
 under the frame's top, also in motion), `overlap` (no two parts in one place), `carried`, `link` (anchors
@@ -63,14 +65,20 @@ figure audit freezes, and an estimate of how much of the card changes, which mus
 `auditMotion` by `motionMargin`), `hot` (one piece, the one the motion moves, nothing else in the signal),
 `signature` (from `varietyFrom` on: the part that shows the source's own distinctive thing, named with the
 noun the source uses and the part's labels hold) and `reuse` (a scene reuses at least two parts first drawn
-for earlier scenes: dated earlier, or the library's). The numbers are in `src/limits.ts`.
+for earlier scenes: dated earlier, or the library's), `compose` (at rest the parts stand over `floorFill` of
+the floor and over at least `quarterMin` of each quarter of it, and cover at least `cardFill` of the card)
+and `prominence` (the signature covers at least `signatureMin` of the card, the hot piece at least `hotMin`
+with `hotPhoneMin` whole pixels on the `phoneCard` px phone card). `compositionOf` gives the numbers. A
+motion of reveals only is a `motion` finding too. The numbers are in `src/limits.ts`.
 
 `checkVariety(spec, scenes)` holds a series: code `variety` when the scene shares more than `varietyMax` of
 its parts (Jaccard, by catalogue id) with one of the last `varietyWindow` earlier scenes, or its signature
 part was already used by one of them. `screenChange` is the motion estimate on its own.
 
 A part's audit also fails a port more than `portTopMax` above its footing on a part that stands on a top,
-so the lead can run down to the surface it stands on.
+so the lead can run down to the surface it stands on; and it places each part at the centre of a 2.6 m floor,
+turned 0 and 90 degrees, as a scene does: `place` when a mark lands anywhere but where its drawing alone lands
+moved there (a `k.object` nested in a `k.moving` places the part twice), `frame` when it leaves the frame.
 
 ## The parts
 
@@ -91,8 +99,10 @@ case in the code), then the id, name and description. A part made for no one sce
 | `puck` | Workpiece, round | work item, artifact, output, unit of work, typed data, round output, token | 0.16 × 0.16 × 0.13 | any | – | – | carried whole | body |
 | `floor-duct` | Floor trunking | trunking, cable duct, wiring, network, distribution, backbone, link, rollout | 0.7 × 0.1 × 0.035 | floor | – | – | – | – |
 | `budget-column` | Budget column | budget, quota, cap, limit, spend, reservation, hold, allowance, capacity, credit, threshold | 0.8 × 0.5 × 1.62 | floor | port | – | hold (scaleY) | hold |
-| `ledger-book` | Ledger | ledger, log, journal, audit trail, record, accounting, history, append-only, usage records, receipt | 0.52 × 0.5 × 0.04 | top | – | – | entry (reveal) | entry |
+| `ledger-book` | Ledger | ledger, log, journal, audit trail, record, accounting, history, append-only, usage records, receipt, transcript | 0.52 × 0.5 × 0.04 | top | – | – | entry (reveal) | entry |
 | `lectern` | Lectern with clipboard | requirement, spec, brief, customer ask, instructions, prompt, plan, source of truth, contract, instruction file, readme, documentation | 0.33 × 0.4 × 1.04 | floor | clip | – | – | – |
+| `ratchet-wheel` | Ratchet and pawl | ratchet, pawl, one-way lock, typed rule, enforce, guardrail, ratchet level, no going back, escapement | 0.24 × 0.56 × 0.64 | floor | – | – | wheel (turnX); pawl (turnX) | pawl |
+| `pigeonhole-sorter` | Pigeonhole sorter | pigeonholes, mail sorter, sorting, routing, inbox, event log, scoped events, partition, buckets, triage | 0.33 × 0.8 × 0.9 | floor | – | – | slip (moveX) | slip |
 | `analogue-meter` | Analogue meter | meter, measurement, gauge, benchmark, metric, reading, score, evaluation, test result, cost | 0.321 × 0.188 × 0.27 | top | term-a, term-b | – | needle (turnZ) | needle |
 | `chart-recorder` | Chart recorder | chart, plot, time series, forecast, analytics, monitoring, usage, telemetry, trend, dashboard | 0.942 × 0.88 × 0.26 | top | – | – | trace (reveal); gantry (moveX); pen (moveX, moveZ) | pen |
 | `reference-standard` | Reference calibrator | reference, golden model, simulator, oracle, ground truth, calibration, standard, judge, bit-exact | 0.43 × 0.51 × 0.18 | top | hi, lo | – | readout (reveal) | readout |
@@ -101,7 +111,7 @@ case in the code), then the id, name and description. A part made for no one sce
 | `trolley` | Trolley | trolley, cart, mobile, portable, carrier, transport, side table | 1.09 × 1.01 × 0.69 | floor | – | top top | – | – |
 | `office-chair` | Office chair | chair, seat, person, user, engineer, operator, human, worker | 0.51 × 0.49 × 0.98 | floor | – | – | – | – |
 | `drawer-store` | Drawer store | store, database, storage, persistence, records, cache, disk, repository | 0.421 × 0.44 × 0.4 | floor | port | – | – | – |
-| `filing-cabinet` | Filing cabinet | archive, knowledge base, documents, files, retrieval, search, corpus, records, RAG, memory | 0.725 × 0.6 × 1.461 | floor | – | – | drawer (moveX); sheet (moveX, moveY) | sheet |
+| `filing-cabinet` | Filing cabinet | archive, knowledge base, documents, files, retrieval, search, corpus, records, RAG, memory, citations | 0.725 × 0.6 × 1.461 | floor | – | – | drawer (moveX); sheet (moveX, moveY) | sheet |
 | `locked-cabinet` | Locked cabinet | private, locked, secure, confidential, customer data, isolation, tenant, permissions, secret | 0.6 × 0.5 × 0.76 | floor | – | – | – | lock |
 | `policy-cabinet` | Policy cabinet | policy, managed settings, admin, governance, config, compliance, IT, control, rules | 0.76 × 0.68 × 1.842 | floor | – | – | – | lock |
 | `service-box` | Service box | provider, upstream, model API, backend, service, endpoint, vendor, server, destination | 0.301 × 0.361 × 0.4 | floor | – | – | – | – |
@@ -109,14 +119,14 @@ case in the code), then the id, name and description. A part made for no one sce
 | `server-rack` | Server rack | cloud, server rack, data centre, hosted model, compute, infrastructure, backend, hosting | 0.55 × 0.772 × 1.82 | floor | gland | – | – | – |
 | `blade-rack` | Blade rack | compute cluster, blade servers, HPC, jobs, workload, batch compute, farm, GPUs, scheduler | 0.9 × 0.66 × 1.9 | floor | foot | – | – | – |
 | `heatsink-module` | Module on a board | module, model, reranker, chip, accelerator, component, board, inference, plugin | 0.42 × 0.27 × 0.13 | top | lead-a, lead-b | – | – | – |
-| `workstation-tower` | Workstation tower | self-hosted, workstation, local model, GPU, on-prem, private compute, desktop, PC | 0.461 × 0.22 × 0.521 | floor | port | – | – | – |
+| `workstation-tower` | Workstation tower | self-hosted, workstation, local model, GPU, on-prem, private compute, desktop, PC, CPU | 0.461 × 0.22 × 0.521 | floor | port | – | – | – |
 | `monitor` | Monitor | screen, terminal, monitor, display, coding, output, console, CLI, developer | 0.16 × 0.6 × 0.52 | top | – | – | screen (reveal) | – |
 | `keyboard` | Keyboard | keyboard, input, typing, user input, command | 0.16 × 0.46 × 0.026 | top | – | – | – | – |
 | `mouse` | Mouse | mouse, pointer, click, user input | 0.08 × 0.05 × 0.03 | top | – | – | – | – |
 | `laptop` | Laptop | laptop, user, team, client, developer, consumer, caller, customer | 0.33 × 0.36 × 0.265 | top | port | – | – | – |
 | `check-terminal` | Terminal with a verdict | test run, CI, verdict, pass, test result, green build, lint, assertion, test runner, checks | 0.4 × 0.342 × 0.36 | top | – | – | output (reveal); verdict (reveal) | verdict |
 | `fpga-card` | FPGA accelerator card | FPGA, FPGA card, accelerator card, NPU, PCIe card, hardware, inference card, gateware, bitstream, board | 0.32 × 0.06 × 0.155 | top | power | – | card (moveY) | card |
-| `test-socket` | Chip in a test socket | chip, silicon, tape-out, test socket, device under test, ASIC, bring-up, processor, die, evaluation board | 0.24 × 0.18 × 0.048 | top | lead | – | lid (turnX); chip (moveY) | chip, lid |
+| `test-socket` | Chip in a test socket | chip, silicon, tape-out, test socket, device under test, ASIC, bring-up, processor, die, evaluation board, CPU core | 0.24 × 0.18 × 0.048 | top | lead | – | lid (turnX); chip (moveY) | chip, lid |
 | `circuit-board` | Circuit board | circuit board, PCB, firmware, embedded, microcontroller, electronics, hardware, driver, signal path | 0.3 × 0.22 × 0.022 | top | header | – | traces (reveal) | traces |
 | `pallet` | Pallet | pallet, shipping, delivery, logistics, release, batch, staging | 1 × 0.9 × 0.13 | floor | – | top top | – | – |
 | `crate` | Shipping crate | crate, package, shipment, release, deliverable, product, ship, deploy, artifact | 0.91 × 0.84 × 0.71 | any | – | – | – | – |
@@ -130,15 +140,21 @@ Pieces drawn inside parts, not placed on their own: `legs`, `padlock`, `drawerFr
 2. Draw the real object in a file under `src/parts/`, in its own frame (origin at its footprint's centre, y
    up, its detail on +x or +z), with `definePart`: id, name, what it depicts, at least four labels, category,
    box, foot, and its anchors, tops, bays, movers and hot pieces. Every call is inside `k.object('body', …)`
-   or a named piece or mover. A piece that can be hot is drawn `toneOf(o, piece)`.
-3. Add it to `PARTS` in `src/catalogue.ts`, run `npm run catalogue`, then `npm run check`. The check draws it
-   alone at its default, least and largest params and fails a box that is not its real size.
+   or a named piece or mover. A piece that can be hot is drawn `toneOf(o, piece)`. Inside
+   `k.moving(name, pivot, …)` draw about the pivot ((0, 0, 0) is the pivot), and never open a `k.object`
+   there: the mover is already its own object, and a nested one places the part a second time.
+3. Add it to `PARTS` in `src/catalogue.ts`, then `npm run part:done`: it writes the catalogue and runs the
+   check. The check draws it alone at its default, least and largest params and fails a box that is not its
+   real size, then places it on a floor as a scene would.
 
 ## Working on it
 
 ```sh
 npm run build
-npm run check     # types, every part's audit, the selftest, and the catalogue in step with the code
+npm run check     # types, the catalogue in step with the code, every part's audit, the selftest
+npm run part:done # after adding or changing a part: writes the catalogue, then runs the check
 ```
 
-`npm run selftest` proves each check still catches what it is for: a broken part or scene for each code.
+`npm run selftest` proves each check still catches what it is for: a broken part or scene for each code,
+and that 442 malformed specs (every field left out or of the wrong type, then seeded random breaks) each give
+coded findings and no crash.

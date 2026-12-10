@@ -16,7 +16,8 @@
   "sideEffects": false,
   "scripts": {
     "build": "esbuild src/index.ts --bundle --format=esm --outfile=dist/index.js && tsc -p .",
-    "check": "tsc -p . --noEmit --emitDeclarationOnly false && tsx scripts/check.mjs && tsx scripts/selftest.mjs && tsx scripts/catalogue.mjs --check",
+    "check": "tsc -p . --noEmit --emitDeclarationOnly false && tsx scripts/catalogue.mjs --check && tsx scripts/check.mjs && tsx scripts/selftest.mjs",
+    "part:done": "tsx scripts/catalogue.mjs && npm run check",
     "selftest": "tsx scripts/selftest.mjs",
     "catalogue": "tsx scripts/catalogue.mjs",
     "search": "tsx scripts/search.mjs",

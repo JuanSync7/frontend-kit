@@ -2,7 +2,8 @@
 // README.md between its catalogue markers. With --check it writes nothing and fails when either is not what
 // the code would write, so the catalogue a reader or a model searches is always the code's.
 //   npm run catalogue            write both
-//   npm run catalogue -- --check exit 1 if either is stale
+//   npm run catalogue -- --check exit 1 if either is stale (npm run check runs it first, after the types)
+//   npm run part:done            write both, then npm run check: the one command after adding or changing a part
 // Exit codes: 0 written or current, 1 stale (--check), 2 wrong usage or README.md has no markers.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { entryOf, PARTS } from '../src/catalogue.ts';
@@ -44,7 +45,10 @@ try {
 }
 if (flag === '--check') {
   const stale = [jsonNow !== json && 'catalogue.json', readme !== nextReadme && 'README.md'].filter(Boolean);
-  if (stale.length) done(1, 'STALE', `${stale.join(' and ')} differ from the code; run npm run catalogue`);
+  if (stale.length) {
+    console.log(`hidden-parts catalogue: ${stale.join(' and ')} ${stale.length > 1 ? 'differ' : 'differs'} from the code. Fix: npm run part:done (writes them, then runs the check), or npm run catalogue, then npm run check`); // prettier-ignore
+    done(1, 'STALE');
+  }
   done(0, 'OK');
 }
 writeFileSync(here('catalogue.json'), json);

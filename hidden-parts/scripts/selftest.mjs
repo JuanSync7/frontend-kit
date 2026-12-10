@@ -6,6 +6,7 @@
 import { auditCatalogue, auditPart } from '../src/audit.ts';
 import { PARTS } from '../src/catalogue.ts';
 import { checkSpec } from '../src/coherence.ts';
+import { compositionIssues } from '../src/composition.ts';
 import { definePart } from '../src/part.ts';
 import { checkVariety, reuseOf } from '../src/variety.ts';
 import { search } from '../src/catalogue.ts';
@@ -76,6 +77,31 @@ const partCases = [
     },
   ],
   ['anchor', { stands: 'top' }],
+  // A k.object inside a k.moving: alone it looks right, placed in a scene it lands twice as far out (round 2).
+  [
+    'place',
+    {
+      build: (k, p, o) => {
+        k.object('body', () => k.box(-0.2, 0, -0.2, 0.2, p.h, 0.2));
+        k.moving('lid', [0, p.h, 0], () =>
+          k.object('lid-plate', () => k.box(-0.2, 0, -0.2, 0.2, 0.02, 0.2, { tier: o.hot === 'lid' ? 'hot' : 'edge' })),
+        );
+      },
+    },
+  ],
+  // A part 2.8 m long: true to its box, but no 2.6 m floor's frame holds it.
+  [
+    'frame',
+    {
+      box: (p) => [-1.4, 0, -0.2, 1.4, p.h + 0.02, 0.2],
+      foot: () => [-1.4, -0.2, 1.4, 0.2],
+      tops: (p) => ({ top: { y: p.h + 0.02, area: [-1.4, -0.2, 1.4, 0.2] } }),
+      build: (k, p, o) => {
+        k.object('body', () => k.box(-1.4, 0, -0.2, 1.4, p.h, 0.2));
+        k.moving('lid', [0, p.h, 0], () => k.box(-1.4, 0, -0.2, 1.4, 0.02, 0.2, { tier: o.hot === 'lid' ? 'hot' : 'edge' })); // prettier-ignore
+      },
+    },
+  ],
   [
     'hot',
     {
@@ -128,6 +154,14 @@ const specCases = [
   ['signature', (s) => void (s.signature = { part: 'provider', noun: 'budget' })],
   ['signature', (s) => void (s.signature.part = 'nowhere')],
   ['hot', (s) => void (s.hot = 'provider')],
+  // Composition and prominence (round 2): the same parts on a larger floor; a waiting parcel as the signature;
+  // the ledger's written line as the hot piece; a host that carries nothing, and a host made the signature.
+  ['compose', (s) => void (s.floor = 3)],
+  ['prominence', (s) => void (s.signature = { part: 'queue-1', noun: 'request' })],
+  ['prominence', (s) => void (s.hot = 'ledger.entry')],
+  ['concept', (s) => void ((inst(s, 'ledger-store').role = 'host'), (s.concepts[3].parts = ['ledger-desk', 'ledger']))], // prettier-ignore
+  ['concept', (s) => void ((inst(s, 'ledger-desk').role = 'host'), (s.concepts[3].parts = ['ledger-store', 'ledger']), (s.source += ' at a desk'), (s.signature = { part: 'ledger-desk', noun: 'desk' }))], // prettier-ignore
+  ['motion', (s) => void (s.motion.tracks = s.motion.tracks.filter((t) => t.channel === 'reveal'))],
   ['hot', (s) => void (s.motion.tracks = s.motion.tracks.filter((t) => t.mover !== 'budget.hold'))],
 ];
 
@@ -146,13 +180,73 @@ const clean = (label, findings) => {
   }
 };
 
-let total = 0;
+let [total, shapes] = [0, 0];
 try {
   clean('part fixture-box', auditPart(part({})));
   clean('scene garmr', checkSpec(garmr));
   partCases.forEach(([code, over], i) => expect(`part case ${i} (${code})`, code, auditPart(part(over))));
   expect('catalogue with a twice-used id', 'name', auditCatalogue([part({}), part({})]));
   specCases.forEach(([code, edit], i) => expect(`scene case ${i} (${code})`, code, checkSpec(scene(edit))));
+  // A table that only carries the ledger, marked a host, needs no concept of its own; links may be left out.
+  clean('garmr with its desk a host', checkSpec(scene((s) => void ((inst(s, 'ledger-desk').role = 'host'), (s.concepts[3].parts = ['ledger-store', 'ledger'])))),); // prettier-ignore
+  clean('garmr with no links', checkSpec(scene((s) => void delete s.links)));
+  const revealOnly = checkSpec(
+    scene((s) => void (s.motion.tracks = s.motion.tracks.filter((t) => t.channel === 'reveal'))),
+  );
+  if (!revealOnly.some((f) => f.includes('every track is a reveal'))) {
+    failed++;
+    console.log(`  MISSED a reveal-only motion: got ${revealOnly.join(' | ') || 'nothing'}`);
+  }
+  // Each limit of the composition, at the edge of a good composition.
+  const fine = { floor: 0.3, quarters: { back: 0.3, right: 0.3, left: 0.3, front: 0.3 }, card: 0.2, signature: 0.05, hot: 0.01, hotPhone: 500 }; // prettier-ignore
+  const compose = (over) => {
+    const out = [];
+    compositionIssues({ ...fine, ...over }, garmr, (c, m) => void out.push(`[${c}] ${m}`));
+    return out;
+  };
+  clean('a good composition', compose({}));
+  const compositions = [['compose', { floor: 0.2 }], ['compose', { floor: 0.7 }], ['compose', { quarters: { ...fine.quarters, left: 0 } }], ['compose', { card: 0.1 }], ['prominence', { signature: 0.002 }], ['prominence', { hot: 0.0005 }], ['prominence', { hotPhone: 30 }]]; // prettier-ignore
+  compositions.forEach(([code, over], i) => expect(`composition case ${i} (${code})`, code, compose(over)));
+  // A spec of the wrong shape gives findings, never a crash: every field left out, each given the wrong type,
+  // then 400 seeded random breaks anywhere in garmr. Every finding carries its code.
+  const coded = (label, run) => {
+    shapes++;
+    let out;
+    try {
+      out = run();
+    } catch (e) {
+      failed++;
+      return void console.log(`  CRASHED ${label}: ${e instanceof Error ? e.message : e}`);
+    }
+    if (!Array.isArray(out) || out.some((f) => typeof f !== 'string' || !/^\[[a-z]+\] /.test(f))) {
+      failed++;
+      console.log(`  UNCODED ${label}: ${JSON.stringify(out)}`);
+    }
+    return out;
+  };
+  const junk = [null, undefined, 0, -1, NaN, Infinity, '', 'x', [], {}, [1], [[1, 2]], true];
+  for (const key of ['id', 'day', 'source', 'concepts', 'floor', 'parts', 'hot', 'motion']) {
+    const gone = coded(`no ${key}`, () => checkSpec(scene((s) => void delete s[key])));
+    if (gone && !gone.length) (failed++, console.log(`  MISSED no ${key}: no finding`));
+    for (const j of [null, 7, 'x', []]) coded(`${key} = ${JSON.stringify(j)}`, () => checkSpec(scene((s) => void (s[key] = j)))); // prettier-ignore
+  }
+  coded('a spec that is null', () => checkSpec(null));
+  coded('a spec that is a string', () => checkSpec('garmr'));
+  let seed = 7;
+  const rand = (n) => ((seed = (seed * 1103515245 + 12345) % 2147483648), seed % n);
+  for (let i = 0; i < 400; i++) {
+    const s = structuredClone(garmr);
+    let [node, key] = [s, null];
+    for (let depth = 0; depth < 4; depth++) {
+      const keys = Object.keys(node);
+      if (!keys.length) break;
+      key = keys[rand(keys.length)];
+      if (depth === 3 || typeof node[key] !== 'object' || node[key] === null || rand(3) === 0) break;
+      node = node[key];
+    }
+    if (key !== null) node[key] = junk[rand(junk.length)];
+    coded(`random break ${i} at ${key}`, () => checkSpec(s));
+  }
   // Reuse is asked of scenes from 2026-12-10: one drawn mostly from parts first drawn for itself is caught.
   const own = part({ id: 'own-box', from: '2026-12-11-own' });
   PARTS.push(own);
@@ -207,7 +301,13 @@ try {
     failed++;
     console.log("  MISSED words: 'log' must not find logistics, and 'testing' and 'tests' share a stem");
   }
-  total = partCases.length + specCases.length + 4 + 2 + words.length + 1;
+  const r2 = [['CPU', 'workstation-tower'], ['RISC-V', 'test-socket'], ['llama.cpp', 'workstation-tower'], ['scope', 'locked-cabinet'], ['citation', 'filing-cabinet'], ['session', 'ledger-book'], ['chat', 'parcel'], ['vector', 'filing-cabinet'], ['hook', 'barrier-gate'], ['guardrail', 'ratchet-wheel'], ['enforce', 'ratchet-wheel'], ['skill', 'lectern'], ['formal', 'check-terminal'], ['RTL', 'test-socket'], ['evals', 'analogue-meter'], ['sandbox', 'locked-cabinet'], ['reviewer', 'check-terminal'], ['equivalence', 'reference-standard'], ['MCP', 'task-station'], ['span', 'chart-recorder']]; // prettier-ignore
+  for (const [w, id] of r2)
+    if (!search([w]).some((r) => r.id === id)) {
+      failed++;
+      console.log(`  MISSED search '${w}': expected ${id}`);
+    }
+  total = partCases.length + specCases.length + 4 + 2 + words.length + 1 + 3 + compositions.length + r2.length;
 } catch (e) {
   console.error(`hidden-parts selftest: could not build the fixtures: ${e instanceof Error ? e.stack : e}`);
   console.log('hidden-parts selftest: exit 2 CANNOT: the fixtures could not be built');
@@ -216,6 +316,6 @@ try {
 console.log(
   failed
     ? `hidden-parts selftest: exit 1 FAILED: ${failed} check(s) missed a broken fixture or flagged a good one`
-    : `hidden-parts selftest: exit 0 OK: ${total} broken fixtures caught, the good part and scene clean`,
+    : `hidden-parts selftest: exit 0 OK: ${total} broken fixtures caught, ${shapes} malformed specs answered with coded findings and no crash, the good part and scene clean`,
 );
 process.exit(failed ? 1 : 0);

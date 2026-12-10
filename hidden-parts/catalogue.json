@@ -592,7 +592,8 @@
         "history",
         "append-only",
         "usage records",
-        "receipt"
+        "receipt",
+        "transcript"
       ],
       "category": "record",
       "size": [
@@ -693,6 +694,126 @@
       "carried": [],
       "hot": [],
       "from": "agents"
+    },
+    {
+      "id": "ratchet-wheel",
+      "name": "Ratchet and pawl",
+      "depicts": "A 34 cm toothed ratchet wheel on a hub between two bearing posts, and a pawl on a post behind it that stops it turning back, 24 by 56 by 64 cm",
+      "labels": [
+        "ratchet",
+        "pawl",
+        "one-way lock",
+        "typed rule",
+        "enforce",
+        "guardrail",
+        "ratchet level",
+        "no going back",
+        "escapement"
+      ],
+      "category": "machine",
+      "size": [
+        0.24,
+        0.56,
+        0.64
+      ],
+      "box": [
+        -0.12,
+        0,
+        -0.28,
+        0.12,
+        0.64,
+        0.28
+      ],
+      "foot": [
+        -0.12,
+        -0.28,
+        0.12,
+        0.28
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "wheel",
+          "motions": [
+            "turnX"
+          ],
+          "means": "the wheel on its hub: turnX, one tooth is 0.52 rad, forward only"
+        },
+        {
+          "name": "pawl",
+          "motions": [
+            "turnX"
+          ],
+          "means": "the pawl: turnX 0 down on the teeth, about 0.15 to lift over a tooth"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "pawl"
+      ],
+      "from": "2026-12-30-ratchet"
+    },
+    {
+      "id": "pigeonhole-sorter",
+      "name": "Pigeonhole sorter",
+      "depicts": "A mail-room rack of twelve cubbies in three rows, a slip in several and a tab on each row, one slip sliding into its cubby, 32 by 80 by 90 cm",
+      "labels": [
+        "pigeonholes",
+        "mail sorter",
+        "sorting",
+        "routing",
+        "inbox",
+        "event log",
+        "scoped events",
+        "partition",
+        "buckets",
+        "triage"
+      ],
+      "category": "record",
+      "size": [
+        0.33,
+        0.8,
+        0.9
+      ],
+      "box": [
+        -0.16,
+        0,
+        -0.4,
+        0.17,
+        0.9,
+        0.4
+      ],
+      "foot": [
+        -0.16,
+        -0.4,
+        0.16,
+        0.4
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "slip",
+          "motions": [
+            "moveX"
+          ],
+          "means": "the slip being posted: moveX 0 in its cubby, up to 0.3 out in front of it"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "slip"
+      ],
+      "from": "2026-12-29-diderot"
     },
     {
       "id": "analogue-meter",
@@ -1248,7 +1369,8 @@
         "corpus",
         "records",
         "RAG",
-        "memory"
+        "memory",
+        "citations"
       ],
       "category": "storage",
       "size": [
@@ -1723,7 +1845,8 @@
         "on-prem",
         "private compute",
         "desktop",
-        "PC"
+        "PC",
+        "CPU"
       ],
       "category": "machine",
       "size": [
@@ -2117,7 +2240,8 @@
         "bring-up",
         "processor",
         "die",
-        "evaluation board"
+        "evaluation board",
+        "CPU core"
       ],
       "category": "machine",
       "size": [
