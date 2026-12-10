@@ -2814,6 +2814,64 @@
       "from": "2026-11-30-safe-anything"
     },
     {
+      "id": "card-catalogue",
+      "name": "Card catalogue",
+      "depicts": "A library card catalogue, 50 by 72 by 100 cm: ten small drawers in two columns of five, each with its label holder and pull, one drawer drawn out 30 cm on its rails with its index cards standing in it",
+      "labels": [
+        "memory",
+        "team memory",
+        "catalogue",
+        "card index",
+        "citation",
+        "retrieval",
+        "index",
+        "library",
+        "lookup",
+        "knowledge",
+        "Diderot"
+      ],
+      "category": "storage",
+      "size": [
+        0.501,
+        0.72,
+        1
+      ],
+      "box": [
+        -0.25,
+        0,
+        -0.36,
+        0.251,
+        1,
+        0.36
+      ],
+      "foot": [
+        -0.25,
+        -0.36,
+        0.25,
+        0.36
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "drawer",
+          "motions": [
+            "moveX"
+          ],
+          "means": "the drawer drawn out: moveX 0 shut, 0.3 out on its rails"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "drawer"
+      ],
+      "from": "2026-12-01-diderot"
+    },
+    {
       "id": "pallet",
       "name": "Pallet",
       "depicts": "A 1 by 0.9 m pallet: three runners under seven deck boards, 13 cm high",
