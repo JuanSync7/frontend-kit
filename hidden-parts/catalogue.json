@@ -2636,6 +2636,63 @@
       "from": "2026-12-05-tesseract-npu"
     },
     {
+      "id": "glove-box",
+      "name": "Glove box",
+      "depicts": "A laboratory glove box, 120 by 64 by 70 cm: a sealed glass chamber on a steel base with four corner posts, two glove ports and a viewing panel on its face (+z), a hatch at each end, a plate across the middle with a slot, and a tray that rides the floor from one hatch to the other",
+      "labels": [
+        "quarantine",
+        "clean room",
+        "glove box",
+        "sandbox",
+        "untrusted",
+        "foreign code",
+        "isolation",
+        "transplant",
+        "airlock",
+        "wall between"
+      ],
+      "category": "machine",
+      "size": [
+        1.204,
+        0.672,
+        0.702
+      ],
+      "box": [
+        -0.602,
+        0,
+        -0.322,
+        0.602,
+        0.702,
+        0.35
+      ],
+      "foot": [
+        -0.6,
+        -0.32,
+        0.6,
+        0.32
+      ],
+      "stands": "top",
+      "front": "z",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "tray",
+          "motions": [
+            "moveX"
+          ],
+          "means": "the tray with its card: moveX 0 at the left hatch, 0.8 at the right hatch"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "tray"
+      ],
+      "from": "2026-12-07-skill-transplant"
+    },
+    {
       "id": "stamp-press",
       "name": "Bench stamp press",
       "depicts": "A bench press for an evidence stamp, 36 by 40 by 77 cm: a base with a 30 by 24 cm result card on it, a column with an arm, a lever with a ball, and a ram carrying a 20 cm stamp head that comes down onto the card",
