@@ -2369,6 +2369,74 @@
       "from": "library"
     },
     {
+      "id": "trainium-tray",
+      "name": "Trainium2 server tray",
+      "depicts": "An 80 by 78 cm server tray of sixteen Trainium2 chips in four rows of four under heat spreaders, four fans in its +x front panel, and a flat kernel band that waits in the lane behind the chips, lifts and sweeps over them row by row",
+      "labels": [
+        "Trainium",
+        "Trainium2",
+        "trn2",
+        "AWS Trainium",
+        "NeuronCore",
+        "fused kernel",
+        "megakernel",
+        "tensor parallel",
+        "serving box",
+        "inference accelerator"
+      ],
+      "category": "machine",
+      "size": [
+        0.8,
+        0.78,
+        0.1
+      ],
+      "box": [
+        -0.4,
+        0,
+        -0.39,
+        0.4,
+        0.1,
+        0.39
+      ],
+      "foot": [
+        -0.4,
+        -0.39,
+        0.4,
+        0.39
+      ],
+      "stands": "top",
+      "front": "x",
+      "params": {},
+      "anchors": {
+        "uplink": {
+          "at": [
+            0.4,
+            0.03,
+            -0.3
+          ],
+          "kind": "port",
+          "means": "the network lead, low on the front panel"
+        }
+      },
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "kernel",
+          "motions": [
+            "moveY",
+            "moveZ"
+          ],
+          "means": "the fused kernel, a band: moveY 0.04 lifts it clear of the chips, moveZ 0..0.62 sweeps it from the lane to the last row"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "kernel"
+      ],
+      "from": "2026-11-21-trnrt"
+    },
+    {
       "id": "pallet",
       "name": "Pallet",
       "depicts": "A 1 by 0.9 m pallet: three runners under seven deck boards, 13 cm high",
