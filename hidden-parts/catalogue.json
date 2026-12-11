@@ -278,6 +278,64 @@
       "from": "2026-12-10-agentbrakes"
     },
     {
+      "id": "witness-board",
+      "name": "Two-reading witness board",
+      "depicts": "A standing board, 100 by 70 cm on two posts, with two raised panels side by side, each the same short run of a counter drawn as three waveforms (clock, enable and clear, count) that differ only at the end: reading A holds the count, reading B clears it. A 20 by 12 cm pick tab slides along the top of the board to the reading the designer says is right",
+      "labels": [
+        "witness",
+        "counterexample",
+        "two readings",
+        "ambiguity",
+        "clarification",
+        "designer question",
+        "spec question",
+        "timing diagram",
+        "waveform",
+        "compare runs",
+        "pick one"
+      ],
+      "category": "record",
+      "size": [
+        0.4,
+        1,
+        1.2
+      ],
+      "box": [
+        -0.2,
+        0,
+        -0.5,
+        0.2,
+        1.2,
+        0.5
+      ],
+      "foot": [
+        -0.2,
+        -0.5,
+        0.2,
+        0.5
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "pick",
+          "motions": [
+            "moveZ"
+          ],
+          "means": "the pick tab: moveZ 0 between the readings, −0.25 over reading A, 0.25 over reading B"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "pick"
+      ],
+      "from": "2026-12-11-leanhardware"
+    },
+    {
       "id": "conveyor",
       "name": "Belt conveyor",
       "depicts": "A 2.26 m belt on legs with side rails and slats; stations straddle it",
