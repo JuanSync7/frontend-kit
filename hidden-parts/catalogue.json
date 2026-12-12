@@ -377,6 +377,89 @@
       "from": "2026-12-11-leanhardware"
     },
     {
+      "id": "figure-proof-desk",
+      "name": "Figure proofing desk",
+      "depicts": "A proofing desk, 64 by 96 cm and 88 cm high: on its top a 52 by 50 cm sheet with a figure, a bar chart, as it was drawn, a ruled rail, and a 30 cm wide proof of a printed column with the same chart at its print size between lines of text. A straightedge slides over the rail down the desk, and on it a gauge as wide as the column, 30 cm, comes to the chart’s labels",
+      "labels": [
+        "figure",
+        "print proof",
+        "column width",
+        "print size",
+        "contact sheet",
+        "proof sheet",
+        "column gauge",
+        "figure audit",
+        "plot at print size",
+        "camera-ready",
+        "readability"
+      ],
+      "category": "record",
+      "size": [
+        0.64,
+        0.96,
+        0.958
+      ],
+      "box": [
+        -0.32,
+        0,
+        -0.48,
+        0.32,
+        0.958,
+        0.48
+      ],
+      "foot": [
+        -0.32,
+        -0.48,
+        0.32,
+        0.48
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "edge",
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveX",
+              "range": [
+                -0.25,
+                0.17
+              ],
+              "by": "the ruled rail it rides over"
+            }
+          ],
+          "means": "the straightedge across the desk: moveX −0.25 at the head of the column, 0.17 on the labels of the printed chart"
+        },
+        {
+          "name": "gauge",
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveX",
+              "range": [
+                -0.25,
+                0.17
+              ],
+              "by": "the ruled rail it rides over",
+              "with": "edge",
+              "times": 1
+            }
+          ],
+          "means": "the column gauge on the straightedge: give it the straightedge’s track"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "gauge"
+      ],
+      "from": "2026-12-12-figure-police"
+    },
+    {
       "id": "conveyor",
       "name": "Belt conveyor",
       "depicts": "A 2.26 m belt on legs with side rails and slats; stations straddle it",
