@@ -1,0 +1,430 @@
+{
+  "schema": "pen-ink-catalogue/1",
+  "parts": [
+    {
+      "id": "box",
+      "name": "Box",
+      "depicts": "A plain closed box: a crate, a parcel, a plinth",
+      "labels": [
+        "box",
+        "crate",
+        "parcel",
+        "block",
+        "plinth",
+        "case"
+      ],
+      "category": "block",
+      "stands": "floor",
+      "params": {
+        "w": {
+          "default": 200,
+          "min": 10,
+          "max": 2000,
+          "means": "along x, world units"
+        },
+        "d": {
+          "default": 140,
+          "min": 10,
+          "max": 2000,
+          "means": "along y, world units"
+        },
+        "h": {
+          "default": 120,
+          "min": 5,
+          "max": 2000,
+          "means": "height, world units"
+        }
+      }
+    },
+    {
+      "id": "book",
+      "name": "Closed book",
+      "depicts": "A closed hardback lying flat, its page block set in from the boards",
+      "labels": [
+        "book",
+        "hardback",
+        "volume",
+        "manual",
+        "notebook"
+      ],
+      "category": "block",
+      "stands": "floor",
+      "params": {
+        "w": {
+          "default": 160,
+          "min": 40,
+          "max": 600,
+          "means": "along x"
+        },
+        "d": {
+          "default": 230,
+          "min": 40,
+          "max": 600,
+          "means": "along y"
+        },
+        "h": {
+          "default": 30,
+          "min": 6,
+          "max": 120,
+          "means": "thickness"
+        }
+      }
+    },
+    {
+      "id": "vase",
+      "name": "Baluster vase",
+      "depicts": "A turned vase with a foot, a full belly, a narrow neck and a flared lip, painted with a key fret, a lotus band, neck flutes and a wave at the foot",
+      "labels": [
+        "vase",
+        "vessel",
+        "urn",
+        "jar",
+        "pot",
+        "pottery",
+        "ceramic"
+      ],
+      "category": "vessel",
+      "stands": "floor",
+      "params": {
+        "height": {
+          "default": 258,
+          "min": 120,
+          "max": 600,
+          "means": "world units, foot to lip"
+        },
+        "belly": {
+          "default": 74,
+          "min": 50,
+          "max": 95,
+          "means": "widest radius, world units at the default height"
+        },
+        "pattern": {
+          "default": true,
+          "means": "paint the design on it"
+        }
+      }
+    },
+    {
+      "id": "rose",
+      "name": "Rose",
+      "depicts": "An open garden rose: a tight spiral of cupped petals at the heart, opening rings round it, tips turned back",
+      "labels": [
+        "rose",
+        "flower",
+        "bloom",
+        "blossom",
+        "garden"
+      ],
+      "category": "flower",
+      "stands": "free",
+      "params": {
+        "head": {
+          "default": [
+            0,
+            0,
+            300
+          ],
+          "means": "where the head sits, from the stem base (world units)"
+        },
+        "facing": {
+          "default": [
+            0.3,
+            0.3,
+            1
+          ],
+          "means": "which way the head faces"
+        },
+        "size": {
+          "default": 1,
+          "min": 0.5,
+          "max": 2,
+          "means": "scale of the head"
+        },
+        "stem": {
+          "default": 2.2,
+          "min": 0.8,
+          "max": 6,
+          "means": "stem radius"
+        },
+        "turn": {
+          "default": 0,
+          "min": 0,
+          "max": 360,
+          "means": "spin of the head about its own axis, degrees"
+        },
+        "open": {
+          "default": 0.7,
+          "min": 0.2,
+          "max": 1,
+          "means": "how open the outer ring is"
+        }
+      }
+    },
+    {
+      "id": "tulip",
+      "name": "Tulip",
+      "depicts": "A tulip: six smooth petals in two rings, a deep cup whose tips turn in",
+      "labels": [
+        "tulip",
+        "flower",
+        "bulb",
+        "cup",
+        "spring"
+      ],
+      "category": "flower",
+      "stands": "free",
+      "params": {
+        "head": {
+          "default": [
+            0,
+            0,
+            300
+          ],
+          "means": "where the head sits, from the stem base (world units)"
+        },
+        "facing": {
+          "default": [
+            0.3,
+            0.3,
+            1
+          ],
+          "means": "which way the head faces"
+        },
+        "size": {
+          "default": 1,
+          "min": 0.5,
+          "max": 2,
+          "means": "scale of the head"
+        },
+        "stem": {
+          "default": 2.2,
+          "min": 0.8,
+          "max": 6,
+          "means": "stem radius"
+        },
+        "turn": {
+          "default": 0,
+          "min": 0,
+          "max": 360,
+          "means": "spin of the head about its own axis, degrees"
+        }
+      }
+    },
+    {
+      "id": "daisy",
+      "name": "Daisy",
+      "depicts": "A daisy: a ring of narrow white rays round a domed, seeded centre",
+      "labels": [
+        "daisy",
+        "marguerite",
+        "chamomile",
+        "flower",
+        "wildflower"
+      ],
+      "category": "flower",
+      "stands": "free",
+      "params": {
+        "head": {
+          "default": [
+            0,
+            0,
+            300
+          ],
+          "means": "where the head sits, from the stem base (world units)"
+        },
+        "facing": {
+          "default": [
+            0.3,
+            0.3,
+            1
+          ],
+          "means": "which way the head faces"
+        },
+        "size": {
+          "default": 1,
+          "min": 0.5,
+          "max": 2,
+          "means": "scale of the head"
+        },
+        "stem": {
+          "default": 2.2,
+          "min": 0.8,
+          "max": 6,
+          "means": "stem radius"
+        },
+        "turn": {
+          "default": 0,
+          "min": 0,
+          "max": 360,
+          "means": "spin of the head about its own axis, degrees"
+        },
+        "rays": {
+          "default": 21,
+          "min": 12,
+          "max": 34,
+          "means": "how many rays"
+        }
+      }
+    },
+    {
+      "id": "lily",
+      "name": "Lily",
+      "depicts": "A lily: six long pointed petals curling back, spotted near the throat, long stamens and a pistil",
+      "labels": [
+        "lily",
+        "stargazer",
+        "trumpet",
+        "flower",
+        "bloom"
+      ],
+      "category": "flower",
+      "stands": "free",
+      "params": {
+        "head": {
+          "default": [
+            0,
+            0,
+            300
+          ],
+          "means": "where the head sits, from the stem base (world units)"
+        },
+        "facing": {
+          "default": [
+            0.3,
+            0.3,
+            1
+          ],
+          "means": "which way the head faces"
+        },
+        "size": {
+          "default": 1,
+          "min": 0.5,
+          "max": 2,
+          "means": "scale of the head"
+        },
+        "stem": {
+          "default": 2.2,
+          "min": 0.8,
+          "max": 6,
+          "means": "stem radius"
+        },
+        "turn": {
+          "default": 0,
+          "min": 0,
+          "max": 360,
+          "means": "spin of the head about its own axis, degrees"
+        }
+      }
+    },
+    {
+      "id": "lavender",
+      "name": "Lavender sprig",
+      "depicts": "A lavender sprig: a slim stem ending in a spike of small florets in whorls, smaller toward the tip",
+      "labels": [
+        "lavender",
+        "sprig",
+        "herb",
+        "spike",
+        "flower"
+      ],
+      "category": "flower",
+      "stands": "free",
+      "params": {
+        "head": {
+          "default": [
+            0,
+            0,
+            300
+          ],
+          "means": "where the head sits, from the stem base (world units)"
+        },
+        "facing": {
+          "default": [
+            0.3,
+            0.3,
+            1
+          ],
+          "means": "which way the head faces"
+        },
+        "size": {
+          "default": 1,
+          "min": 0.5,
+          "max": 2,
+          "means": "scale of the head"
+        },
+        "stem": {
+          "default": 2.2,
+          "min": 0.8,
+          "max": 6,
+          "means": "stem radius"
+        },
+        "turn": {
+          "default": 0,
+          "min": 0,
+          "max": 360,
+          "means": "spin of the head about its own axis, degrees"
+        },
+        "whorls": {
+          "default": 9,
+          "min": 4,
+          "max": 14,
+          "means": "rings of florets up the spike"
+        }
+      }
+    },
+    {
+      "id": "leaf",
+      "name": "Leaf",
+      "depicts": "A lance-shaped leaf with a midrib and slanting veins, folded a little along its middle and drooping to its tip",
+      "labels": [
+        "leaf",
+        "foliage",
+        "greenery",
+        "blade",
+        "frond"
+      ],
+      "category": "leaf",
+      "stands": "free",
+      "params": {
+        "length": {
+          "default": 90,
+          "min": 20,
+          "max": 300,
+          "means": "world units"
+        },
+        "width": {
+          "default": 22,
+          "min": 5,
+          "max": 120,
+          "means": "full width at the widest, world units"
+        },
+        "dir": {
+          "default": [
+            1,
+            0,
+            0.6
+          ],
+          "means": "which way it leaves its stem"
+        },
+        "droop": {
+          "default": 0.6,
+          "min": 0,
+          "max": 2,
+          "means": "how far it bends down toward the tip"
+        },
+        "fold": {
+          "default": 0.25,
+          "min": 0,
+          "max": 0.8,
+          "means": "V along the midrib"
+        },
+        "roll": {
+          "default": 0,
+          "min": -90,
+          "max": 90,
+          "means": "turn about its own midrib, degrees"
+        }
+      }
+    }
+  ]
+}

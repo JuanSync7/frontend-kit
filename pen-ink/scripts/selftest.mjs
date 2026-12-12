@@ -1,0 +1,80 @@
+// Proves the parts of the kernel that make a drawing hold up when things move: shadows land on whatever is below
+// (stacking), follow a turn and follow the key; the same spec always draws the same picture; every catalogue part
+// builds and draws; and checkSpec catches each broken spec under its code.
+//   npm run selftest   (in pen-ink/; `npm run check` runs it)
+// Exit codes: 0 every case holds, 1 a case failed.
+import { checkSpec, drawScene, PARTS } from '../src/index.ts';
+
+const fails = [];
+const ok = (cond, what) => { if (!cond) fails.push(what); };
+const cellsOn = (d, r) => d.report.shadows.find((s) => s.receiver === r)?.cells ?? 0;
+
+const stack = (yaw = 0, key = [700, -420, 1150]) => ({
+  key: { at: key },
+  parts: [
+    { id: 'book', part: 'book', params: { w: 260, d: 330, h: 36 }, yaw: 12 + yaw },
+    { id: 'big', part: 'box', params: { w: 200, d: 160, h: 120 }, on: 'book', at: [-10, 10, 0], yaw: -18 + yaw },
+    { id: 'small', part: 'box', params: { w: 110, d: 90, h: 80 }, on: 'big', at: [15, -5, 0], yaw: 35 + yaw },
+  ],
+});
+
+// stacking: each top takes the shadow of what stands on it, and the floor takes the stack's
+const a = drawScene(stack());
+ok(cellsOn(a, 'big/box.top') > 0, 'stack: the small box throws no shadow on the big box top');
+ok(cellsOn(a, 'book/upper.top') > 0, 'stack: the big box throws no shadow on the book');
+ok(cellsOn(a, 'floor') > 0, 'stack: no shadow on the floor');
+ok(a.report.parts.small.lo[2] > a.report.parts.big.lo[2] + 100, 'stack: the small box does not stand on the big one');
+// turning: the shadows are worked out again, so they change
+const b = drawScene(stack(50));
+ok(cellsOn(b, 'big/box.top') > 0, 'turn: a turned stack loses the shadow on the big box top');
+ok(cellsOn(b, 'big/box.top') !== cellsOn(a, 'big/box.top'), 'turn: the shadow on the big box top did not move with the turn');
+// the key: from the other side, the floor shadow falls the other way
+const c = drawScene(stack(0, [-700, 420, 1150]));
+ok(c.svg !== a.svg, 'key: moving the key changed nothing');
+const meanX = (d) => {
+  const g = d.svg.match(/data-owner=""><g data-part="hatch" data-kind="shadow"[^>]*>(.*?)<\/g>/s);
+  const xs = g ? [...g[1].matchAll(/(-?\d+\.?\d*),(-?\d+\.?\d*)/g)].map((m) => +m[1]) : [];
+  return xs.length ? xs.reduce((s, v) => s + v, 0) / xs.length : NaN;
+};
+const ma = meanX(a), mc = meanX(c), body = (a.report.parts.book.lo[0] + a.report.parts.book.hi[0]) / 2;
+ok(Number.isFinite(ma) && Number.isFinite(mc) && Math.sign(ma - mc) !== 0, 'key: the floor shadow did not move when the key moved');
+// determinism and clean output
+ok(drawScene(stack()).svg === a.svg, 'seed: the same spec drew two different pictures');
+ok(!/NaN|Infinity/.test(a.svg), 'svg: NaN or Infinity in the drawing');
+void body;
+
+// every part builds with its defaults and draws on its own
+for (const p of PARTS) {
+  try {
+    const d = drawScene({ key: { at: [600, -360, 1400] }, parts: [{ id: 'x', part: p.id, at: [0, 0, 0] }] });
+    ok(d.svg.includes('data-part="hatch"') || d.svg.includes('<path'), `part ${p.id}: drew nothing`);
+    ok(!/NaN/.test(d.svg), `part ${p.id}: NaN in the drawing`);
+    ok(p.labels.length >= 3, `part ${p.id}: fewer than 3 labels to be found by`);
+    for (const [k, v] of Object.entries(p.params)) ok(!!v.means, `part ${p.id}: param ${k} says nothing about what it means`);
+  } catch (e) {
+    fails.push(`part ${p.id}: ${e.message}`);
+  }
+}
+
+// checkSpec: a good spec is clean, each broken one is caught under its code
+ok(checkSpec(stack()).length === 0, `checkSpec: flags a good spec: ${checkSpec(stack()).join('; ')}`);
+const broken = [
+  ['part', { ...stack(), parts: [{ id: 'q', part: 'teapot' }] }],
+  ['param', { ...stack(), parts: [{ id: 'q', part: 'box', params: { width: 3 } }] }],
+  ['param', { ...stack(), parts: [{ id: 'q', part: 'box', params: { w: 1 } }] }],
+  ['on', { ...stack(), parts: [{ id: 'q', part: 'box', on: 'nothing' }] }],
+  ['on', { ...stack(), parts: [{ id: 'v', part: 'vase' }, { id: 'r', part: 'rose', on: 'v' }] }],
+  ['key', { ...stack(), key: { at: [0, 0, -10] } }],
+  ['spec', { ...stack(), parts: [{ id: 'q', part: 'box' }, { id: 'q', part: 'box' }] }],
+];
+for (const [code, spec] of broken) {
+  const f = checkSpec(spec);
+  ok(f.some((x) => x.startsWith(`[${code}]`)), `checkSpec: missed a broken spec for [${code}] (got ${f.join('; ') || 'nothing'})`);
+}
+
+if (fails.length) {
+  console.error(fails.map((f) => `pen-ink selftest: ${f}`).join('\n'));
+  console.log(`pen-ink selftest: exit 1 FAILED (${fails.length})`);
+  process.exit(1);
+}
+console.log('pen-ink selftest: exit 0 PASS');

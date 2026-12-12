@@ -1,0 +1,283 @@
+// One source: JuanSync7/frontend-kit, pen-ink/src (@juansync7/pen-ink). A project's copy is synced from it, never edited.
+/** A surface to ink: paper under it, its paint, its strokes and its edges, cut into pieces for painter's order.
+ *  Every stroke takes its tone point by point from the key, so nothing here is tuned by hand. */
+import { Ink, polyD } from './ink.ts';
+import { LIMITS, type Palette } from './limits.ts';
+import type { Surface } from './surface.ts';
+import { clamp, dist, smooth, type V2, type V3 } from './vec.ts';
+import { gapAt, inkAt, widthAt, type Camera, type Light } from './view.ts';
+
+export interface Ctx {
+  cam: Camera;
+  light: Light;
+  pal: Palette;
+  rand: () => number;
+  /** Depth range of the whole scene, for line weight by depth. */
+  dmin: number;
+  dmax: number;
+}
+
+export interface Item {
+  owner: string;
+  depth: number;
+  fill: string;
+  paint: string;
+  hatch: Ink;
+  shadow: Ink;
+  outline: string;
+  /** For a flat surface: the surface, so it can receive cast shadows. */
+  receiver?: Surface;
+}
+
+interface Vert {
+  sc: V2;
+  p: V3;
+  t: number;
+  vis: boolean;
+  facing: boolean;
+  dn: number;
+  fi: number;
+  fj: number;
+}
+
+const neg = (n: V3): V3 => [-n[0], -n[1], -n[2]];
+const median = (a: number[]) => {
+  if (!a.length) return 0;
+  const s = [...a].sort((x, y) => x - y);
+  return s[s.length >> 1];
+};
+const pct = (a: number[], q: number) => {
+  if (!a.length) return 0;
+  const s = [...a].sort((x, y) => x - y);
+  return s[Math.min(s.length - 1, Math.floor(q * s.length))];
+};
+
+export function drawSurface(s: Surface, ctx: Ctx, owner: string): Item[] {
+  const { cam, light, pal } = ctx;
+  const ni = s.P.length, nj = s.P[0].length;
+  const nJ = s.closedJ ? nj : nj - 1;
+  const colOf = (j: number) => (s.closedJ ? ((j % nj) + nj) % nj : Math.min(nj - 1, Math.max(0, j)));
+  const [cI, cJ] = s.chunks ?? (s.planar ? [1, 1] : s.closedJ ? [LIMITS.chunksAlong, LIMITS.chunksAround] : [1, 1]);
+  const chunkOf = (fi: number, fj: number) => {
+    const a = Math.min(cI - 1, Math.max(0, Math.floor((fi / Math.max(1e-9, ni - 1)) * cI)));
+    const b = Math.min(cJ - 1, Math.max(0, Math.floor((((fj % nJ) + nJ) % nJ) / nJ * cJ)));
+    return a * cJ + b;
+  };
+  const items: Item[] = [];
+  const depths: number[][] = [];
+  for (let k = 0; k < cI * cJ; k++) {
+    items.push({ owner, depth: 0, fill: '', paint: '', hatch: new Ink(pal), shadow: new Ink(pal), outline: '', receiver: s.planar ? s : undefined });
+    depths.push([]);
+  }
+
+  const at = (fi: number, fj: number): { p: V3; n: V3 } => {
+    const i0 = Math.min(ni - 2, Math.max(0, Math.floor(fi)));
+    const ti = ni > 1 ? clamp(fi - i0) : 0;
+    const jj = s.closedJ ? fj : clamp(fj, 0, nJ);
+    const j0 = Math.min(nJ - 1, Math.max(0, Math.floor(jj)));
+    const tj = jj - j0;
+    const a = colOf(j0), b = colOf(j0 + 1);
+    const bl = (g: V3[][]): V3 => {
+      const r0 = g[i0], r1 = g[Math.min(ni - 1, i0 + 1)];
+      return [0, 1, 2].map((k) => {
+        const top = r0[a][k] * (1 - tj) + r0[b][k] * tj;
+        const bot = r1[a][k] * (1 - tj) + r1[b][k] * tj;
+        return top * (1 - ti) + bot * ti;
+      }) as V3;
+    };
+    return { p: bl(s.P), n: bl(s.N) };
+  };
+  const c = at((ni - 1) / 2, nJ / 2);
+  const mid = light.term(c.p, c.n);
+  const span = ctx.dmax - ctx.dmin || 1;
+  const vert = (fi: number, fj: number): Vert => {
+    const { p, n } = at(fi, fj);
+    const facing = cam.facing(n);
+    const vis = facing || !!s.twoSided;
+    const ne = facing ? n : neg(n);
+    let t = Math.min(LIMITS.faceMax, light.flat(ne) + light.term(p, ne) - mid) * (1 - (s.pale ?? 0)) + (s.occluded ?? 0);
+    if (!facing && s.twoSided) t += LIMITS.backside;
+    return { sc: cam.P(p), p, t: clamp(t), vis, facing, dn: clamp((ctx.dmax - cam.depth(p)) / span), fi, fj };
+  };
+
+  // ---- strokes ------------------------------------------------------------------------------------------------
+  const weight = s.ink ?? 1;
+  const emit = (L: Vert[], kind: 'main' | 'cross') => {
+    const n = L.length;
+    let k = 0;
+    while (k < n) {
+      while (k < n && !L[k].vis) k++;
+      let e = k;
+      while (e < n && L[e].vis) e++;
+      if (e - k >= 2) {
+        const run = L.slice(k, e);
+        const fades = run.map((v) =>
+          kind === 'main' ? inkAt(v.t) : smooth(LIMITS.tCross - LIMITS.xFade, LIMITS.tCross + LIMITS.xFade, v.t) * inkAt(v.t));
+        const ws = run.map((v, m) => {
+          let tap = 1;
+          if (kind === 'main' && s.taper === 'lin') tap = 1 - 0.97 * ((k + m) / (n - 1));
+          else if (m === 0 || m === run.length - 1) tap = LIMITS.taperEnd;
+          const dw = 1 + LIMITS.depthWide - (LIMITS.depthWide + LIMITS.depthNarrow) * v.dn;
+          return widthAt(v.t) * tap * (0.35 + 0.65 * fades[m]) * dw * weight;
+        });
+        const jit = (ctx.rand() * 2 - 1) * LIMITS.jitter;
+        for (let m = 0; m < run.length - 1; m++) {
+          const a = run[m], b = run[m + 1];
+          const it = items[chunkOf((a.fi + b.fi) / 2, (a.fj + b.fj) / 2)];
+          const tm = (a.t + b.t) / 2;
+          it.hatch.seg(a.sc, b.sc, ws[m], ws[m + 1], tm + jit - LIMITS.depthLight * a.dn, (fades[m] + fades[m + 1]) / 2);
+          it.hatch.tones.push(tm);
+        }
+      }
+      k = e;
+    }
+  };
+
+  // lines of constant i (strokes along j), stepped along i until the gap the tone asks for is reached
+  const along = (dir: 'i' | 'j') => {
+    const lo = 0, hi = dir === 'i' ? ni - 1 : nJ - (s.closedJ ? 1e-6 : 0);
+    const other = dir === 'i' ? nJ : ni - 1;
+    const sub = s.planar ? 1 : 2;
+    const cells = dir === 'i' ? nJ : ni - 1;
+    const count = Math.max(6, cells * sub);
+    const line = (f: number): Vert[] => {
+      const out: Vert[] = [];
+      for (let m = 0; m <= count; m++) {
+        const g = (m / count) * other;
+        out.push(dir === 'i' ? vert(f, g) : vert(g, f));
+      }
+      return out;
+    };
+    let f = lo, prev: Vert[] | null = null, last: Vert[] | null = null, step = 0.01;
+    let any = false;
+    while (f <= hi + 1e-9) {
+      const L = line(f);
+      const vis = L.filter((v) => v.vis);
+      if (vis.length) {
+        const tq = pct(vis.map((v) => v.t), 0.75);
+        const need = gapAt(tq) * (dir === 'i' ? 1 : LIMITS.crossStep);
+        const ok = dir === 'i' ? tq >= LIMITS.tFade : vis.some((v) => v.t > LIMITS.tCross - LIMITS.xFade);
+        let place = false;
+        if (ok) {
+          if (!last) place = true;
+          else {
+            const ds: number[] = [];
+            for (let m = 0; m < L.length; m++) if (L[m].vis && last[m].vis) ds.push(dist([...L[m].sc, 0], [...last[m].sc, 0]));
+            place = !ds.length || median(ds) >= need;
+          }
+        }
+        if (place) {
+          emit(L, dir === 'i' ? 'main' : 'cross');
+          last = L;
+          any = true;
+        }
+      }
+      if (prev) {
+        const ds: number[] = [];
+        for (let m = 0; m < L.length; m += Math.max(1, L.length >> 3)) ds.push(dist([...L[m].sc, 0], [...prev[m].sc, 0]));
+        const moved = median(ds) / step;
+        step = clamp(0.35 / Math.max(moved, 1e-6), 1e-4, 0.25);
+      }
+      prev = L;
+      f += step;
+    }
+    return any;
+  };
+  along('i');
+  if (s.cross !== false) along('j');
+
+  // ---- paper, paint and edges per cell ------------------------------------------------------------------------
+  const fills: string[][] = items.map(() => []);
+  const edges: string[][] = items.map(() => []);
+  const sil: string[][] = items.map(() => []);
+  const cellFacing: boolean[][] = [];
+  for (let i = 0; i < ni - 1; i++) {
+    const row: boolean[] = [];
+    for (let j = 0; j < nJ; j++) {
+      const a = s.N[i][colOf(j)], b = s.N[i + 1][colOf(j)], c2 = s.N[i + 1][colOf(j + 1)], d = s.N[i][colOf(j + 1)];
+      const nn: V3 = [a[0] + b[0] + c2[0] + d[0], a[1] + b[1] + c2[1] + d[1], a[2] + b[2] + c2[2] + d[2]];
+      const facing = cam.facing(nn);
+      row.push(facing);
+      if (!facing && !s.twoSided) continue;
+      const pts = [s.P[i][colOf(j)], s.P[i + 1][colOf(j)], s.P[i + 1][colOf(j + 1)], s.P[i][colOf(j + 1)]];
+      const k = chunkOf(i + 0.5, j + 0.5);
+      fills[k].push(polyD(pts.map((p) => cam.P(p))));
+      const cp: V3 = [0, 1, 2].map((q) => (pts[0][q] + pts[1][q] + pts[2][q] + pts[3][q]) / 4) as V3;
+      depths[k].push(cam.depth(cp));
+    }
+    cellFacing.push(row);
+  }
+  const visCell = (i: number, j: number) => {
+    if (i < 0 || i >= ni - 1) return false;
+    if (s.closedJ) j = ((j % nJ) + nJ) % nJ;
+    if (j < 0 || j >= nJ) return false;
+    return s.twoSided || cellFacing[i][j];
+  };
+  const seg = (bucket: string[][], pa: V3, pb: V3, fi: number, fj: number) => {
+    const a = cam.P(pa), b = cam.P(pb);
+    bucket[chunkOf(fi, fj)].push(`M${a[0].toFixed(1)},${a[1].toFixed(1)}L${b[0].toFixed(1)},${b[1].toFixed(1)}`);
+  };
+  const E = s.edges ?? {};
+  for (let j = 0; j < nJ; j++) {
+    if (E.i0 && visCell(0, j)) seg(edges, s.P[0][colOf(j)], s.P[0][colOf(j + 1)], 0, j + 0.5);
+    if (E.i1 && visCell(ni - 2, j)) seg(edges, s.P[ni - 1][colOf(j)], s.P[ni - 1][colOf(j + 1)], ni - 1, j + 0.5);
+  }
+  if (!s.closedJ)
+    for (let i = 0; i < ni - 1; i++) {
+      if (E.j0 && visCell(i, 0)) seg(edges, s.P[i][0], s.P[i + 1][0], i + 0.5, 0);
+      if (E.j1 && visCell(i, nJ - 1)) seg(edges, s.P[i][nj - 1], s.P[i + 1][nj - 1], i + 0.5, nJ);
+    }
+  if (s.silhouette && !s.twoSided)
+    for (let i = 0; i < ni - 1; i++)
+      for (let j = 0; j < nJ; j++) {
+        if (s.closedJ || j + 1 < nJ)
+          if (cellFacing[i][j] !== cellFacing[i][(j + 1) % nJ]) seg(sil, s.P[i][colOf(j + 1)], s.P[i + 1][colOf(j + 1)], i + 0.5, j + 1);
+        if (i + 1 < ni - 1 && cellFacing[i][j] !== cellFacing[i + 1][j]) seg(sil, s.P[i + 1][colOf(j)], s.P[i + 1][colOf(j + 1)], i + 1, j + 0.5);
+        if (s.closedI && i === 0 && cellFacing[0][j] !== cellFacing[ni - 2][j]) seg(sil, s.P[0][colOf(j)], s.P[0][colOf(j + 1)], 0, j + 0.5);
+      }
+
+  // paint: lines and dots in the surface's own (u, v)
+  const paints: string[][] = items.map(() => []);
+  const dots: string[][] = items.map(() => []);
+  if (s.paint) {
+    for (const pl of s.paint.lines ?? []) {
+      const pts: Vert[] = [];
+      for (let m = 0; m < pl.length; m++) {
+        const [u0, v0] = pl[m];
+        const [u1, v1] = pl[Math.min(pl.length - 1, m + 1)];
+        const steps = m === pl.length - 1 ? 1 : 3;
+        for (let q = 0; q < steps; q++) {
+          const tq = q / steps;
+          pts.push(vert((u0 + (u1 - u0) * tq) * (ni - 1), (v0 + (v1 - v0) * tq) * nJ));
+        }
+      }
+      for (let m = 0; m < pts.length - 1; m++) {
+        const a = pts[m], b = pts[m + 1];
+        if (!(a.facing && b.facing)) continue;
+        paints[chunkOf((a.fi + b.fi) / 2, (a.fj + b.fj) / 2)].push(`M${a.sc[0].toFixed(1)},${a.sc[1].toFixed(1)}L${b.sc[0].toFixed(1)},${b.sc[1].toFixed(1)}`);
+      }
+    }
+    for (const d of s.paint.dots ?? []) {
+      const v = vert(d.at[0] * (ni - 1), d.at[1] * nJ);
+      if (!v.facing) continue;
+      const r = d.r * cam.scale;
+      dots[chunkOf(v.fi, v.fj)].push(`M${(v.sc[0] - r).toFixed(1)},${v.sc[1].toFixed(1)}a${r.toFixed(2)},${(r * 0.8).toFixed(2)} 0 1,0 ${(2 * r).toFixed(2)},0a${r.toFixed(2)},${(r * 0.8).toFixed(2)} 0 1,0 ${(-2 * r).toFixed(2)},0`);
+    }
+  }
+
+  const w = s.weight ?? 1;
+  items.forEach((it, k) => {
+    it.depth = depths[k].length ? depths[k].reduce((a, b) => a + b, 0) / depths[k].length : -Infinity;
+    const dn = clamp((ctx.dmax - it.depth) / span);
+    const dw = 1 + LIMITS.depthWide - (LIMITS.depthWide + LIMITS.depthNarrow) * dn;
+    if (fills[k].length) it.fill = `<path d="${fills[k].join('')}" fill="${pal.paper}" stroke="${pal.paper}" stroke-width="0.3" stroke-linejoin="round"/>`;
+    if (paints[k].length || dots[k].length)
+      it.paint = (paints[k].length ? `<path d="${paints[k].join('')}" fill="none" stroke="${pal.strong}" stroke-width="${LIMITS.paint}" stroke-linecap="round"/>` : '') +
+        (dots[k].length ? `<path d="${dots[k].join('')}" fill="${pal.deep}"/>` : '');
+    it.outline = (edges[k].length ? `<path d="${edges[k].join('')}" fill="none" stroke="${pal.outline}" stroke-width="${(LIMITS.edge * w * dw).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"/>` : '') +
+      (sil[k].length ? `<path d="${sil[k].join('')}" fill="none" stroke="${pal.outline}" stroke-width="${(LIMITS.silhouette * w * dw).toFixed(2)}" stroke-linecap="round"/>` : '');
+    const box = fills[k].length;
+    it.hatch.area = box;
+  });
+  return items.filter((it) => it.depth > -Infinity);
+}
