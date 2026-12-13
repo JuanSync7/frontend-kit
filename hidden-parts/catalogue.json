@@ -278,6 +278,79 @@
       "from": "2026-12-10-agentbrakes"
     },
     {
+      "id": "boundary-fence",
+      "name": "Boundary fence with a swing gate",
+      "depicts": "A post-and-rail boundary fence between two plots, 2.2 m long and 1.05 m high, with a 71 cm framed gate at one end hung clear of its post on strap hinges. The gate swings on a vertical hinge and shuts against a latch post, and a no-entry notice is screwed to its middle rail",
+      "labels": [
+        "boundary",
+        "forbidden boundary",
+        "fence",
+        "swing gate",
+        "forbidden dependency",
+        "module boundary",
+        "architecture boundary",
+        "layering",
+        "no entry",
+        "keep out",
+        "import rule",
+        "perimeter"
+      ],
+      "category": "flow",
+      "size": [
+        0.1,
+        2.2,
+        1.05
+      ],
+      "box": [
+        -0.04,
+        0,
+        -1.1,
+        0.06,
+        1.05,
+        1.1
+      ],
+      "foot": [
+        -0.04,
+        -1.1,
+        0.04,
+        1.1
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {
+        "length": {
+          "default": 2.2,
+          "min": 1.6,
+          "max": 2.6,
+          "means": "along the fence (z), metres"
+        }
+      },
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "gate",
+          "motions": [
+            "turnY"
+          ],
+          "means": "the gate leaf on its hinge: turnY 0 shut in the line of the fence, −1 swung open into the plot behind (−x)"
+        },
+        {
+          "name": "notice",
+          "motions": [
+            "turnY"
+          ],
+          "means": "the no-entry notice on the gate: swings with it (the same turnY)"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "notice"
+      ],
+      "from": "2026-12-13-ael"
+    },
+    {
       "id": "witness-board",
       "name": "Two-reading witness board",
       "depicts": "A standing board, 100 by 70 cm on two posts, with two raised panels side by side, each the same short run of a counter drawn as three waveforms (clock, enable and clear, count) that differ only at the end: reading A holds the count, reading B clears it. A 20 by 12 cm pick tab slides along the top of the board to the reading the designer says is right",
