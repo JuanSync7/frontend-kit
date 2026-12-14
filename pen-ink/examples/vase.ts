@@ -1,5 +1,6 @@
 /** A vase of flowers, every piece a catalogue part placed like a function call: three roses, four tulips, five
- *  daisies, two lilies and six lavender sprigs, leaves round the rim and up the stems, in a painted baluster vase.
+ *  daisies, two lilies and six lavender sprigs, gathered into a dome, with leaves round the rim and up the stems,
+ *  in a painted baluster vase.
  *  Run: npx tsx examples/vase.ts out/vase.svg */
 import { writeFileSync } from 'node:fs';
 import { drawScene, type Placed, type Spec, type V3 } from '../src/index.ts';
@@ -11,11 +12,16 @@ const norm = (v: V3): V3 => {
 const MOUTH: V3 = [0, 0, 205];
 const CENTRE: V3 = [0, 0, 250];
 const TOWARD_VIEWER: V3 = [1, 1, 0];
+/** How tightly the heads gather: their spread across, and their spread in height round the middle of the dome. */
+const BUNCH = 0.62;
+const DOME = 440;
+const DOME_SQUEEZE = 0.8;
 
 /** One flower: its stem starts inside the vase, its head sits at `head` (world), facing out of the bunch. */
 let n = 0;
-function flower(part: string, head: V3, extra: Record<string, unknown> = {}, face = 0.35): Placed {
+function flower(part: string, spot: V3, extra: Record<string, unknown> = {}, face = 0.35): Placed {
   const k = n++;
+  const head: V3 = [spot[0] * BUNCH, spot[1] * BUNCH, DOME + (spot[2] - DOME) * DOME_SQUEEZE];
   const a = (k * 2.39996) % (Math.PI * 2);
   const at: V3 = [MOUTH[0] + Math.cos(a) * 9, MOUTH[1] + Math.sin(a) * 9, MOUTH[2]];
   const out = norm([head[0] - CENTRE[0], head[1] - CENTRE[1], head[2] - CENTRE[2]]);
@@ -23,8 +29,9 @@ function flower(part: string, head: V3, extra: Record<string, unknown> = {}, fac
   return { id: `${part}${k}`, part, at, params: { head: [head[0] - at[0], head[1] - at[1], head[2] - at[2]], facing, turn: (k * 47) % 360, ...extra } };
 }
 
-function leaf(at: V3, dir: V3, length: number, width: number, droop: number, roll = 0): Placed {
-  return { id: `leaf${n++}`, part: 'leaf', at, params: { dir, length, width, droop, fold: 0.3, roll } };
+function leaf(at: V3, dir: V3, length: number, width: number, droop: number, roll = 0, gather = 1): Placed {
+  const p: V3 = [at[0] * gather, at[1] * gather, at[2]];
+  return { id: `leaf${n++}`, part: 'leaf', at: p, params: { dir, length, width, droop, fold: 0.3, roll } };
 }
 
 const parts: Placed[] = [
@@ -62,10 +69,10 @@ const parts: Placed[] = [
   leaf([22, -32, 250], [0.5, -1, 0.45], 118, 33, 1.0, -10),
   leaf([40, -6, 250], [1, -0.35, 0.3], 100, 28, 1.2, 15),
   // leaves up the stems
-  leaf([-40, 20, 330], [-1, 0.3, 0.8], 80, 20, 0.6),
-  leaf([60, -40, 320], [1, -0.6, 0.7], 85, 20, 0.7),
-  leaf([20, 60, 315], [0.4, 1, 0.8], 80, 19, 0.6),
-  leaf([-60, -60, 335], [-0.8, -0.8, 0.9], 75, 18, 0.5),
+  leaf([-40, 20, 330], [-1, 0.3, 0.8], 80, 20, 0.6, 0, 0.7),
+  leaf([60, -40, 320], [1, -0.6, 0.7], 85, 20, 0.7, 0, 0.7),
+  leaf([20, 60, 315], [0.4, 1, 0.8], 80, 19, 0.6, 0, 0.7),
+  leaf([-60, -60, 335], [-0.8, -0.8, 0.9], 75, 18, 0.5, 0, 0.7),
 ];
 
 export const spec: Spec = {

@@ -1,9 +1,10 @@
 // Proves the parts of the kernel that make a drawing hold up when things move: shadows land on whatever is below
-// (stacking), follow a turn and follow the key; the same spec always draws the same picture; every catalogue part
-// builds and draws; and checkSpec catches each broken spec under its code.
+// (stacking), follow a turn and follow the key; every cast shadow reads as shade (its strokes close enough on screen
+// and all one direction, whatever the shape that casts it); the same spec always draws the same picture; every
+// catalogue part builds and draws; and checkSpec catches each broken spec under its code.
 //   npm run selftest   (in pen-ink/; `npm run check` runs it)
 // Exit codes: 0 every case holds, 1 a case failed.
-import { checkSpec, drawScene, PARTS } from '../src/index.ts';
+import { checkSpec, drawScene, LIMITS, PARTS } from '../src/index.ts';
 
 const fails = [];
 const ok = (cond, what) => { if (!cond) fails.push(what); };
@@ -38,6 +39,24 @@ const meanX = (d) => {
 };
 const ma = meanX(a), mc = meanX(c), body = (a.report.parts.book.lo[0] + a.report.parts.book.hi[0]) / 2;
 ok(Number.isFinite(ma) && Number.isFinite(mc) && Math.sign(ma - mc) !== 0, 'key: the floor shadow did not move when the key moved');
+// a cast shadow reads as shade, not a pattern (R-INK-17, R-INK-26): neighbouring strokes no further apart on screen
+// than the widest shadow gap, and all one direction, under a box, a turned stack, a round vase and a bunch above it
+const widest = LIMITS.gapMax * LIMITS.shadowStep * 1.02;
+const round = drawScene({
+  key: { at: [660, -390, 1540] },
+  parts: [
+    { id: 'vase', part: 'vase', at: [0, 0, 0] },
+    { id: 'rose', part: 'rose', at: [4, 0, 200], params: { head: [-40, 20, 180] } },
+    { id: 'daisy', part: 'daisy', at: [-4, 2, 200], params: { head: [50, -30, 150] } },
+  ],
+});
+for (const [name, d] of [['stack', a], ['turned stack', b], ['key moved', c], ['vase and flowers', round]])
+  for (const s of d.report.shadows) {
+    ok(s.gapMax <= widest, `shadow (${name}, ${s.receiver}): strokes ${s.gapMax.toFixed(2)} apart on screen, more than ${widest.toFixed(2)}`);
+    ok(s.spreadDeg <= 2, `shadow (${name}, ${s.receiver}): strokes spread over ${s.spreadDeg.toFixed(1)} degrees, not one direction`);
+  }
+ok(cellsOn(round, 'floor') > 0, 'shadow (vase and flowers): no shadow on the floor');
+
 // determinism and clean output
 ok(drawScene(stack()).svg === a.svg, 'seed: the same spec drew two different pictures');
 ok(!/NaN|Infinity/.test(a.svg), 'svg: NaN or Infinity in the drawing');

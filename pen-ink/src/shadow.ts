@@ -1,12 +1,13 @@
 // One source: JuanSync7/frontend-kit, pen-ink/src (@juansync7/pen-ink). A project's copy is synced from it, never edited.
 /** Cast shadows, worked out from the key for whatever is in the scene: every lit flat face and the floor receive the
  *  shadow of everything above them, from any other part. Stack a box on a box, turn it, move the key: the shadows
- *  follow, because nothing about them is typed in (R-INK-26).
+ *  follow, because nothing about them is typed in (R-INK-25).
  *
  *  A receiver's shadow is a field on its plane: d, the distance from where a caster touches it (darkest there), and
- *  e, the distance to the shadow's edge. Strokes follow lines of equal d, so they run along the edge of whatever
- *  stands there; they are finer and closer than face strokes, fade by ink toward the far edge, and fade in at both
- *  ends over a run that grows with their tone. A second, finer direction crosses only the core. */
+ *  e, the distance to the shadow's edge. Strokes are straight and parallel, laid across the way the key throws the
+ *  shadow, spaced by the tone at each line (R-INK-26). They are finer and closer than face strokes, fade by ink
+ *  away from the contact, and fade in at both ends over a run that grows with their tone. A second, finer direction
+ *  crosses only the core. The shadow is lighter than the face that casts it (R-INK-22). */
 import type { Ctx, Item } from './draw.ts';
 import { LIMITS } from './limits.ts';
 import type { Surface } from './surface.ts';
@@ -49,8 +50,20 @@ export function planeOf(s: Surface): Plane {
 
 export const floorPlane = (z = 0): Plane => ({ o: [0, 0, z], n: [0, 0, 1], u: [1, 0, 0], v: [0, 1, 0], poly: null });
 
-/** Shade the shadows that fall on one receiver into its item. Returns how many cells fell in shadow. */
-export function castOnto(item: Item, plane: Plane, casters: Caster[], ctx: Ctx): number {
+/** Shade the shadows that fall on one receiver into its item. Returns how many cells fell in shadow and how the
+ *  strokes came out. */
+export interface Cast {
+  /** Raster cells in shadow. */
+  cells: number;
+  /** Widest screen gap between neighbouring main strokes (SVG units). */
+  gapMax: number;
+  /** How far the main strokes' screen directions spread, in degrees. */
+  spreadDeg: number;
+}
+
+const NONE: Cast = { cells: 0, gapMax: 0, spreadDeg: 0 };
+
+export function castOnto(item: Item, plane: Plane, casters: Caster[], ctx: Ctx): Cast {
   const { light, cam } = ctx;
   const K = light.at;
   const toPlane = (p: V3): V2 | null => {
@@ -95,7 +108,7 @@ export function castOnto(item: Item, plane: Plane, casters: Caster[], ctx: Ctx):
         }
     }
   }
-  if (!tris.length) return 0;
+  if (!tris.length) return NONE;
   // the raster: over the receiver, or over the shadow itself on the open floor
   let lo: V2 = [Infinity, Infinity], hi: V2 = [-Infinity, -Infinity];
   const grow = (p: V2) => {
@@ -111,9 +124,9 @@ export function castOnto(item: Item, plane: Plane, casters: Caster[], ctx: Ctx):
     const reach = hmax * LIMITS.floorReach;
     lo = [lo[0] - reach, lo[1] - reach];
     hi = [hi[0] + reach, hi[1] + reach];
-  } else return 0;
+  } else return NONE;
   const ext = Math.max(hi[0] - lo[0], hi[1] - lo[1]);
-  if (!(ext > 0)) return 0;
+  if (!(ext > 0)) return NONE;
   // fine enough to resolve what stands there: a footprint at least footCells across
   let foot = Infinity;
   if (touch.length) {
@@ -183,7 +196,7 @@ export function castOnto(item: Item, plane: Plane, casters: Caster[], ctx: Ctx):
   }
   let covered = 0;
   for (let k = 0; k < W * H; k++) if (mask[k] >= 0) covered++;
-  if (!covered) return 0;
+  if (!covered) return NONE;
 
   // chamfer distances: d from the contact (through the shadow only), e to the shadow's edge
   const INF = 1e9;
@@ -249,7 +262,11 @@ export function castOnto(item: Item, plane: Plane, casters: Caster[], ctx: Ctx):
     let t: number, size: number;
     if (lab[k] >= 0 && d[k] < INF && Lmax[lab[k]] > 0) {
       const o = lab[k];
-      t = LIMITS.shadowNear + (LIMITS.shadowFar - LIMITS.shadowNear) * Math.pow(Math.min(1, d[k] / Lmax[o]), LIMITS.shadowCurve);
+      const r = d[k] / Lmax[o];
+      t = LIMITS.shadowNear + (LIMITS.shadowFar - LIMITS.shadowNear) * Math.pow(Math.min(1, r), LIMITS.shadowCurve);
+      // past the owner's own length (what the key throws from parts higher up, a bunch of flowers over a vase) the
+      // tone goes on fading to paper, so a far, broken shadow never scatters faint strokes across the floor
+      if (r > 1) t *= 1 - smooth(1, 1 + LIMITS.shadowTail, r);
       size = Math.max(fsize(o), Lmax[o] * 2);
     } else {
       t = LIMITS.shadowLoose;
@@ -259,18 +276,21 @@ export function castOnto(item: Item, plane: Plane, casters: Caster[], ctx: Ctx):
     toneAt[k] = t;
     fadeAt[k] = smooth(0, (LIMITS.fadeBase + LIMITS.fadePerTone * t) * size, e[k]) * inkAt(t);
   }
-  // how far one world unit across the plane moves on screen, for turning screen gaps into plane distances
-  const o2 = cam.P(plane.o);
-  const ku = Math.hypot(...(sub([...cam.P(add(plane.o, plane.u)), 0], [...o2, 0]).slice(0, 2) as V2));
-  const kv = Math.hypot(...(sub([...cam.P(add(plane.o, plane.v)), 0], [...o2, 0]).slice(0, 2) as V2));
-  const kPlane = (ku + kv) / 2 || 1;
+  // the fields read between cell centres, so a stroke's tone and fade change smoothly whatever the cell size
   const field = (arr: Float64Array, q: V2) => {
-    const x = clamp((q[0] - lo[0]) / res - 0.5, 0, W - 1), y = clamp((q[1] - lo[1]) / res - 0.5, 0, H - 1);
-    const k = Math.round(y) * W + Math.round(x);
-    return arr[k];
+    const fx = clamp((q[0] - lo[0]) / res - 0.5, 0, W - 1), fy = clamp((q[1] - lo[1]) / res - 0.5, 0, H - 1);
+    const x0 = Math.floor(fx), y0 = Math.floor(fy), x1 = Math.min(W - 1, x0 + 1), y1 = Math.min(H - 1, y0 + 1);
+    const tx = fx - x0, ty = fy - y0;
+    const v = (x: number, y: number) => arr[y * W + x];
+    return (v(x0, y0) * (1 - tx) + v(x1, y0) * tx) * (1 - ty) + (v(x0, y1) * (1 - tx) + v(x1, y1) * tx) * ty;
+  };
+  const covers = (q: V2) => {
+    const x = Math.floor((q[0] - lo[0]) / res), y = Math.floor((q[1] - lo[1]) / res);
+    return x >= 0 && y >= 0 && x < W && y < H && mask[y * W + x] >= 0;
   };
   const ink = item.shadow;
-  const strokeAlong = (pts: V2[], width: number, toneOff: number, fadeMul: (q: V2, t: number) => number) => {
+  const angles: number[] = [];
+  const strokeAlong = (pts: V2[], width: number, toneOff: number, fadeMul: (q: V2, t: number) => number, main = false) => {
     const sc = pts.map((q) => cam.P(world(q)));
     for (let m = 0; m < pts.length - 1; m++) {
       const qa = pts[m], qb = pts[m + 1];
@@ -279,49 +299,84 @@ export function castOnto(item: Item, plane: Plane, casters: Caster[], ctx: Ctx):
       if (fa < 0.03 && fb < 0.03) continue;
       const wa = widthAt(ta) * width * (0.35 + 0.65 * fa), wb = widthAt(tb) * width * (0.35 + 0.65 * fb);
       ink.seg(sc[m], sc[m + 1], wa, wb, (ta + tb) / 2 + toneOff, (fa + fb) / 2);
+      if (main) angles.push(Math.atan2(sc[m + 1][1] - sc[m][1], sc[m + 1][0] - sc[m][0]));
       ink.tones.push((ta + tb) / 2);
     }
   };
 
-  // main strokes: contour lines of d (or of e, for a shadow with nothing touching), marching squares
-  const lev: number[] = [];
-  const hasContact = touch.length > 0;
-  const fieldD = new Float64Array(W * H);
-  for (let k = 0; k < W * H; k++) fieldD[k] = mask[k] < 0 ? -1 : lab[k] >= 0 && d[k] < INF ? d[k] * res : 1e6 - e[k] * res;
-  if (hasContact) {
-    let L = 0;
-    for (let o = 0; o < nO; o++) L = Math.max(L, Lmax[o] * res);
-    for (let x = res * 0.7; x < L; ) {
-      lev.push(x);
-      const t = LIMITS.shadowNear + (LIMITS.shadowFar - LIMITS.shadowNear) * Math.pow(Math.min(1, x / (L || 1)), LIMITS.shadowCurve);
-      x += Math.max(res * 0.8, (gapAt(t) * LIMITS.shadowStep) / kPlane);
-    }
-  }
-  let emax = 0;
-  for (let k = 0; k < W * H; k++) if (mask[k] >= 0 && !(lab[k] >= 0 && d[k] < INF)) emax = Math.max(emax, e[k] * res);
-  for (let x = res * 0.7; x < emax; x += Math.max(res * 0.8, (gapAt(LIMITS.shadowLoose) * LIMITS.shadowStep) / kPlane)) lev.push(1e6 - x);
-  for (const L0 of lev) for (const pl of contour(fieldD, W, H, L0, (x, y) => cell(x, y))) strokeAlong(pl, LIMITS.shadowWidth, 0, (q) => field(fadeAt, q));
-
-  // the crossed core: straight lines across the cast direction, only where the tone passes shadowCross
+  // the way the key throws the shadow across this plane, and the strokes: straight lines across that way, so they
+  // run along the contact of whatever stands there and step back from it. Whatever the shape of what casts it, the
+  // strokes stay parallel (an outline never sets their direction) and their gap comes from the tone at each line,
+  // never from the cells the field is worked out on (R-INK-26).
   const ld = sub(light.at, light.subject);
   let c2: V2 = [-dot(ld, plane.u), -dot(ld, plane.v)];
   const cl = Math.hypot(c2[0], c2[1]) || 1;
   c2 = [c2[0] / cl, c2[1] / cl];
+  const mDir: V2 = [-c2[1], c2[0]];
+  const scr = (q: V2): V2 => {
+    const a2 = cam.P(world([0, 0])), b2 = cam.P(world(q));
+    return [b2[0] - a2[0], b2[1] - a2[1]];
+  };
+  const Pm = scr(mDir), Pc = scr(c2);
+  // screen distance between two of these lines one plane unit apart
+  const kStep = Math.abs(Pm[0] * Pc[1] - Pm[1] * Pc[0]) / (Math.hypot(Pm[0], Pm[1]) || 1) || 1;
+  // the darkest tone on each band across the shadow sets that band's gap
+  let s0 = Infinity, s1 = -Infinity, t0 = Infinity, t1 = -Infinity;
+  for (let k = 0; k < W * H; k++) {
+    if (mask[k] < 0) continue;
+    const q = cell(k % W, (k / W) | 0);
+    const sv = q[0] * c2[0] + q[1] * c2[1], tv = q[0] * mDir[0] + q[1] * mDir[1];
+    s0 = Math.min(s0, sv); s1 = Math.max(s1, sv); t0 = Math.min(t0, tv); t1 = Math.max(t1, tv);
+  }
+  const bin = res * 0.5, nb = Math.max(1, Math.ceil((s1 - s0) / bin) + 1);
+  const bandTone = new Float64Array(nb).fill(-1);
+  for (let k = 0; k < W * H; k++) {
+    if (mask[k] < 0) continue;
+    const q = cell(k % W, (k / W) | 0);
+    const b = Math.round((q[0] * c2[0] + q[1] * c2[1] - s0) / bin);
+    for (const bb of [b - 1, b, b + 1]) if (bb >= 0 && bb < nb) bandTone[bb] = Math.max(bandTone[bb], toneAt[k]);
+  }
+  const gaps: number[] = [];
+  let lastOff = NaN;
+  const along = res * 0.5;
+  for (let sv = s0 + res * 0.25; sv <= s1; ) {
+    const bt = bandTone[Math.min(nb - 1, Math.max(0, Math.round((sv - s0) / bin)))];
+    const t = bt < 0 ? LIMITS.shadowFar : bt;
+    const step = (gapAt(t) * LIMITS.shadowStep) / kStep;
+    if (bt >= 0) {
+      const runs: V2[][] = [];
+      let cur: V2[] = [];
+      for (let tv = t0 - res; tv <= t1 + res; tv += along) {
+        const q: V2 = [c2[0] * sv + mDir[0] * tv, c2[1] * sv + mDir[1] * tv];
+        if (covers(q)) cur.push(q);
+        else if (cur.length) { runs.push(cur); cur = []; }
+      }
+      if (cur.length) runs.push(cur);
+      let drew = false;
+      for (const r of runs) if (r.length > 2) { strokeAlong(r, LIMITS.shadowWidth, 0, (q) => field(fadeAt, q), true); drew = true; }
+      const off = sv * kStep;
+      if (drew && !Number.isNaN(lastOff)) gaps.push(off - lastOff);
+      lastOff = drew ? off : NaN;
+    } else lastOff = NaN;
+    sv += step;
+  }
+
+  // the crossed core: straight lines across the cast direction, only where the tone passes shadowCross
   const ang = (40 * Math.PI) / 180;
   const dir: V2 = [c2[0] * Math.cos(ang) - c2[1] * Math.sin(ang), c2[0] * Math.sin(ang) + c2[1] * Math.cos(ang)];
   const perp: V2 = [-dir[1], dir[0]];
   const diag = Math.hypot(W, H) * res;
   const cen: V2 = [lo[0] + (W * res) / 2, lo[1] + (H * res) / 2];
-  const crossGap = Math.max(res, (gapAt(LIMITS.shadowCross + 0.1) * LIMITS.shadowStep) / kPlane);
-  for (let s0 = -diag / 2; s0 <= diag / 2; s0 += crossGap) {
+  const Pd = scr(dir), Pp = scr(perp);
+  const kCross = Math.abs(Pd[0] * Pp[1] - Pd[1] * Pp[0]) / (Math.hypot(Pd[0], Pd[1]) || 1) || 1;
+  const crossGap = (gapAt(LIMITS.shadowCross + 0.1) * LIMITS.shadowStep) / kCross;
+  for (let sq = -diag / 2; sq <= diag / 2; sq += crossGap) {
     const pts: V2[] = [];
-    for (let t0 = -diag / 2; t0 <= diag / 2; t0 += res) pts.push([cen[0] + perp[0] * s0 + dir[0] * t0, cen[1] + perp[1] * s0 + dir[1] * t0]);
+    for (let tq = -diag / 2; tq <= diag / 2; tq += along) pts.push([cen[0] + perp[0] * sq + dir[0] * tq, cen[1] + perp[1] * sq + dir[1] * tq]);
     const runs: V2[][] = [];
     let cur: V2[] = [];
     for (const q of pts) {
-      const x = Math.floor((q[0] - lo[0]) / res), y = Math.floor((q[1] - lo[1]) / res);
-      const ok = x >= 0 && y >= 0 && x < W && y < H && mask[y * W + x] >= 0;
-      if (ok) cur.push(q);
+      if (covers(q)) cur.push(q);
       else if (cur.length) { runs.push(cur); cur = []; }
     }
     if (cur.length) runs.push(cur);
@@ -330,59 +385,16 @@ export function castOnto(item: Item, plane: Plane, casters: Caster[], ctx: Ctx):
         strokeAlong(r, LIMITS.shadowCrossWidth, -0.12, (q, t) =>
           smooth(LIMITS.shadowCross - LIMITS.xFade, LIMITS.shadowCross + LIMITS.xFade, t) * field(fadeAt, q));
   }
-  return covered;
-}
-
-/** Marching squares: the lines where field = level, chained into polylines, in plane (u, v). Cells with any corner
- *  outside the shadow (field < 0) draw nothing. */
-function contour(f: Float64Array, W: number, H: number, level: number, at: (x: number, y: number) => V2): V2[][] {
-  const segs: [V2, V2][] = [];
-  const lerpP = (x0: number, y0: number, v0: number, x1: number, y1: number, v1: number): V2 => {
-    const t = (level - v0) / (v1 - v0 || 1e-12);
-    const a = at(x0, y0), b = at(x1, y1);
-    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-  };
-  for (let y = 0; y < H - 1; y++)
-    for (let x = 0; x < W - 1; x++) {
-      const a = f[y * W + x], b = f[y * W + x + 1], c = f[(y + 1) * W + x + 1], d = f[(y + 1) * W + x];
-      if (a < 0 || b < 0 || c < 0 || d < 0) continue;
-      const idx = (a > level ? 1 : 0) | (b > level ? 2 : 0) | (c > level ? 4 : 0) | (d > level ? 8 : 0);
-      if (idx === 0 || idx === 15) continue;
-      const top = () => lerpP(x, y, a, x + 1, y, b), right = () => lerpP(x + 1, y, b, x + 1, y + 1, c);
-      const bot = () => lerpP(x, y + 1, d, x + 1, y + 1, c), left = () => lerpP(x, y, a, x, y + 1, d);
-      const T: Record<number, [() => V2, () => V2][]> = {
-        1: [[left, top]], 2: [[top, right]], 3: [[left, right]], 4: [[right, bot]], 5: [[left, top], [right, bot]],
-        6: [[top, bot]], 7: [[left, bot]], 8: [[bot, left]], 9: [[bot, top]], 10: [[top, right], [bot, left]],
-        11: [[bot, right]], 12: [[right, left]], 13: [[right, top]], 14: [[top, left]],
-      };
-      for (const [p, q] of T[idx]) segs.push([p(), q()]);
+  // how the strokes came out on screen, for the self-test: the widest gap between neighbouring strokes, and how far
+  // their directions spread
+  let spread = 0;
+  if (angles.length) {
+    const a0 = angles[0];
+    for (const a of angles) {
+      let dA = Math.abs(a - a0) % Math.PI;
+      if (dA > Math.PI / 2) dA = Math.PI - dA;
+      spread = Math.max(spread, dA);
     }
-  // chain
-  const key = (p: V2) => `${Math.round(p[0] * 1000)},${Math.round(p[1] * 1000)}`;
-  const byEnd = new Map<string, number[]>();
-  segs.forEach((s, i) => [0, 1].forEach((e) => {
-    const k = key(s[e]);
-    (byEnd.get(k) ?? byEnd.set(k, []).get(k)!).push(i);
-  }));
-  const used = new Uint8Array(segs.length);
-  const out: V2[][] = [];
-  for (let i = 0; i < segs.length; i++) {
-    if (used[i]) continue;
-    used[i] = 1;
-    const line: V2[] = [segs[i][0], segs[i][1]];
-    for (const dirn of [1, 0]) {
-      for (;;) {
-        const end = dirn ? line[line.length - 1] : line[0];
-        const next = (byEnd.get(key(end)) ?? []).find((j) => !used[j]);
-        if (next === undefined) break;
-        used[next] = 1;
-        const s = segs[next];
-        const other = key(s[0]) === key(end) ? s[1] : s[0];
-        if (dirn) line.push(other);
-        else line.unshift(other);
-      }
-    }
-    if (line.length >= 3) out.push(line);
   }
-  return out;
+  return { cells: covered, gapMax: gaps.length ? Math.max(...gaps.slice(0, 100000)) : 0, spreadDeg: (spread * 180) / Math.PI };
 }

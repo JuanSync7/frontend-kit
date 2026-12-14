@@ -54,10 +54,13 @@ That split is what lets an agent draw a new object in a few rounds: it writes a 
   thinner ink, and cross strokes fade in by ink around `tCross`. Every transition is a smooth band along the
   slope the key sets, never a line, a comb or a staggered edge.
 - **Cast shadows from the key.** Every lit flat face and the floor receive the shadow of everything above them
-  from other parts. A shadow's strokes follow lines of equal distance from where its caster touches, so they run
-  along whatever stands there. They are finer and closer than face strokes, lighter than the face that casts
-  them, darkest at the contact line, crossed only in the core, and they fade at their ends over a run that grows
-  with their tone. On the open floor, only shadow joined to something standing there is drawn.
+  from other parts. A shadow's strokes are straight and parallel, laid across the way the key throws it, and the
+  tone at each line sets how far apart they are. So a round vase gets the same even shade as a box, not rings
+  round its foot. They are finer and closer than face strokes, lighter than the face that casts them, darkest at
+  the contact line, crossed only in the core, and they fade at their ends over a run that grows with their tone.
+  Past its own length a shadow fades on to paper, so flowers high above a vase do not scatter faint strokes
+  across the floor. On the open floor, only shadow joined to something standing there is drawn. The self-test
+  checks that every shadow's strokes are close enough on screen and all one direction.
 - **Painter's order.** A solid part draws as one piece after whatever it stands on. A curved surface is cut into
   pieces, so a stem can pass behind a vase's front wall and in front of its back one.
 - **Materials, not looks.** `pale` says a material reflects more (a white daisy against a green leaf), and

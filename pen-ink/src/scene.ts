@@ -42,7 +42,7 @@ export interface Spec {
 export interface Drawn {
   svg: string;
   /** Per part: its world bounds, and how many shadow cells fell on each receiver. */
-  report: { parts: Record<string, { lo: V3; hi: V3 }>; shadows: { receiver: string; cells: number }[] };
+  report: { parts: Record<string, { lo: V3; hi: V3 }>; shadows: { receiver: string; cells: number; gapMax: number; spreadDeg: number }[] };
 }
 
 /** Place every part, then draw the whole scene. */
@@ -94,13 +94,13 @@ export function drawScene(spec: Spec): Drawn {
       if (!it.receiver) continue;
       const pl = planeOf(it.receiver);
       if (light.flat(pl.n) > 0.5) continue; // turned from the key: already in its own shade
-      const cells = castOnto(it, pl, casters, ctx);
-      if (cells) report.shadows.push({ receiver: `${id}/${it.receiver.name}`, cells });
+      const c = castOnto(it, pl, casters, ctx);
+      if (c.cells) report.shadows.push({ receiver: `${id}/${it.receiver.name}`, ...c });
     }
   const floorItem: Item = { owner: '', depth: -Infinity, fill: '', paint: '', hatch: new Ink(pal), shadow: new Ink(pal), outline: '' };
   if (spec.floor !== false) {
-    const cells = castOnto(floorItem, floorPlane(lo[2]), casters, ctx);
-    if (cells) report.shadows.push({ receiver: 'floor', cells });
+    const c = castOnto(floorItem, floorPlane(lo[2]), casters, ctx);
+    if (c.cells) report.shadows.push({ receiver: 'floor', ...c });
   }
 
   // painter's order: a solid part draws as one piece, after whatever it stands on; curved parts interleave

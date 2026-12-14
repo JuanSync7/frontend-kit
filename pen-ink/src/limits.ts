@@ -10,14 +10,14 @@ export const LIMITS = {
   tFade: 0.06,
   /** From tFade to tInk a stroke's ink rises from none to full: lighter tone is paler, thinner ink (R-INK-17/19). */
   tInk: 0.45,
-  /** Cross strokes fade in by ink around this tone, over ± xFade: one smooth sloped band, no edge (R-INK-19). */
+  /** Cross strokes fade in by ink around this tone, over ± xFade: one smooth sloped band, no edge (R-INK-21). */
   tCross: 0.8,
   xFade: 0.08,
   /** Shade buckets per item, to keep the SVG small; each stroke's shade varies by up to ± jitter (seeded). */
   levels: 12,
   jitter: 0.06,
   /** The fill light keeps a surface from going solid just because it faces away; only an opening's inside or a
-   *  shadow's core goes deeper (R-INK-21). */
+   *  shadow's core goes deeper (R-INK-6). */
   faceMax: 0.88,
   /** Back of a two-sided surface (a petal seen from behind) reads this much darker. */
   backside: 0.08,
@@ -34,7 +34,7 @@ export const LIMITS = {
   widthPerTone: 0.55,
   taperEnd: 0.3,
   /** Strokes nearest the viewer are this much wider, the farthest this much narrower, and the farthest ink this
-   *  much lighter: depth by line weight (R-INK-23). */
+   *  much lighter: depth by line weight (R-INK-6). */
   depthWide: 0.12,
   depthNarrow: 0.18,
   depthLight: 0.06,
@@ -47,12 +47,14 @@ export const LIMITS = {
   ao: 0.1,
   aoReach: 12,
 
-  // ---- cast shadows (R-INK-26) -------------------------------------------------------------------------------
+  // ---- cast shadows (R-INK-22, 25, 26) -----------------------------------------------------------------------
   /** Tone at the contact line and at the far edge: lighter than the face that casts it. */
   shadowNear: 0.78,
   shadowFar: 0.2,
   /** Tone eases off from the contact by (d / length) ^ shadowCurve: an umbra held near the body. */
   shadowCurve: 1.6,
+  /** Past its length a shadow fades on to paper over this fraction of the length more. */
+  shadowTail: 0.35,
   /** Shadow strokes are this much closer and finer than face strokes, so a shadow reads as a soft tone. */
   shadowStep: 0.55,
   shadowWidth: 0.6,
