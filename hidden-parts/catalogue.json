@@ -351,6 +351,80 @@
       "from": "2026-12-13-ael"
     },
     {
+      "id": "bell-board",
+      "name": "Call-bell board",
+      "depicts": "A call-bell board as hung below stairs in a big house, here on two posts: a 144 by 70 cm board with three 16 cm bells, each on a 20 cm sprung arm from its own carrier with a 20 by 12 cm name tag hanging under it. A call rings one bell only: the middle bell swings on its arm and its tag swings with it, and the other two hang still. The call is made at a 30 cm pull lever on the board’s face, which tips outward past the board’s end",
+      "labels": [
+        "trigger",
+        "triggering",
+        "call bell",
+        "bell board",
+        "fires",
+        "does not fire",
+        "summon",
+        "invoke",
+        "activation",
+        "which one answers",
+        "false trigger",
+        "name tag",
+        "bell pull"
+      ],
+      "category": "record",
+      "size": [
+        0.42,
+        1.44,
+        1.42
+      ],
+      "box": [
+        -0.2,
+        0,
+        -0.72,
+        0.22,
+        1.42,
+        0.72
+      ],
+      "foot": [
+        -0.2,
+        -0.72,
+        0.2,
+        0.72
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "bell",
+          "motions": [
+            "turnX"
+          ],
+          "means": "the middle bell on its sprung arm: turnX 0 hangs still, ±0.55 is a full swing either way along the board"
+        },
+        {
+          "name": "pull",
+          "motions": [
+            "turnX"
+          ],
+          "means": "the pull lever: turnX 0 stands upright, 0.9 is pulled outward past the board’s end"
+        },
+        {
+          "name": "tag",
+          "motions": [
+            "turnX"
+          ],
+          "means": "the name tag under the middle bell: swings with it (the same turnX)"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "tag"
+      ],
+      "from": "2026-12-14-skill-doctor"
+    },
+    {
       "id": "witness-board",
       "name": "Two-reading witness board",
       "depicts": "A standing board, 100 by 70 cm on two posts, with two raised panels side by side, each the same short run of a counter drawn as three waveforms (clock, enable and clear, count) that differ only at the end: reading A holds the count, reading B clears it. A 20 by 12 cm pick tab slides along the top of the board to the reading the designer says is right",
