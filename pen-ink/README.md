@@ -39,6 +39,41 @@ go exactly where `at` says. Any part turns by `yaw`, `pitch` and `roll` in degre
 param of that part, or out of range), `on` (the support is not placed before it, or the part floats) and `key`
 (the key is not above the scene).
 
+## A scene as sentences
+
+Every part can join what it really joins, in the words of the
+[scene-grammar](../scene-grammar) vocabulary (its one source): `stands on`, `sits on`, `stands in`,
+`perches on`, `grows from`, `set into`, `hangs from` and the rest. A scene is a tree from the ground out, and it
+can be written as one line per part and parsed:
+
+```ts
+import { checkSpec, drawScene, parseLine, type Spec } from '@juansync7/pen-ink';
+
+const lines = [
+  'oak grows from ground',
+  'meadow grows from ground',
+  'squirrel sits on oak at limb 1, along 0.3, facing -60',
+  'robin:bird perches on oak at limb 3, along 0.38',
+  'rabbit1:rabbit sits on ground at [150, 95], facing 25',
+];
+const spec: Spec = {
+  world: { gravity: true, sky: 'sky', season: 'spring' },
+  key: { at: [10400, -4000, 25600] },      // the sun: far off, so its light is even
+  parts: lines.map(parseLine).map((n) => ({ ...n })),
+};
+checkSpec(spec);              // [relation], [joins], [order], [support] findings, or []
+const { svg, report } = drawScene(spec);
+report.sentences;             // the scene written back out, with what each part says about itself
+report.sense;                 // [overlap] and [tip] findings from the placed geometry, or []
+```
+
+A part says how it may join (`joins`) and what it offers (`offers`), so a leaf can grow from a stem but not from
+a vase, and a bird can perch on a branch but not grow from it. Nothing about leaves or birds is written as a rule:
+the check is the same type check for every part. With gravity on (the default), every part must reach the ground
+through parts that carry it; switch it off for space or a game. Each part also lists the `details` a drawing of it
+most often misses (an oak's roots and furrowed bark, a rabbit's white scut), for the agent that expands a short
+brief into lines. `examples/oak.ts` is a one-sentence brief expanded this way.
+
 ## How the look is held
 
 The look lives in `src/limits.ts` and nowhere else. A part gives geometry, a scene gives placement and the key.
@@ -66,6 +101,11 @@ That split is what lets an agent draw a new object in a few rounds: it writes a 
 - **Materials, not looks.** `pale` says a material reflects more (a white daisy against a green leaf), and
   `occluded` says geometry hides it (the inside of a mouth). Both are facts about the object.
 
+- **Colour where the material has one.** A surface or a strand can carry a `hue` (leaf, bark, grass, sky ...),
+  and is then hatched in that colour from soft to strong. `colour: false` on a spec keeps everything ink.
+- **Foliage as leaf marks.** A crown is a few lumpy clumps covered in small leaf marks, more of them where the
+  tone is deeper, so it reads as masses lit from the key.
+
 ## The parts
 
 <!-- catalogue:start -->
@@ -80,6 +120,12 @@ That split is what lets an agent draw a new object in a few rounds: it writes a 
 | `lily` | Lily | lily, stargazer, trumpet, flower, bloom | flower | where `at` says | `head`, `facing`, `size`, `stem`, `turn` |
 | `lavender` | Lavender sprig | lavender, sprig, herb, spike, flower | flower | where `at` says | `head`, `facing`, `size`, `stem`, `turn`, `whorls` |
 | `leaf` | Leaf | leaf, foliage, greenery, blade, frond | leaf | where `at` says | `length`, `width`, `dir`, `droop`, `fold`, `roll` |
+| `oak` | Oak tree | oak, tree, english oak, quercus, woodland, park tree | tree | floor or a top | `height`, `spread`, `trunk`, `limbs`, `leaf`, `season`, `seed` |
+| `meadow` | Meadow grass | grass, meadow, lawn, field, turf, ground | ground | floor or a top | `radius`, `blades`, `clear`, `seed` |
+| `hole` | Bird hole | hole, bird hole, hollow, knot hole, nest hole | detail | where `at` says | `w`, `h` |
+| `rabbit` | Rabbit | rabbit, bunny, hare, coney, animal | animal | floor or a top | `length`, `ears` |
+| `squirrel` | Red squirrel | squirrel, red squirrel, rodent, animal, woodland | animal | floor or a top | `length` |
+| `bird` | Songbird | bird, robin, blackbird, songbird, thrush, animal | animal | where `at` says | `species`, `length` |
 <!-- catalogue:end -->
 
 `search('flower')` finds parts by word, and `entryOf(part)` gives a part as plain data for an agent to read.

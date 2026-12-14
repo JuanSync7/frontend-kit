@@ -41,7 +41,29 @@ export interface Surface {
   paint?: Paint;
   /** Pieces along i and j for painter's order (curved surfaces that other things sit inside or in front of). */
   chunks?: [number, number];
+  /** The material's colour, a key of HUES (leaf, bark, grass ...). None: ink. */
+  hue?: string;
+  /** How dark the material is in full light, 0..1 (green grass, bark): a fact of the material, like pale. */
+  dark?: number;
+  /** leaves: covered in small leaf marks by tone instead of hatched in lines (a tree's foliage). */
+  texture?: 'leaves';
+  /** A clump this surface belongs to (a leaf in a crown): its tone follows the way out of the clump. */
+  clump?: { centre: V3; radius: number };
 }
+
+/** A line with width in the world (a grass blade, a hair of fur, a catkin): inked as one tapered stroke. */
+export interface Strand {
+  pts: V3[];
+  /** Half-width at the base, in screen units at scale 1. */
+  w: number;
+  /** Tone, 0..1. */
+  t: number;
+  hue?: string;
+  /** Stroked at an even width instead of tapered (grass by the thousand, to keep the drawing small). */
+  even?: boolean;
+}
+
+export const placeStrand = (s: Strand, m: M3, at: V3): Strand => ({ ...s, pts: s.pts.map((p) => add(apply(m, p), at)) });
 
 export type SurfaceOpts = Omit<Surface, 'name' | 'P' | 'N'> & { flip?: boolean };
 

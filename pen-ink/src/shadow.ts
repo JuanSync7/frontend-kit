@@ -63,7 +63,7 @@ export interface Cast {
 
 const NONE: Cast = { cells: 0, gapMax: 0, spreadDeg: 0 };
 
-export function castOnto(item: Item, plane: Plane, casters: Caster[], ctx: Ctx): Cast {
+export function castOnto(item: Item, plane: Plane, casters: Caster[], ctx: Ctx, grounded?: Set<string>): Cast {
   const { light, cam } = ctx;
   const K = light.at;
   const toPlane = (p: V3): V2 | null => {
@@ -182,7 +182,9 @@ export function castOnto(item: Item, plane: Plane, casters: Caster[], ctx: Ctx):
   if (!plane.poly) {
     const keep = new Uint8Array(W * H);
     const stack: number[] = [];
-    for (let k = 0; k < W * H; k++) if (src[k] >= 0) { keep[k] = 1; stack.push(k); }
+    // seeds: where something touches, and the shadow of anything joined to the ground (a crown's dappled shadow is
+    // the tree's even where it breaks into pieces); only a part held by nothing loses a shadow that lands apart
+    for (let k = 0; k < W * H; k++) if (src[k] >= 0 || (mask[k] >= 0 && grounded?.has(owners[mask[k]]))) { keep[k] = 1; stack.push(k); }
     while (stack.length) {
       const k = stack.pop()!;
       const x = k % W;
@@ -201,34 +203,14 @@ export function castOnto(item: Item, plane: Plane, casters: Caster[], ctx: Ctx):
   // chamfer distances: d from the contact (through the shadow only), e to the shadow's edge
   const INF = 1e9;
   const d = new Float64Array(W * H).fill(INF), lab = new Int32Array(W * H).fill(-1), e = new Float64Array(W * H).fill(INF);
-  // exact distances: d to the nearest touching cell's rim (per owner), e to the nearest cell outside the shadow
-  const rimOf = (inSet: (k: number) => boolean) => {
-    const out: number[] = [];
-    for (let y = 0; y < H; y++)
-      for (let x = 0; x < W; x++) {
-        const k = y * W + x;
-        if (!inSet(k)) continue;
-        if (x === 0 || y === 0 || x === W - 1 || y === H - 1 || !inSet(k - 1) || !inSet(k + 1) || !inSet(k - W) || !inSet(k + W)) out.push(k);
-      }
-    return out;
-  };
-  const srcRim = rimOf((k) => src[k] >= 0);
-  const outRim = rimOf((k) => mask[k] < 0);
-  const near = (k: number, rim: number[]): [number, number] => {
-    const x = k % W, y = (k / W) | 0;
-    let best = INF, at = -1;
-    for (const r of rim) {
-      const dx = (r % W) - x, dy = ((r / W) | 0) - y;
-      const q = dx * dx + dy * dy;
-      if (q < best) { best = q; at = r; }
-    }
-    return [Math.sqrt(best), at];
-  };
+  // exact distances in linear time: d to the nearest touching cell (and whose it is), e to the nearest cell
+  // outside the shadow. A dappled shadow under a crown has thousands of edges, so no search over them.
+  const fromSrc = edt(W, H, (k) => src[k] >= 0);
+  const fromOut = edt(W, H, (k) => mask[k] < 0);
   for (let k = 0; k < W * H; k++) {
     if (mask[k] < 0) continue;
-    if (src[k] >= 0) { d[k] = 0; lab[k] = src[k]; }
-    else if (srcRim.length) { const [dd, at] = near(k, srcRim); d[k] = dd; lab[k] = src[at]; }
-    e[k] = outRim.length ? near(k, outRim)[0] : INF;
+    if (fromSrc.idx[k] >= 0) { d[k] = fromSrc.dist[k]; lab[k] = src[fromSrc.idx[k]]; }
+    e[k] = fromOut.idx[k] >= 0 ? fromOut.dist[k] : INF;
   }
   // per owner: shadow length (deepest d) and footprint size (how far its contact spreads)
   const nO = owners.length;
@@ -397,4 +379,45 @@ export function castOnto(item: Item, plane: Plane, casters: Caster[], ctx: Ctx):
     }
   }
   return { cells: covered, gapMax: gaps.length ? Math.max(...gaps.slice(0, 100000)) : 0, spreadDeg: (spread * 180) / Math.PI };
+}
+
+/** Exact Euclidean distance transform (Felzenszwalb and Huttenlocher), in cells, with the index of the nearest seed. */
+function edt(W: number, H: number, seed: (k: number) => boolean): { dist: Float64Array; idx: Int32Array } {
+  const BIG = 1e20;
+  const f = new Float64Array(W * H), fi = new Int32Array(W * H).fill(-1);
+  for (let k = 0; k < W * H; k++) if (seed(k)) { f[k] = 0; fi[k] = k; } else f[k] = BIG;
+  const pass = (n: number, get: (i: number) => number, set: (i: number, v: number, s: number) => void, src: (i: number) => number) => {
+    const v = new Int32Array(n), z = new Float64Array(n + 1);
+    let k = 0;
+    let first = -1;
+    for (let q = 0; q < n; q++) if (get(q) < BIG) { first = q; break; }
+    if (first < 0) return;
+    v[0] = first; z[0] = -Infinity; z[1] = Infinity;
+    for (let q = first + 1; q < n; q++) {
+      if (get(q) >= BIG) continue;
+      let sx = ((get(q) + q * q) - (get(v[k]) + v[k] * v[k])) / (2 * q - 2 * v[k]);
+      while (sx <= z[k]) { k--; sx = ((get(q) + q * q) - (get(v[k]) + v[k] * v[k])) / (2 * q - 2 * v[k]); }
+      k++; v[k] = q; z[k] = sx; z[k + 1] = Infinity;
+    }
+    k = 0;
+    const out: [number, number][] = [];
+    for (let q = 0; q < n; q++) {
+      while (z[k + 1] < q) k++;
+      out.push([(q - v[k]) * (q - v[k]) + get(v[k]), src(v[k])]);
+    }
+    for (let q = 0; q < n; q++) set(q, out[q][0], out[q][1]);
+  };
+  // columns, then rows
+  for (let x = 0; x < W; x++) {
+    const col = Float64Array.from({ length: H }, (_, y) => f[y * W + x]);
+    const ci = Int32Array.from({ length: H }, (_, y) => fi[y * W + x]);
+    pass(H, (y) => col[y], (y, v, s) => { f[y * W + x] = v; fi[y * W + x] = s; }, (y) => ci[y]);
+  }
+  for (let y = 0; y < H; y++) {
+    const row = f.slice(y * W, y * W + W), ri = fi.slice(y * W, y * W + W);
+    pass(W, (x) => row[x], (x, v, s) => { f[y * W + x] = v; fi[y * W + x] = s; }, (x) => ri[x]);
+  }
+  const dist = new Float64Array(W * H);
+  for (let k = 0; k < W * H; k++) dist[k] = fi[k] >= 0 ? Math.sqrt(f[k]) : 1e9;
+  return { dist, idx: fi };
 }

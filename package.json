@@ -3,7 +3,15 @@
   "private": true,
   "description": "Juan Kok's frontend kit: small, standalone pieces from juansync.dev, each its own npm package",
   "license": "SEE LICENSE IN EACH PACKAGE",
-  "workspaces": ["iso-lettering", "blueprint", "bricks", "design-tokens", "hidden-parts", "pen-ink"],
+  "workspaces": [
+    "iso-lettering",
+    "blueprint",
+    "bricks",
+    "design-tokens",
+    "hidden-parts",
+    "scene-grammar",
+    "pen-ink"
+  ],
   "scripts": {
     "build": "npm run build --workspaces",
     "check": "npm run check --workspaces"

@@ -1,7 +1,8 @@
 // One source: JuanSync7/frontend-kit, pen-ink/src (@juansync7/pen-ink). A project's copy is synced from it, never edited.
 /** Flowers and leaves. Each flower is a stem from its part origin up to a head, and the head is aimed along
  *  `facing`; petals are blades round the head's axis, so turning a flower turns its light and shade with it. */
-import { definePart, type Param } from '../part.ts';
+import { alongPath } from '../anchor.ts';
+import { definePart, type Anchor, type Param } from '../part.ts';
 import { aimed, blade, revolve, tube } from '../shapes.ts';
 import { grid, type Surface } from '../surface.ts';
 import { add, apply, bezier, cross, mul, norm, sub, type V3 } from '../vec.ts';
@@ -16,12 +17,17 @@ const stemParams: Record<string, Param> = {
   turn: { default: 0, min: 0, max: 360, means: 'spin of the head about its own axis, degrees' },
 };
 
-/** The stem: leaves the base straight up, then bends to meet the head along its facing. */
-function stem(head: V3, facing: V3, r: number, name = 'stem'): Surface {
+/** The stem: leaves the base straight up, then bends to meet the head along its facing. Leaves grow from it. */
+function stem(head: V3, facing: V3, r: number, name = 'stem'): { surface: Surface; anchor: Anchor } {
   const f = norm(facing), h = Math.hypot(...head);
   const pts = bezier([[0, 0, 0], [0, 0, h * 0.4], sub(head, mul(f, h * 0.35)), head], 28);
-  return tube(name, pts, () => r, 8, { cross: false });
+  return { surface: tube(name, pts, () => r, 8, { cross: false, hue: 'leaf' }), anchor: alongPath('stem', pts, () => r) };
 }
+const FLOWER = {
+  joins: [{ rel: 'stands in', to: ['inside'] }, { rel: 'grows from', to: ['ground'] }],
+  offers: ['stem'],
+};
+const flower = (st: { surface: Surface; anchor: Anchor }, headSurfaces: Surface[]) => ({ floats: true, anchors: [st.anchor], surfaces: [st.surface, ...headSurfaces] });
 
 const spin = (ss: Surface[], deg: number): Surface[] => {
   const a = (deg * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a);
@@ -38,7 +44,7 @@ const strap = (s: number) => Math.pow(Math.min(1, s * 5), 0.6) * Math.pow(Math.m
 
 export const ROSE = definePart({
   id: 'rose', name: 'Rose', depicts: 'An open garden rose: a tight spiral of cupped petals at the heart, opening rings round it, tips turned back',
-  labels: ['rose', 'flower', 'bloom', 'blossom', 'garden'], category: 'flower', stands: 'free',
+  labels: ['rose', 'flower', 'bloom', 'blossom', 'garden'], category: 'flower', stands: 'free', ...FLOWER,
   params: { ...stemParams, open: { default: 0.7, min: 0.2, max: 1, means: 'how open the outer ring is' } },
   build: (p) => {
     const ss: Surface[] = [];
@@ -56,13 +62,13 @@ export const ROSE = definePart({
     });
     for (let i = 0; i < 5; i++)
       ss.push(blade(`rose.sepal${i}`, { length: 14, width: 3, shape: pointTip, open: 1.9, curl: 0.4, cup: 0.1, phi: (i / 5) * Math.PI * 2 + 0.3, base: 2, lift: -6 }, 5, 7));
-    return { floats: true, surfaces: [stem(p.head, p.facing, p.stem), ...head(ss, p)] };
+    return flower(stem(p.head, p.facing, p.stem), head(ss, p));
   },
 });
 
 export const TULIP = definePart({
   id: 'tulip', name: 'Tulip', depicts: 'A tulip: six smooth petals in two rings, a deep cup whose tips turn in',
-  labels: ['tulip', 'flower', 'bulb', 'cup', 'spring'], category: 'flower', stands: 'free',
+  labels: ['tulip', 'flower', 'bulb', 'cup', 'spring'], category: 'flower', stands: 'free', ...FLOWER,
   params: { ...stemParams },
   build: (p) => {
     const ss: Surface[] = [];
@@ -70,13 +76,13 @@ export const TULIP = definePart({
       const outer = i % 2 === 0;
       ss.push(blade(`tulip.petal${i}`, { length: outer ? 42 : 39, width: outer ? 15 : 13.5, shape: roundTip, open: outer ? 0.2 : 0.13, curl: -0.22, cup: 0.85, phi: (i / 6) * Math.PI * 2, base: outer ? 3.5 : 2.5, lift: 0, twist: 0.15 }, 7, 11, { pale: 0.25 }));
     }
-    return { floats: true, surfaces: [stem(p.head, p.facing, p.stem), ...head(ss, p)] };
+    return flower(stem(p.head, p.facing, p.stem), head(ss, p));
   },
 });
 
 export const DAISY = definePart({
   id: 'daisy', name: 'Daisy', depicts: 'A daisy: a ring of narrow white rays round a domed, seeded centre',
-  labels: ['daisy', 'marguerite', 'chamomile', 'flower', 'wildflower'], category: 'flower', stands: 'free',
+  labels: ['daisy', 'marguerite', 'chamomile', 'flower', 'wildflower'], category: 'flower', stands: 'free', ...FLOWER,
   params: { ...stemParams, rays: { default: 21, min: 12, max: 34, means: 'how many rays' } },
   build: (p) => {
     const ss: Surface[] = [];
@@ -86,13 +92,13 @@ export const DAISY = definePart({
     for (let k = 1; k < 90; k++) dots.push({ at: [Math.sqrt(k / 90), ((k * GOLD) / (Math.PI * 2)) % 1], r: 0.42 });
     const disc = revolve('daisy.disc', [[0.01, 4.2], [2.5, 4], [4.5, 3.1], [6.2, 1.6], [6.8, 0.2]], 8, 28, { paint: { dots }, chunks: [1, 1], cross: false });
     ss.push(disc);
-    return { floats: true, surfaces: [stem(p.head, p.facing, p.stem * 0.8), ...head(ss, p)] };
+    return flower(stem(p.head, p.facing, p.stem * 0.8), head(ss, p));
   },
 });
 
 export const LILY = definePart({
   id: 'lily', name: 'Lily', depicts: 'A lily: six long pointed petals curling back, spotted near the throat, long stamens and a pistil',
-  labels: ['lily', 'stargazer', 'trumpet', 'flower', 'bloom'], category: 'flower', stands: 'free',
+  labels: ['lily', 'stargazer', 'trumpet', 'flower', 'bloom'], category: 'flower', stands: 'free', ...FLOWER,
   params: { ...stemParams },
   build: (p) => {
     const ss: Surface[] = [];
@@ -109,13 +115,13 @@ export const LILY = definePart({
       ss.push(...aimed([revolve(`lily.anther${i}`, [[0.01, -3], [1.3, -1.6], [1.5, 0], [1.3, 1.6], [0.01, 3]], 7, 10, { chunks: [1, 1], weight: 0.6 })], [-Math.sin(a), Math.cos(a), 0.3], tip));
     }
     ss.push(tube('lily.pistil', bezier([[0, 0, 2], [0, 0, 20], [2, 0, 34], [3, 0, 44]], 12), (s) => 0.7 + s * 0.4, 6, { chunks: [1, 1], weight: 0.5 }));
-    return { floats: true, surfaces: [stem(p.head, p.facing, p.stem), ...head(ss, p)] };
+    return flower(stem(p.head, p.facing, p.stem), head(ss, p));
   },
 });
 
 export const LAVENDER = definePart({
   id: 'lavender', name: 'Lavender sprig', depicts: 'A lavender sprig: a slim stem ending in a spike of small florets in whorls, smaller toward the tip',
-  labels: ['lavender', 'sprig', 'herb', 'spike', 'flower'], category: 'flower', stands: 'free',
+  labels: ['lavender', 'sprig', 'herb', 'spike', 'flower'], category: 'flower', stands: 'free', ...FLOWER,
   params: { ...stemParams, whorls: { default: 9, min: 4, max: 14, means: 'rings of florets up the spike' } },
   build: (p) => {
     const ss: Surface[] = [];
@@ -129,13 +135,15 @@ export const LAVENDER = definePart({
         ss.push(...aimed([revolve(`lavender.floret${w}.${i}`, [[0.01, -r * 1.6], [r * 0.85, -r * 0.8], [r, 0.3], [r * 0.6, r * 1.4], [0.01, r * 1.9]], 6, 8, { chunks: [1, 1], weight: 0.45, cross: false })], [Math.cos(a) * 0.8, Math.sin(a) * 0.8, 1], at));
       }
     }
-    return { floats: true, surfaces: [stem(p.head, p.facing, p.stem * 0.6), ...head(ss, p)] };
+    return flower(stem(p.head, p.facing, p.stem * 0.6), head(ss, p));
   },
 });
 
 export const LEAF = definePart({
   id: 'leaf', name: 'Leaf', depicts: 'A lance-shaped leaf with a midrib and slanting veins, folded a little along its middle and drooping to its tip',
   labels: ['leaf', 'foliage', 'greenery', 'blade', 'frond'], category: 'leaf', stands: 'free',
+  joins: [{ rel: 'grows from', to: ['stem', 'twig', 'branch'] }], offers: [], aim: 'dir',
+  details: ['a leaf grows from a stem or a twig, never from the vase or the air: its base touches what it grows from'],
   params: {
     length: { default: 90, min: 20, max: 300, means: 'world units' },
     width: { default: 22, min: 5, max: 120, means: 'full width at the widest, world units' },
@@ -165,7 +173,7 @@ export const LEAF = definePart({
       const tdir = norm(sub(at(Math.min(1, s + 0.01)), at(Math.max(0, s - 0.01))));
       const sd = norm(cross(up, tdir));
       return add(add(c, mul(sd, w * hw(s))), mul(up, p.fold * Math.abs(w) * hw(s)));
-    }, { twoSided: true, edges: { j0: true, j1: true }, taper: 'ends', weight: 0.8, chunks: [3, 1], paint: { lines: [Array.from({ length: 30 }, (_, k) => [k / 29 * 0.97, 0.5] as [number, number])] } });
+    }, { twoSided: true, edges: { j0: true, j1: true }, taper: 'ends', weight: 0.8, chunks: [3, 1], hue: 'leaf', paint: { lines: [Array.from({ length: 30 }, (_, k) => [k / 29 * 0.97, 0.5] as [number, number])] } });
     return { floats: true, surfaces: [surf] };
   },
 });

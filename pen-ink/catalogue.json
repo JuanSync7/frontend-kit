@@ -15,6 +15,27 @@
       ],
       "category": "block",
       "stands": "floor",
+      "joins": [
+        {
+          "rel": "stands on",
+          "to": [
+            "ground",
+            "top"
+          ]
+        },
+        {
+          "rel": "rests on",
+          "to": [
+            "ground",
+            "top"
+          ]
+        }
+      ],
+      "offers": [
+        "top",
+        "side"
+      ],
+      "details": [],
       "params": {
         "w": {
           "default": 200,
@@ -49,6 +70,27 @@
       ],
       "category": "block",
       "stands": "floor",
+      "joins": [
+        {
+          "rel": "stands on",
+          "to": [
+            "ground",
+            "top"
+          ]
+        },
+        {
+          "rel": "rests on",
+          "to": [
+            "ground",
+            "top"
+          ]
+        }
+      ],
+      "offers": [
+        "top",
+        "side"
+      ],
+      "details": [],
       "params": {
         "w": {
           "default": 160,
@@ -85,6 +127,29 @@
       ],
       "category": "vessel",
       "stands": "floor",
+      "joins": [
+        {
+          "rel": "stands on",
+          "to": [
+            "ground",
+            "top"
+          ]
+        },
+        {
+          "rel": "rests on",
+          "to": [
+            "ground",
+            "top"
+          ]
+        }
+      ],
+      "offers": [
+        "inside",
+        "rim"
+      ],
+      "details": [
+        "a vase holds water: stems stand in it and go down out of sight, they never start at the lip"
+      ],
       "params": {
         "height": {
           "default": 258,
@@ -117,6 +182,24 @@
       ],
       "category": "flower",
       "stands": "free",
+      "joins": [
+        {
+          "rel": "stands in",
+          "to": [
+            "inside"
+          ]
+        },
+        {
+          "rel": "grows from",
+          "to": [
+            "ground"
+          ]
+        }
+      ],
+      "offers": [
+        "stem"
+      ],
+      "details": [],
       "params": {
         "head": {
           "default": [
@@ -173,6 +256,24 @@
       ],
       "category": "flower",
       "stands": "free",
+      "joins": [
+        {
+          "rel": "stands in",
+          "to": [
+            "inside"
+          ]
+        },
+        {
+          "rel": "grows from",
+          "to": [
+            "ground"
+          ]
+        }
+      ],
+      "offers": [
+        "stem"
+      ],
+      "details": [],
       "params": {
         "head": {
           "default": [
@@ -223,6 +324,24 @@
       ],
       "category": "flower",
       "stands": "free",
+      "joins": [
+        {
+          "rel": "stands in",
+          "to": [
+            "inside"
+          ]
+        },
+        {
+          "rel": "grows from",
+          "to": [
+            "ground"
+          ]
+        }
+      ],
+      "offers": [
+        "stem"
+      ],
+      "details": [],
       "params": {
         "head": {
           "default": [
@@ -279,6 +398,24 @@
       ],
       "category": "flower",
       "stands": "free",
+      "joins": [
+        {
+          "rel": "stands in",
+          "to": [
+            "inside"
+          ]
+        },
+        {
+          "rel": "grows from",
+          "to": [
+            "ground"
+          ]
+        }
+      ],
+      "offers": [
+        "stem"
+      ],
+      "details": [],
       "params": {
         "head": {
           "default": [
@@ -329,6 +466,24 @@
       ],
       "category": "flower",
       "stands": "free",
+      "joins": [
+        {
+          "rel": "stands in",
+          "to": [
+            "inside"
+          ]
+        },
+        {
+          "rel": "grows from",
+          "to": [
+            "ground"
+          ]
+        }
+      ],
+      "offers": [
+        "stem"
+      ],
+      "details": [],
       "params": {
         "head": {
           "default": [
@@ -385,6 +540,20 @@
       ],
       "category": "leaf",
       "stands": "free",
+      "joins": [
+        {
+          "rel": "grows from",
+          "to": [
+            "stem",
+            "twig",
+            "branch"
+          ]
+        }
+      ],
+      "offers": [],
+      "details": [
+        "a leaf grows from a stem or a twig, never from the vase or the air: its base touches what it grows from"
+      ],
       "params": {
         "length": {
           "default": 90,
@@ -423,6 +592,335 @@
           "min": -90,
           "max": 90,
           "means": "turn about its own midrib, degrees"
+        }
+      }
+    },
+    {
+      "id": "oak",
+      "name": "Oak tree",
+      "depicts": "An English oak: a stout trunk flaring into roots, deeply furrowed bark, crooked limbs spreading wide from low on the trunk, and a broad clumpy crown of lobed leaves",
+      "labels": [
+        "oak",
+        "tree",
+        "english oak",
+        "quercus",
+        "woodland",
+        "park tree"
+      ],
+      "category": "tree",
+      "stands": "floor",
+      "joins": [
+        {
+          "rel": "grows from",
+          "to": [
+            "ground"
+          ]
+        }
+      ],
+      "offers": [
+        "trunk",
+        "branch"
+      ],
+      "details": [
+        "the trunk flares into roots where it meets the ground, and the roots run into the grass",
+        "oak bark is deeply furrowed, broken into blocky ridges, never smooth",
+        "the limbs leave the trunk low and spread wide and crooked: the crown is broader than it is tall",
+        "leaves are lobed and grow in clusters at the twig ends, so the crown is clumpy with sky between the clumps",
+        "spring: fresh pale leaves and catkins hanging from the twigs; autumn: brown leaves and acorns",
+        "the crown is shaded as a few masses lit from the key, not leaf by leaf"
+      ],
+      "params": {
+        "height": {
+          "default": 900,
+          "min": 200,
+          "max": 3000,
+          "means": "ground to the crown top, world units (cm)"
+        },
+        "spread": {
+          "default": 1,
+          "min": 0.5,
+          "max": 1.6,
+          "means": "how wide the limbs reach, as a fraction of the usual"
+        },
+        "trunk": {
+          "default": 42,
+          "min": 8,
+          "max": 200,
+          "means": "trunk radius above the flare"
+        },
+        "limbs": {
+          "default": 7,
+          "min": 3,
+          "max": 10,
+          "means": "thick branches from the trunk"
+        },
+        "leaf": {
+          "default": 15,
+          "min": 4,
+          "max": 40,
+          "means": "leaf length, world units (drawn a little large so it reads)"
+        },
+        "season": {
+          "default": "summer",
+          "means": "spring, summer, autumn or winter"
+        },
+        "seed": {
+          "default": 5,
+          "min": 0,
+          "max": 9999,
+          "means": "which oak: the same seed grows the same tree"
+        }
+      }
+    },
+    {
+      "id": "meadow",
+      "name": "Meadow grass",
+      "depicts": "A round patch of meadow: a green ground hatched lightly, covered in blades of grass of every length, short turf with taller tufts",
+      "labels": [
+        "grass",
+        "meadow",
+        "lawn",
+        "field",
+        "turf",
+        "ground"
+      ],
+      "category": "ground",
+      "stands": "floor",
+      "joins": [
+        {
+          "rel": "grows from",
+          "to": [
+            "ground"
+          ]
+        }
+      ],
+      "offers": [],
+      "details": [
+        "grass is many blades of different lengths, leaning different ways, in tufts: never one even fringe",
+        "blades are darker where they grow thick and in the shade of the tree",
+        "roots and the feet of animals sink into it a little"
+      ],
+      "params": {
+        "radius": {
+          "default": 850,
+          "min": 100,
+          "max": 4000,
+          "means": "world units"
+        },
+        "blades": {
+          "default": 42000,
+          "min": 0,
+          "max": 150000,
+          "means": "how many blades (only where the usual frame sees the ground)"
+        },
+        "clear": {
+          "default": 60,
+          "min": 0,
+          "max": 400,
+          "means": "radius round the centre left bare (a trunk stands there)"
+        },
+        "seed": {
+          "default": 11,
+          "min": 0,
+          "max": 9999,
+          "means": "which meadow"
+        }
+      }
+    },
+    {
+      "id": "hole",
+      "name": "Bird hole",
+      "depicts": "A dark hole in a trunk where a branch once fell, its rim swollen with bark",
+      "labels": [
+        "hole",
+        "bird hole",
+        "hollow",
+        "knot hole",
+        "nest hole"
+      ],
+      "category": "detail",
+      "stands": "free",
+      "joins": [
+        {
+          "rel": "set into",
+          "to": [
+            "trunk",
+            "side",
+            "surface"
+          ]
+        }
+      ],
+      "offers": [
+        "rim"
+      ],
+      "details": [
+        "a hole is set into the trunk, dark inside, with a rim of bark that has grown round it"
+      ],
+      "params": {
+        "w": {
+          "default": 9,
+          "min": 3,
+          "max": 60,
+          "means": "half-width"
+        },
+        "h": {
+          "default": 12,
+          "min": 3,
+          "max": 80,
+          "means": "half-height"
+        }
+      }
+    },
+    {
+      "id": "rabbit",
+      "name": "Rabbit",
+      "depicts": "A wild rabbit sitting hunched: rounded back, haunches tucked under, long upright ears, a white scut",
+      "labels": [
+        "rabbit",
+        "bunny",
+        "hare",
+        "coney",
+        "animal"
+      ],
+      "category": "animal",
+      "stands": "floor",
+      "joins": [
+        {
+          "rel": "sits on",
+          "to": [
+            "ground",
+            "top",
+            "branch"
+          ]
+        },
+        {
+          "rel": "stands on",
+          "to": [
+            "ground",
+            "top",
+            "branch"
+          ]
+        }
+      ],
+      "offers": [
+        "top"
+      ],
+      "details": [
+        "ears as long as the head, upright or laid back",
+        "a white scut of a tail",
+        "sits hunched, haunches tucked under, forepaws together",
+        "eyes set on the side of the head"
+      ],
+      "params": {
+        "length": {
+          "default": 40,
+          "min": 15,
+          "max": 80,
+          "means": "nose to tail, world units (cm)"
+        },
+        "ears": {
+          "default": 10,
+          "min": -60,
+          "max": 40,
+          "means": "ears laid back (negative) or up, degrees from upright back"
+        }
+      }
+    },
+    {
+      "id": "squirrel",
+      "name": "Red squirrel",
+      "depicts": "A red squirrel sitting up on its haunches: tufted ears, white belly, forepaws held to its chest, a big bushy tail curled up its back",
+      "labels": [
+        "squirrel",
+        "red squirrel",
+        "rodent",
+        "animal",
+        "woodland"
+      ],
+      "category": "animal",
+      "stands": "floor",
+      "joins": [
+        {
+          "rel": "sits on",
+          "to": [
+            "ground",
+            "top",
+            "branch"
+          ]
+        },
+        {
+          "rel": "stands on",
+          "to": [
+            "ground",
+            "top",
+            "branch"
+          ]
+        }
+      ],
+      "offers": [],
+      "details": [
+        "the tail is as long as the body, bushy, curled up along the back",
+        "ear tufts in winter and spring",
+        "sits up on its haunches holding its forepaws to its chest",
+        "a white belly"
+      ],
+      "params": {
+        "length": {
+          "default": 22,
+          "min": 10,
+          "max": 40,
+          "means": "body and head, world units (cm); the tail is as long again"
+        }
+      }
+    },
+    {
+      "id": "bird",
+      "name": "Songbird",
+      "depicts": "A small songbird perched: round body, tail down, head up, a thin beak, legs gripping what it perches on (a robin or a blackbird)",
+      "labels": [
+        "bird",
+        "robin",
+        "blackbird",
+        "songbird",
+        "thrush",
+        "animal"
+      ],
+      "category": "animal",
+      "stands": "free",
+      "joins": [
+        {
+          "rel": "perches on",
+          "to": [
+            "branch",
+            "twig",
+            "rim",
+            "top"
+          ]
+        },
+        {
+          "rel": "stands on",
+          "to": [
+            "ground",
+            "top"
+          ]
+        }
+      ],
+      "offers": [],
+      "details": [
+        "a perched bird grips with its feet, its tail angled down, its head up",
+        "a robin has an orange face and breast; a blackbird is all black with a yellow beak and eye ring",
+        "drawn to size: a robin is about 14 cm, a blackbird about 25 cm"
+      ],
+      "params": {
+        "species": {
+          "default": "robin",
+          "means": "robin or blackbird"
+        },
+        "length": {
+          "default": 0,
+          "min": 0,
+          "max": 40,
+          "means": "beak to tail, world units (cm); 0 takes the species' own size"
         }
       }
     }

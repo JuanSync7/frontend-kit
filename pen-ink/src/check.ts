@@ -1,6 +1,8 @@
 // One source: JuanSync7/frontend-kit, pen-ink/src (@juansync7/pen-ink). A project's copy is synced from it, never edited.
 /** Checks on a spec before it is drawn, so an agent's loop fails fast with a reason instead of a wrong picture.
- *  Every finding starts with a code: spec, part, param, on, key. Returns [] when the spec holds together. */
+ *  Every finding starts with a code: spec, part, param, on, key, or one of the vocabulary's checks (relation,
+ *  joins, order, support). Returns [] when the spec holds together. */
+import { checkTree, type Node } from '@juansync7/scene-grammar';
 import { partOf } from './catalogue.ts';
 import type { Spec } from './scene.ts';
 
@@ -28,6 +30,17 @@ export function checkSpec(spec: Spec): string[] {
     seen.add(p.id);
     top = Math.max(top, p.at?.[2] ?? 0);
   }
+  // the tree: every part joins something placed before it, the way its relation allows, down to the ground
+  const nodes: Node[] = [];
+  for (const p of spec.parts) {
+    const def = partOf(p.part);
+    if (!def) continue;
+    if (p.rel) nodes.push({ id: p.id, part: p.part, rel: p.rel, to: p.to ?? 'ground', ...(p.where ? { where: p.where } : {}) });
+    else if (p.on !== undefined || def.stands === 'floor') nodes.push({ id: p.id, part: p.part, rel: 'stands on', to: p.on ?? 'ground' });
+    else if (spec.world?.gravity !== false) out.push(`[support] '${p.id}': a ${p.part} placed at a point is joined to nothing; give it a relation (rel, to)`);
+  }
+  const info = (id: string) => { const d = partOf(id); return d ? { joins: d.joins, offers: d.offers } : undefined; };
+  out.push(...checkTree(nodes, info, spec.world ?? {}).filter((f) => !f.startsWith('[order]') || !out.some((o) => o.startsWith('[on]'))));
   if (spec.key.at[2] <= top) out.push(`[key] the key stands at height ${spec.key.at[2]}, not above the scene: shadows would fall up`);
   return out;
 }

@@ -33,16 +33,30 @@ export class Ink {
     arr.push(`M${f1(a[0] + nx * wa)},${f1(a[1] + ny * wa)}L${f1(b[0] + nx * wb)},${f1(b[1] + ny * wb)}L${f1(b[0] - nx * wb)},${f1(b[1] - ny * wb)}L${f1(a[0] - nx * wa)},${f1(a[1] - ny * wa)}Z`);
   }
 
+  /** A thin polyline of even width (a grass blade): stroked, not filled, so a meadow stays small. */
+  line(pts: V2[], w: number, t: number): void {
+    if (pts.length < 2) return;
+    const q = Math.round(clamp(t) * LIMITS.levels) / LIMITS.levels;
+    const key = q.toFixed(3) + '|' + (Math.round(w * 20) / 20).toFixed(2);
+    let arr = this.lines.get(key);
+    if (!arr) this.lines.set(key, (arr = []));
+    arr.push('M' + pts.map((p) => `${f1(p[0])},${f1(p[1])}`).join('L'));
+  }
+  private lines = new Map<string, string[]>();
+
   get empty(): boolean {
-    return this.buckets.size === 0;
+    return this.buckets.size === 0 && this.lines.size === 0;
   }
 
   /** The group, marked so the vault's checks can read each item's tone and ink (data-part="hatch"). */
   svg(kind: string): string {
-    if (!this.buckets.size) return '';
+    if (this.empty) return '';
     const paths = [...this.buckets.entries()].sort().map(([key, d]) => {
       const [q, k] = key.split('|').map(Number);
       return `<path d="${d.join('')}" fill="${shadeHex(q, this.pal)}"${k < 1 ? ` fill-opacity="${k}"` : ''}/>`;
+    }).join('') + [...this.lines.entries()].sort().map(([key, d]) => {
+      const [q, w] = key.split('|').map(Number);
+      return `<path d="${d.join('')}" fill="none" stroke="${shadeHex(q, this.pal)}" stroke-width="${w * 2}" stroke-linecap="round" stroke-linejoin="round"/>`;
     }).join('');
     const t = this.tones.length ? this.tones.reduce((s, v) => s + v, 0) / this.tones.length : 0;
     return `<g data-part="hatch" data-kind="${kind}" data-tone="${t.toFixed(3)}" data-area="${this.area.toFixed(1)}">${paths}</g>`;

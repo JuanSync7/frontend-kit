@@ -3,9 +3,10 @@
 import type { Part } from './part.ts';
 import { BOOK, BOX } from './parts/blocks.ts';
 import { BOTANICAL } from './parts/botanical.ts';
+import { OUTDOORS } from './parts/outdoors.ts';
 import { VASE } from './parts/vessels.ts';
 
-export const PARTS: Part[] = [BOX, BOOK, VASE, ...BOTANICAL];
+export const PARTS: Part[] = [BOX, BOOK, VASE, ...BOTANICAL, ...OUTDOORS];
 
 export const partOf = (id: string): Part | undefined => PARTS.find((p) => p.id === id);
 
@@ -17,5 +18,6 @@ export const search = (word: string): Part[] => {
 
 /** The catalogue as data (no build functions), for catalogue.json and for an agent to read. */
 export const entryOf = (p: Part) => ({
-  id: p.id, name: p.name, depicts: p.depicts, labels: p.labels, category: p.category, stands: p.stands, params: p.params,
+  id: p.id, name: p.name, depicts: p.depicts, labels: p.labels, category: p.category, stands: p.stands,
+  joins: p.joins, offers: p.offers, details: p.details ?? [], params: p.params,
 });

@@ -2,9 +2,9 @@
 /** A surface to ink: paper under it, its paint, its strokes and its edges, cut into pieces for painter's order.
  *  Every stroke takes its tone point by point from the key, so nothing here is tuned by hand. */
 import { Ink, polyD } from './ink.ts';
-import { LIMITS, type Palette } from './limits.ts';
-import type { Surface } from './surface.ts';
-import { clamp, dist, smooth, type V2, type V3 } from './vec.ts';
+import { hued, LIMITS, type Palette } from './limits.ts';
+import type { Strand, Surface } from './surface.ts';
+import { clamp, dist, smooth, sub, type V2, type V3 } from './vec.ts';
 import { gapAt, inkAt, widthAt, type Camera, type Light } from './view.ts';
 
 export interface Ctx {
@@ -12,6 +12,8 @@ export interface Ctx {
   light: Light;
   pal: Palette;
   rand: () => number;
+  /** Height of the ground cover, if there is one: anything below it is out of sight. */
+  ground?: number;
   /** Depth range of the whole scene, for line weight by depth. */
   dmin: number;
   dmax: number;
@@ -53,7 +55,8 @@ const pct = (a: number[], q: number) => {
 };
 
 export function drawSurface(s: Surface, ctx: Ctx, owner: string): Item[] {
-  const { cam, light, pal } = ctx;
+  const { cam, light } = ctx;
+  const pal = hued(ctx.pal, s.hue);
   const ni = s.P.length, nj = s.P[0].length;
   const nJ = s.closedJ ? nj : nj - 1;
   const colOf = (j: number) => (s.closedJ ? ((j % nj) + nj) % nj : Math.min(nj - 1, Math.max(0, j)));
@@ -93,9 +96,16 @@ export function drawSurface(s: Surface, ctx: Ctx, owner: string): Item[] {
   const vert = (fi: number, fj: number): Vert => {
     const { p, n } = at(fi, fj);
     const facing = cam.facing(n);
-    const vis = facing || !!s.twoSided;
-    const ne = facing ? n : neg(n);
+    const vis = (facing || !!s.twoSided) && !(ctx.ground !== undefined && p[2] < ctx.ground - 0.5);
+    let ne = facing ? n : neg(n);
+    if (s.clump) {
+      const o = sub(p, s.clump.centre);
+      const lo = Math.hypot(o[0], o[1], o[2]) || 1;
+      const k = LIMITS.clumpBlend;
+      ne = [ne[0] * (1 - k) + (o[0] / lo) * k, ne[1] * (1 - k) + (o[1] / lo) * k, ne[2] * (1 - k) + (o[2] / lo) * k];
+    }
     let t = Math.min(LIMITS.faceMax, light.flat(ne) + light.term(p, ne) - mid) * (1 - (s.pale ?? 0)) + (s.occluded ?? 0);
+    if (s.dark) t = s.dark + (1 - s.dark) * t;
     if (!facing && s.twoSided) t += LIMITS.backside;
     return { sc: cam.P(p), p, t: clamp(t), vis, facing, dn: clamp((ctx.dmax - cam.depth(p)) / span), fi, fj };
   };
@@ -183,8 +193,39 @@ export function drawSurface(s: Surface, ctx: Ctx, owner: string): Item[] {
     }
     return any;
   };
-  along('i');
-  if (s.cross !== false) along('j');
+  if (s.texture === 'leaves') leafMarks();
+  else {
+    along('i');
+    if (s.cross !== false) along('j');
+  }
+
+  /** Foliage is not hatched in lines: it is covered in small leaf marks, more of them and darker where the tone is
+   *  deeper, so a clump reads as leaves lit from the key. Seeded, so the same scene draws the same marks. */
+  function leafMarks() {
+    for (let i = 0; i < ni - 1; i++)
+      for (let j = 0; j < nJ; j++) {
+        const c = vert(i + 0.5, j + 0.5);
+        if (!c.vis || !c.facing) continue;
+        const a = vert(i, j).sc, b = vert(i + 1, j).sc, d = vert(i, j + 1).sc, e = vert(i + 1, j + 1).sc;
+        const area = Math.abs((e[0] - a[0]) * (d[1] - b[1]) - (e[1] - a[1]) * (d[0] - b[0])) / 2;
+        const t = c.t;
+        const n = Math.round((area * LIMITS.leafMarks * (0.12 + t * t * 1.6)) + ctx.rand() - 0.5);
+        const it = items[chunkOf(i + 0.5, j + 0.5)];
+        for (let q = 0; q < n; q++) {
+          const v = vert(i + ctx.rand(), j + ctx.rand());
+          if (!v.vis) continue;
+          const L = LIMITS.leafMark * ctx.cam.scale * (0.7 + ctx.rand() * 0.6);
+          const g = ctx.rand() * Math.PI * 2;
+          const ux = Math.cos(g), uy = Math.sin(g);
+          // a little cup: two short strokes meeting, like the lower edge of a leaf seen from the side
+          const p0: V2 = [v.sc[0] - ux * L, v.sc[1] - uy * L];
+          const p1: V2 = [v.sc[0] + uy * L * 0.45, v.sc[1] - ux * L * 0.45];
+          const p2: V2 = [v.sc[0] + ux * L, v.sc[1] + uy * L];
+          it.hatch.line([p0, p1, p2], widthAt(v.t) * 0.7, v.t);
+          it.hatch.tones.push(v.t);
+        }
+      }
+  }
 
   // ---- paper, paint and edges per cell ------------------------------------------------------------------------
   const fills: string[][] = items.map(() => []);
@@ -196,10 +237,12 @@ export function drawSurface(s: Surface, ctx: Ctx, owner: string): Item[] {
     for (let j = 0; j < nJ; j++) {
       const a = s.N[i][colOf(j)], b = s.N[i + 1][colOf(j)], c2 = s.N[i + 1][colOf(j + 1)], d = s.N[i][colOf(j + 1)];
       const nn: V3 = [a[0] + b[0] + c2[0] + d[0], a[1] + b[1] + c2[1] + d[1], a[2] + b[2] + c2[2] + d[2]];
-      const facing = cam.facing(nn);
-      row.push(facing);
-      if (!facing && !s.twoSided) continue;
       const pts = [s.P[i][colOf(j)], s.P[i + 1][colOf(j)], s.P[i + 1][colOf(j + 1)], s.P[i][colOf(j + 1)]];
+      // under the ground cover: out of sight
+      const buried = ctx.ground !== undefined && pts.every((q) => q[2] < ctx.ground! - 0.5);
+      const facing = cam.facing(nn) && !buried;
+      row.push(facing);
+      if ((!facing && !s.twoSided) || buried) continue;
       const k = chunkOf(i + 0.5, j + 0.5);
       fills[k].push(polyD(pts.map((p) => cam.P(p))));
       const cp: V3 = [0, 1, 2].map((q) => (pts[0][q] + pts[1][q] + pts[2][q] + pts[3][q]) / 4) as V3;
@@ -280,4 +323,34 @@ export function drawSurface(s: Surface, ctx: Ctx, owner: string): Item[] {
     it.hatch.area = box;
   });
   return items.filter((it) => it.depth > -Infinity);
+}
+
+/** Strands (grass, fur, catkins) gathered into cells for painter's order, each one tapered stroke in its hue. */
+export function drawStrands(strands: Strand[], ctx: Ctx, owner: string): Item[] {
+  const { cam } = ctx;
+  const cells = new Map<string, Item & { sum: V3; n: number }>();
+  for (const st of strands) {
+    const b = st.pts[0];
+    const key = `${Math.floor(b[0] / LIMITS.strandCell)},${Math.floor(b[1] / LIMITS.strandCell)},${st.hue ?? ''}`;
+    let it = cells.get(key);
+    if (!it) {
+      const pal = hued(ctx.pal, st.hue);
+      it = { owner, depth: 0, fill: '', paint: '', hatch: new Ink(pal), shadow: new Ink(pal), outline: '', sum: [0, 0, 0], n: 0 };
+      cells.set(key, it);
+    }
+    const sc = st.pts.map((p) => cam.P(p));
+    if (st.even) it.hatch.line(sc, st.w * cam.scale, st.t);
+    else {
+      const n = sc.length;
+      for (let m = 0; m < n - 1; m++) {
+        const wa = st.w * cam.scale * (1 - (1 - LIMITS.strandTip) * (m / (n - 1)));
+        const wb = st.w * cam.scale * (1 - (1 - LIMITS.strandTip) * ((m + 1) / (n - 1)));
+        it.hatch.seg(sc[m], sc[m + 1], wa, wb, st.t, 1);
+      }
+    }
+    it.hatch.tones.push(st.t);
+    it.sum = [it.sum[0] + b[0], it.sum[1] + b[1], it.sum[2] + b[2]];
+    it.n++;
+  }
+  return [...cells.values()].map((it) => ({ ...it, depth: cam.depth([it.sum[0] / it.n, it.sum[1] / it.n, it.sum[2] / it.n]) }));
 }

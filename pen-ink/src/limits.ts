@@ -79,6 +79,27 @@ export const LIMITS = {
   detail: 0.6,
   paint: 0.75,
 
+  // ---- strands (grass blades, fur, catkins) ------------------------------------------------------------------
+  /** Strands are gathered into cells this size (world) for painter's order; a strand tapers to this of its width. */
+  strandCell: 40,
+  strandTip: 0.15,
+
+  // ---- foliage --------------------------------------------------------------------------------------------------
+  /** A leaf in a crown is shaded as part of its clump: its normal is blended this far toward the way out of the
+   *  clump, so a crown reads as a few lit and shaded masses, not as noise from every leaf's own turn. */
+  clumpBlend: 0.75,
+  /** Leaf marks per screen unit squared at full tone, and a mark's half-length (screen units at scale 1). */
+  leafMarks: 0.11,
+  leafMark: 2.6,
+
+  // ---- sky ---------------------------------------------------------------------------------------------------------
+  /** Sky strokes are horizontal: this tone at the top of the frame, falling to skyLow at the horizon. */
+  skyHigh: 0.4,
+  skyLow: 0.08,
+  /** The frame keeps this much of the ground's width, and stops this far below its centre (of its half-height). */
+  groundWidth: 0.86,
+  groundBelow: 0.5,
+
   // ---- painter's order ---------------------------------------------------------------------------------------
   /** A curved surface is split into this many pieces around and along, so other things can sit between them. */
   chunksAround: 12,
@@ -94,3 +115,27 @@ export const PALETTE = {
   paper: '#F3ECDF',
 };
 export type Palette = typeof PALETTE;
+
+/** Coloured inks, by material: a surface or strand with a hue is hatched in its colour, from soft (light tone) to
+ *  strong (dark tone), and outlined in its own dark. Ink stays the default for anything with no hue. */
+export const HUES: Record<string, { strong: string; soft: string; outline: string }> = {
+  leaf: { strong: '#2F5A1E', soft: '#8DB06A', outline: '#22421A' },
+  'leaf-fresh': { strong: '#3F6F1C', soft: '#AFCB72', outline: '#2D5216' },
+  grass: { strong: '#35621E', soft: '#9CC06B', outline: '#284A17' },
+  bark: { strong: '#47331F', soft: '#A48C70', outline: '#2D2016' },
+  sky: { strong: '#2D69B0', soft: '#A6C6EA', outline: '#2D69B0' },
+  squirrel: { strong: '#7A3B1A', soft: '#D39A6E', outline: '#4C2410' },
+  bunny: { strong: '#5A4634', soft: '#C7B297', outline: '#3B2E22' },
+  white: { strong: '#8A8378', soft: '#DAD3C6', outline: '#5A544A' },
+  'bird-brown': { strong: '#4E3B28', soft: '#B49B7C', outline: '#33261A' },
+  breast: { strong: '#B24E1E', soft: '#EFAE84', outline: '#7A3211' },
+  blackbird: { strong: '#1C1A18', soft: '#6E6A64', outline: '#121110' },
+  beak: { strong: '#C98A10', soft: '#F1CE6A', outline: '#8A5E08' },
+  catkin: { strong: '#7C6E22', soft: '#D8CB7E', outline: '#5A5018' },
+};
+
+/** The palette a surface of hue h is inked with. */
+export const hued = (pal: Palette, h?: string): Palette => {
+  const c = h ? HUES[h] : undefined;
+  return c ? { ...pal, strong: c.strong, soft: c.soft, outline: c.outline, deep: c.strong } : pal;
+};

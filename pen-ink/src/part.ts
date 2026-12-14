@@ -1,6 +1,20 @@
 // One source: JuanSync7/frontend-kit, pen-ink/src (@juansync7/pen-ink). A project's copy is synced from it, never edited.
 /** What a part is: a function from params to surfaces, with the words it is found by and the params it takes. */
-import type { Surface } from './surface.ts';
+import type { Where } from '@juansync7/scene-grammar';
+import type { Strand, Surface } from './surface.ts';
+import type { V3 } from './vec.ts';
+
+/** A point on a part where something can join it, and the way out of the part there. */
+export interface Frame {
+  p: V3;
+  out: V3;
+}
+
+/** A place a part offers to what joins it: its kind is a word from the vocabulary's anchors. */
+export interface Anchor {
+  kind: string;
+  at: (w: Where) => Frame;
+}
 
 export interface Param {
   default: number | string | boolean | number[];
@@ -15,9 +29,17 @@ export interface Built {
   solid?: boolean;
   /** Placed where `at` says, not dropped onto the floor (a flower whose stem starts inside a vase). */
   floats?: boolean;
+  /** Where things can join it, in its own frame. */
+  anchors?: Anchor[];
+  /** Grass blades, fur, catkins: tapered strokes in the world. */
+  strands?: Strand[];
+  /** Ground cover drawn under everything else, and taking the floor's shadows: its centre and radius. */
+  underlay?: { centre: V3; radius: number };
+  /** How the part is put together, in the vocabulary's sentences (the roots grow from the trunk at base ...). */
+  structure?: string[];
 }
 
-export type Category = 'block' | 'vessel' | 'flower' | 'leaf';
+export type Category = 'block' | 'vessel' | 'flower' | 'leaf' | 'tree' | 'ground' | 'animal' | 'detail';
 
 export interface Part {
   id: string;
@@ -28,6 +50,15 @@ export interface Part {
   /** Where it goes: on the floor or a top, or anywhere (free, with floats). */
   stands: 'floor' | 'free';
   params: Record<string, Param>;
+  /** The ways it may join a parent: a relation from the vocabulary and the anchors it may join. */
+  joins: { rel: string; to: string[] }[];
+  /** The anchors it offers to what joins it. */
+  offers: string[];
+  /** For relations that point it out of its parent: 'dir' passes the way out as its dir param; otherwise it is
+   *  turned so its +Z points out. */
+  aim?: 'dir' | 'turn';
+  /** What a drawing of it most often misses, for the agent expanding a short brief (and the reason it is drawn so). */
+  details?: string[];
   build: (p: Record<string, unknown>) => Built;
 }
 

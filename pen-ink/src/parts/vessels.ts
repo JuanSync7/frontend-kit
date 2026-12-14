@@ -1,7 +1,7 @@
 // One source: JuanSync7/frontend-kit, pen-ink/src (@juansync7/pen-ink). A project's copy is synced from it, never edited.
 /** Turned vessels with painted patterns. A pattern is drawn in the vessel's own (u, v), so it wraps the form and
  *  turns with it, and the hatching shades over it like light over glaze. */
-import { definePart } from '../part.ts';
+import { definePart, type Anchor } from '../part.ts';
 import { resample, revolve } from '../shapes.ts';
 import type { Paint } from '../surface.ts';
 
@@ -107,6 +107,9 @@ export const VASE = definePart({
   labels: ['vase', 'vessel', 'urn', 'jar', 'pot', 'pottery', 'ceramic'],
   category: 'vessel',
   stands: 'floor',
+  joins: [{ rel: 'stands on', to: ['ground', 'top'] }, { rel: 'rests on', to: ['ground', 'top'] }],
+  offers: ['inside', 'rim'],
+  details: ['a vase holds water: stems stand in it and go down out of sight, they never start at the lip'],
   params: {
     height: { default: 258, min: 120, max: 600, means: 'world units, foot to lip' },
     belly: { default: 74, min: 50, max: 95, means: 'widest radius, world units at the default height' },
@@ -121,6 +124,10 @@ export const VASE = definePart({
     const inner = revolve('vase.inner', innerPr, 12, 96, { inner: true, occluded: 0.25, cross: true, edges: { i1: true } });
     // the lip's top: a narrow flat ring
     const lip = revolve('vase.lip', [[top[0] - 3, top[1]], [top[0], top[1]]], 2, 96, { cross: false, silhouette: false, edges: {} });
-    return { surfaces: [outer, inner, { ...lip, N: lip.N.map((r) => r.map(() => [0, 0, 1] as [number, number, number])) }] };
+    const anchors: Anchor[] = [
+      { kind: 'inside', at: (w) => ({ p: [w.at?.[0] ?? 0, w.at?.[1] ?? 0, top[1] - 3], out: [0, 0, 1] }) },
+      { kind: 'rim', at: (w) => { const g = (((w.around ?? 0) + 45) * Math.PI) / 180; return { p: [Math.cos(g) * (top[0] - 1.5), Math.sin(g) * (top[0] - 1.5), top[1]], out: [Math.cos(g), Math.sin(g), 0] }; } },
+    ];
+    return { anchors, surfaces: [outer, inner, { ...lip, N: lip.N.map((r) => r.map(() => [0, 0, 1] as [number, number, number])) }] };
   },
 });

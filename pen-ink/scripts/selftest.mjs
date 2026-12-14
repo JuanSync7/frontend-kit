@@ -57,6 +57,42 @@ for (const [name, d] of [['stack', a], ['turned stack', b], ['key moved', c], ['
   }
 ok(cellsOn(round, 'floor') > 0, 'shadow (vase and flowers): no shadow on the floor');
 
+// relations (scene-grammar): parts join what they really join, the way the vocabulary allows, and the scene keeps to
+// the physical world
+const vaseLeaf = { key: { at: [600, -360, 1400] }, parts: [
+  { id: 'vase', part: 'vase', rel: 'stands on', to: 'ground' },
+  { id: 'l', part: 'leaf', rel: 'grows from', to: 'vase' },
+] };
+ok(checkSpec(vaseLeaf).some((f) => f.startsWith('[joins]')), `relations: a leaf growing from a vase is not caught (${checkSpec(vaseLeaf).join('; ')})`);
+const loose = { key: { at: [600, -360, 1400] }, parts: [{ id: 'l', part: 'leaf', at: [0, 0, 80] }] };
+ok(checkSpec(loose).some((f) => f.startsWith('[support]')), 'relations: a leaf placed at a point, joined to nothing, is not caught');
+ok(!checkSpec({ ...loose, world: { gravity: false } }).some((f) => f.startsWith('[support]')), 'relations: with gravity off a free part is still flagged');
+const grown = drawScene({ key: { at: [600, -360, 1400] }, colour: false, parts: [
+  { id: 'vase', part: 'vase', rel: 'stands on', to: 'ground' },
+  { id: 'rose', part: 'rose', rel: 'stands in', to: 'vase', params: { head: [-30, 20, 200] } },
+  { id: 'l', part: 'leaf', rel: 'grows from', to: 'rose', where: { along: 0.4, around: 90 } },
+] });
+ok(grown.report.sense.length === 0, `relations: a rose in a vase with a leaf on its stem does not hold: ${grown.report.sense.join('; ')}`);
+ok(grown.report.sentences[2] === 'The l (leaf) grows from rose at along 0.4, around 90.', `relations: sentences: ${grown.report.sentences[2]}`);
+// the leaf's base sits on the stem: its lowest point is not on the floor and not in the air above the stem's top
+ok(grown.report.parts.l.lo[2] > grown.report.parts.vase.hi[2] - 60, 'relations: the leaf is not on the stem');
+const clash = drawScene({ key: { at: [600, -360, 1400] }, parts: [
+  { id: 'a', part: 'box', rel: 'stands on', to: 'ground' },
+  { id: 'b', part: 'box', rel: 'stands on', to: 'ground', where: { at: [30, 10] } },
+] });
+ok(clash.report.sense.some((f) => f.startsWith('[overlap]')), 'physics: two boxes in the same place are not caught');
+const ledge = drawScene({ key: { at: [600, -360, 1400] }, parts: [
+  { id: 'a', part: 'box', rel: 'stands on', to: 'ground', params: { w: 60, d: 60, h: 40 } },
+  { id: 'b', part: 'box', rel: 'stands on', to: 'a', where: { at: [70, 0] }, params: { w: 60, d: 60, h: 40 } },
+] });
+ok(ledge.report.sense.some((f) => f.startsWith('[tip]')), `physics: a box standing off the edge of another is not caught (${ledge.report.sense.join('; ')})`);
+const perch = drawScene({ key: { at: [6000, -3000, 12000] }, parts: [
+  { id: 'oak', part: 'oak', rel: 'grows from', to: 'ground', params: { height: 500, limbs: 4 } },
+  { id: 'robin', part: 'bird', rel: 'perches on', to: 'oak', where: { limb: 1, along: 0.4 } },
+] });
+ok(!perch.report.sense.some((f) => f.includes("'robin'")), `physics: a robin perched on a limb does not hold: ${perch.report.sense.join('; ')}`);
+ok(perch.report.parts.robin.lo[2] > 50, 'physics: the robin is not up on its limb');
+
 // determinism and clean output
 ok(drawScene(stack()).svg === a.svg, 'seed: the same spec drew two different pictures');
 ok(!/NaN|Infinity/.test(a.svg), 'svg: NaN or Infinity in the drawing');
