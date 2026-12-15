@@ -1,0 +1,60 @@
+{
+  "name": "@juansync7/pen-ink",
+  "version": "0.1.0",
+  "description": "Pen-and-ink hatched illustration from parts: every shape a surface the key light shades, shadows cast from the key onto the floor and onto whatever stands below, so stacking and turning parts just works",
+  "keywords": [
+    "pen and ink",
+    "hatching",
+    "engraving",
+    "illustration",
+    "isometric",
+    "svg",
+    "procedural",
+    "shadows",
+    "flowers"
+  ],
+  "license": "MIT",
+  "author": "Juan Kok (https://juansync.dev)",
+  "homepage": "https://github.com/JuanSync7/frontend-kit/tree/main/pen-ink#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JuanSync7/frontend-kit.git",
+    "directory": "pen-ink"
+  },
+  "bugs": {
+    "url": "https://github.com/JuanSync7/frontend-kit/issues/new?template=pen-ink.yml"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "catalogue.json",
+    "LICENSE",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --format=esm --outfile=dist/index.js && tsc -p .",
+    "check": "tsc -p . --noEmit --emitDeclarationOnly false && tsx scripts/catalogue.mjs --check && tsx scripts/selftest.mjs",
+    "part:done": "tsx scripts/catalogue.mjs && npm run check",
+    "catalogue": "tsx scripts/catalogue.mjs",
+    "selftest": "tsx scripts/selftest.mjs",
+    "examples": "tsx examples/stack.ts out/stack.svg && tsx examples/vase.ts out/vase.svg && tsx examples/oak.ts out/oak.svg",
+    "prepublishOnly": "npm run build && npm run check"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "tsx": "^4.19.0",
+    "typescript": "~5.5.3"
+  },
+  "dependencies": {
+    "@juansync7/scene-grammar": "^0.1.0"
+  }
+}
