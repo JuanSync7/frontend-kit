@@ -16,9 +16,10 @@ const BUNCH = 0.62;
 const DOME = 440;
 const DOME_SQUEEZE = 0.8;
 
-/** One flower: it stands in the vase, its stem going down out of sight, its head at `head` (world), facing out of
- *  the bunch. The vase's inside anchor is down the neck, so a stem never starts at the lip. */
-const INSIDE_Z = 258 - 50;
+/** One flower: it stands in the vase, its stem resting on the vase's floor and rising out through the neck, its
+ *  head at `head` (world), facing out of the bunch. */
+const FLOOR_Z = 12;
+const RIM_Z = 258;
 let n = 0;
 function flower(part: string, spot: V3, extra: Record<string, unknown> = {}, face = 0.35): Placed {
   const k = n++;
@@ -29,7 +30,7 @@ function flower(part: string, spot: V3, extra: Record<string, unknown> = {}, fac
   const facing = norm([out[0] + TOWARD_VIEWER[0] * face, out[1] + TOWARD_VIEWER[1] * face, out[2] + 0.6]);
   return {
     id: `${part}${k}`, part, rel: 'stands in', to: 'vase', where: { at },
-    params: { head: [head[0] - at[0], head[1] - at[1], head[2] - INSIDE_Z], facing, turn: (k * 47) % 360, ...extra },
+    params: { head: [head[0] - at[0], head[1] - at[1], head[2] - FLOOR_Z], facing, turn: (k * 47) % 360, rise: RIM_Z + 12 - FLOOR_Z, ...extra },
   };
 }
 
@@ -68,16 +69,16 @@ const parts: Placed[] = [
 ];
 // leaves: low on the stems, spilling out over the lip, and higher up between the heads; every one from a stem
 parts.push(
-  leaf('rose2', 0.2, 10, 125, 34, 1.1),
-  leaf('tulip6', 0.2, 80, 115, 30, 1.0),
-  leaf('lily0', 0.22, 170, 120, 32, 1.1),
-  leaf('rose3', 0.2, -120, 110, 30, 0.9),
-  leaf('tulip5', 0.22, -60, 118, 33, 1.0),
-  leaf('lily1', 0.2, -20, 100, 28, 1.2),
-  leaf('rose4', 0.45, 20, 80, 20, 0.6, 25),
-  leaf('tulip7', 0.42, -80, 85, 20, 0.7, 20),
-  leaf('tulip8', 0.4, -60, 80, 19, 0.6, 25),
-  leaf('rose2', 0.55, 60, 75, 18, 0.5, 20),
+  leaf('rose2', 0.31, 10, 125, 34, 1.1),
+  leaf('tulip6', 0.31, 80, 115, 30, 1.0),
+  leaf('lily0', 0.32, 170, 120, 32, 1.1),
+  leaf('rose3', 0.31, -120, 110, 30, 0.9),
+  leaf('tulip5', 0.32, -60, 118, 33, 1.0),
+  leaf('lily1', 0.31, 120, 100, 28, 1.2),
+  leaf('rose4', 0.55, 20, 80, 20, 0.6, 25),
+  leaf('tulip7', 0.45, -120, 85, 20, 0.7, 20),
+  leaf('tulip8', 0.5, -60, 80, 19, 0.6, 25),
+  leaf('rose2', 0.6, 60, 75, 18, 0.5, 20),
 );
 
 export const spec: Spec = {

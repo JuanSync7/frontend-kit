@@ -35,166 +35,185 @@ const dark = (name: string, c: V3, r: number): Surface => ellipsoid(name, c, [r,
 
 // ---- the oak ---------------------------------------------------------------------------------------------------
 
-/** An oak leaf: short stalk, lobed edges, widest past the middle. */
-const oakLeaf = (s: number) => Math.pow(Math.sin(Math.PI * Math.min(1, s * 1.02)), 0.7) * (s < 0.12 ? s / 0.12 * 0.35 : 1) * (0.68 + 0.32 * Math.abs(Math.cos(4.5 * Math.PI * s))) * (0.75 + 0.35 * s);
+/** One bough: a crooked run of segments from `from` along `dir`, turning at elbows, thinning as it goes. Children
+ *  leave it at the elbows; its ends carry the foliage. */
+interface Bough { pts: V3[]; r: (s: number) => number; depth: number }
+
+/** Round off a path's corners (Chaikin), so an elbow bends instead of kinking the tube into a ring. */
+function smoothPath(pts: V3[], times: number): V3[] {
+  let out = pts;
+  for (let t = 0; t < times; t++) {
+    const next: V3[] = [out[0]];
+    for (let i = 0; i < out.length - 1; i++) next.push(add(mul(out[i], 0.75), mul(out[i + 1], 0.25)), add(mul(out[i], 0.25), mul(out[i + 1], 0.75)));
+    next.push(out[out.length - 1]);
+    out = next;
+  }
+  return out;
+}
 
 export const OAK = definePart({
   id: 'oak',
   name: 'Oak tree',
-  depicts: 'An English oak: a stout trunk flaring into roots, deeply furrowed bark, crooked limbs spreading wide from low on the trunk, and a broad clumpy crown of lobed leaves',
+  depicts: 'A mature English oak grown in the open: a short massive trunk dividing low into a few huge crooked limbs that spread wide, and a broad rounded crown of foliage masses with sky between them',
   labels: ['oak', 'tree', 'english oak', 'quercus', 'woodland', 'park tree'],
   category: 'tree',
   stands: 'floor',
   joins: [{ rel: 'grows from', to: ['ground'] }],
   offers: ['trunk', 'branch'],
   details: [
-    'the trunk flares into roots where it meets the ground, and the roots run into the grass',
-    'oak bark is deeply furrowed, broken into blocky ridges, never smooth',
-    'the limbs leave the trunk low and spread wide and crooked: the crown is broader than it is tall',
-    'leaves are lobed and grow in clusters at the twig ends, so the crown is clumpy with sky between the clumps',
-    'spring: fresh pale leaves and catkins hanging from the twigs; autumn: brown leaves and acorns',
-    'the crown is shaded as a few masses lit from the key, not leaf by leaf',
+    'a short, massive trunk that divides low into a few huge limbs (RBG Victoria: trunk dividing low, branches massive and wide-spreading)',
+    'the limbs are crooked, bending at elbows, and spread wide: the crown is broad and rounded, about as wide as the tree is tall or wider',
+    'the crown is open: large branches show between the foliage masses, and the outline against the sky is jagged, never smooth',
+    'the foliage hangs in masses carried by the boughs: domed and lit on top, dark and flatter underneath, the far masses darker than the near',
+    'grey-brown bark, deeply fissured in long vertical ridges; the trunk flares where it meets the ground',
+    'spring: catkins hang among fresh leaves; the crown is a little thinner than in summer',
   ],
+  identity: {
+    crownWidthToHeight: { min: 0.9, max: 1.8, means: 'a broad, rounded crown, about as wide as the tree is tall or wider (Forestry England, Woodland Trust, RHS: broad and spreading)' },
+    trunkToHeight: { min: 0.14, max: 0.32, means: 'a short trunk that divides low into massive limbs (RBG Victoria; Morton Arboretum: a short trunk)' },
+    masses: { min: 5, max: 26, means: 'a crown of a handful of large masses with sky between, not one ball and not a cloud of small ones' },
+  },
   params: {
     height: { default: 900, min: 200, max: 3000, means: 'ground to the crown top, world units (cm)' },
-    spread: { default: 1, min: 0.5, max: 1.6, means: 'how wide the limbs reach, as a fraction of the usual' },
-    trunk: { default: 42, min: 8, max: 200, means: 'trunk radius above the flare' },
-    limbs: { default: 7, min: 3, max: 10, means: 'thick branches from the trunk' },
-    leaf: { default: 15, min: 4, max: 40, means: 'leaf length, world units (drawn a little large so it reads)' },
+    spread: { default: 1.15, min: 0.7, max: 1.8, means: 'crown width as a fraction of the height' },
+    trunk: { default: 0, min: 0, max: 300, means: 'trunk radius; 0 takes 5.5% of the height' },
+    limbs: { default: 5, min: 3, max: 7, means: 'massive limbs from where the trunk divides' },
     season: { default: 'summer', means: 'spring, summer, autumn or winter' },
     seed: { default: 5, min: 0, max: 9999, means: 'which oak: the same seed grows the same tree' },
   },
   build: (p) => {
-    const R = rng(p.seed), H = p.height, Rt = p.trunk;
+    const R = rng(p.seed), H = p.height, Rt = p.trunk || H * 0.055;
     const jit = (a: number) => (R() * 2 - 1) * a;
     const surfaces: Surface[] = [];
     const strands: Strand[] = [];
     const anchors: Anchor[] = [];
-    const spring = p.season === 'spring', winter = p.season === 'winter';
-    const leafHue = spring ? 'leaf-fresh' : 'leaf';
+    const spring = p.season === 'spring', bare = p.season === 'winter';
+    const bark = { hue: 'bark', dark: 0.12 };
 
-    // trunk: a little lean, flaring at the foot, bark in furrows broken into blocky ridges
-    const Ht = H * 0.36;
-    const lean: V3 = [jit(0.05) * Ht, jit(0.05) * Ht, 0];
-    const trunkPts = bezier([[0, 0, 0], [0, 0, Ht * 0.4], add([0, 0, Ht * 0.75], mul(lean, 0.5)), add([0, 0, Ht], lean)], 18);
-    const rT = (s: number) => Rt * (1 - 0.28 * s) * (1 + 0.6 * Math.pow(1 - s, 7));
+    // the trunk: short and massive, a little lean, flaring at the foot, dividing at about a quarter of the height
+    const Ht = H * (0.22 + jit(0.03));
+    const lean: V3 = [jit(0.06) * Ht, jit(0.06) * Ht, 0];
+    const trunkPts = bezier([[0, 0, 0], [0, 0, Ht * 0.45], add([0, 0, Ht * 0.8], mul(lean, 0.5)), add([0, 0, Ht], lean)], 16);
+    const rT = (s: number) => Rt * (1 - 0.18 * s) * (1 + 0.38 * Math.pow(1 - s, 3));
     const furrows: [number, number][][] = [];
-    for (let k = 0; k < 26; k++) {
-      const u0 = k / 26 + jit(0.008);
-      let v = R() * 0.05;
+    for (let k = 0; k < 34; k++) {
+      const u0 = k / 34 + jit(0.006);
+      let v = R() * 0.06;
       while (v < 1) {
-        const L = 0.05 + R() * 0.1;
-        const du = jit(0.006);
+        const L = 0.07 + R() * 0.16;
         const seg: [number, number][] = [];
-        for (let q = 0; q <= 4; q++) {
-          const vv = Math.min(1, v + (L * q) / 4);
-          seg.push([(u0 + du + 0.004 * Math.sin(vv * 40 + k)) % 1, vv]);
+        for (let q = 0; q <= 5; q++) {
+          const vv = Math.min(1, v + (L * q) / 5);
+          seg.push([(u0 + 0.005 * Math.sin(vv * 23 + k * 1.7) + 1) % 1, vv]);
         }
         furrows.push(seg);
-        if (R() < 0.35) furrows.push([[(u0 + du) % 1, v + L], [(u0 + du + 0.02) % 1, v + L + 0.005]]);
-        v += L + 0.012 + R() * 0.02;
+        if (R() < 0.3) furrows.push([[u0 % 1, v + L], [(u0 + 0.018) % 1, v + L + 0.01]]);
+        v += L + 0.01 + R() * 0.03;
       }
     }
-    surfaces.push(tube('oak.trunk', trunkPts, rT, 18, { hue: 'bark', dark: 0.18, cross: true, chunks: [4, 3], weight: 1, paint: { lines: furrows } }));
+    surfaces.push(tube('oak.trunk', trunkPts, rT, 20, { ...bark, cross: false, chunks: [4, 3], weight: 1.1, paint: { lines: furrows } }));
     anchors.push(alongPath('trunk', trunkPts, rT));
-
-    // roots: low buttresses that flare from the foot of the trunk and run under the grass
-    const nRoots = 7;
-    for (let k = 0; k < nRoots; k++) {
-      const a = (k / nRoots) * Math.PI * 2 + jit(0.25);
-      const dir: V3 = [Math.cos(a), Math.sin(a), 0];
-      const reach = Rt * (1.4 + R() * 0.5);
-      const pts = bezier([add(mul(dir, Rt * 0.55), [0, 0, Rt * 0.75]), add(mul(dir, Rt * 1.05), [0, 0, Rt * 0.25]), add(mul(dir, reach * 0.75), [0, 0, -2]), add(mul(dir, reach), [0, 0, -18])], 9);
-      surfaces.push(tube(`oak.root${k}`, pts, (s) => Rt * 0.42 * Math.pow(1 - s * 0.85, 1.2) + 3, 9, { hue: 'bark', dark: 0.2, chunks: [1, 1] }));
-    }
-
-    // limbs from the upper trunk, then branches from the limbs, twigs from the branches, leaves on the twigs
-    let leaves = 0, catkins = 0, clumps = 0;
-    const limbs: { pts: V3[]; z: number; r: (s: number) => number }[] = [];
-    for (let k = 0; k < p.limbs; k++) {
-      const f = k / (p.limbs - 1 || 1);
-      const s0 = 0.68 + 0.32 * f;
-      const base = trunkPts[Math.round(s0 * (trunkPts.length - 1))];
-      // the lower limbs reach out to the sides, so they never hide the trunk from the viewer or sit behind it
-      let a = k * 2.4 + jit(0.35);
-      const off = (x: number) => Math.abs(Math.atan2(Math.sin(a - x), Math.cos(a - x)));
-      if (f < 0.6 && (off(Math.PI / 4) < rad(50) || off(Math.PI * 1.25) < rad(35))) a += rad(80);
-      const elev = rad(k === p.limbs - 1 ? 70 : 14 + 30 * f + jit(7));
-      const L = H * (k === p.limbs - 1 ? 0.36 : 0.46 + jit(0.05)) * (k === p.limbs - 1 ? 1 : p.spread);
-      const dir: V3 = [Math.cos(a) * Math.cos(elev), Math.sin(a) * Math.cos(elev), Math.sin(elev)];
-      const crook: V3 = [jit(0.12) * L, jit(0.12) * L, jit(0.06) * L];
-      const pts = bezier([base, add(base, mul(dir, L * 0.3)), add(add(base, mul(dir, L * 0.7)), crook), add(add(base, mul(dir, L)), [0, 0, L * 0.08])], 14);
-      const rL = rT(s0) * (0.55 - 0.15 * f);
-      const r = (s: number) => rL * (1 - 0.9 * Math.pow(s, 0.9)) + 1;
-      surfaces.push(tube(`oak.limb${k}`, pts, r, 12, { hue: 'bark', dark: 0.18, cross: true, chunks: [2, 10] }));
-      limbs.push({ pts, z: base[2], r });
-      const nBr = 4;
-      for (let b = 0; b < nBr; b++) {
-        const sb = Math.min(0.97, 0.32 + (b / (nBr - 1)) * 0.65 + jit(0.03));
-        const i = Math.min(pts.length - 2, Math.round(sb * (pts.length - 1)));
-        const t = norm(sub(pts[i + 1], pts[i]));
-        const side = norm(cross(t, [0, 0, 1]));
-        const bd = norm(add(add(t, mul(side, (b % 2 ? 1 : -1) * (0.8 + jit(0.25)))), [0, 0, 0.3 + jit(0.2)]));
-        const BL = L * (0.5 - 0.18 * sb);
-        const bpts = bezier([pts[i], add(pts[i], mul(bd, BL * 0.35)), add(add(pts[i], mul(bd, BL * 0.7)), [jit(BL * 0.1), jit(BL * 0.1), BL * 0.05]), add(pts[i], add(mul(bd, BL), [0, 0, -BL * 0.06]))], 8);
-        const rB = r(sb) * 0.55;
-        surfaces.push(tube(`oak.branch${k}.${b}`, bpts, (s) => rB * (1 - 0.7 * s) + 0.6, 7, { hue: 'bark', dark: 0.18, chunks: [1, 4] }));
-        // the clump this branch carries: twigs out to its edge, and the leaves as a few lumpy masses with leafy
-        // edges (how a crown is drawn: masses lit from the key, leaves only where they break the outline)
-        if (winter) {
-          for (let w = 0; w < 6; w++) {
-            const j = Math.min(bpts.length - 2, Math.round((0.3 + w * 0.14) * (bpts.length - 1)));
-            const twd = norm(add(norm(sub(bpts[j + 1], bpts[j])), [jit(0.9), jit(0.9), 0.4]));
-            strands.push({ pts: [bpts[j], add(bpts[j], mul(twd, 30)), add(bpts[j], mul(twd, 60))], w: 0.9, t: 0.7, hue: 'bark' });
-          }
-          continue;
-        }
-        const tipB = bpts[bpts.length - 1], dirB = norm(sub(tipB, bpts[bpts.length - 3]));
-        for (let q = 0; q < 2; q++) {
-          const rc = H * (0.075 + 0.03 * R()) * (q ? 0.8 : 1);
-          const c = add(add(tipB, mul(dirB, -BL * 0.45 * q)), [jit(rc * 0.3), jit(rc * 0.3), rc * 0.3]);
-          const ph = [R(), R(), R(), R()].map((x) => x * 6.28);
-          const lump = (u: number, v: number): V3 => {
-            const th = u * Math.PI, phi = v * Math.PI * 2;
-            const bump = 1 + 0.13 * Math.sin(3 * phi + ph[0]) * Math.sin(2 * th + ph[1]) + 0.07 * Math.sin(7 * phi + ph[2]) * Math.sin(5 * th + ph[3]) + 0.045 * Math.abs(Math.sin(13 * phi) * Math.sin(9 * th));
-            const r = rc * bump;
-            return add(c, [r * Math.sin(th) * Math.cos(phi), r * Math.sin(th) * Math.sin(phi), r * 0.78 * Math.cos(th)]);
-          };
-          const g = grid(`oak.clump${clumps}`, 11, 26, lump, { closedJ: true, silhouette: true, cross: true, chunks: [1, 1], hue: leafHue, dark: spring ? 0.14 : 0.24, clump: { centre: c, radius: rc }, weight: 0.5, texture: 'leaves' });
-          const mid = g.P[5][6], nn = g.N[5][6];
-          surfaces.push(nn[0] * (mid[0] - c[0]) + nn[1] * (mid[1] - c[1]) + nn[2] * (mid[2] - c[2]) >= 0 ? g : { ...g, N: g.N.map((row) => row.map((x) => [-x[0], -x[1], -x[2]] as V3)) });
-          clumps++;
-          // leaves breaking the clump's outline, and catkins hanging below it
-          for (let l = 0; l < 26; l++) {
-            const u = 0.08 + R() * 0.62, v = R();
-            const at = lump(u, v);
-            const out = norm(sub(at, c));
-            const ld = norm(add(out, [jit(0.8), jit(0.8), jit(0.5)]));
-            const Ls = p.leaf * (0.85 + R() * 0.4);
-            if (len(cross(ld, [0, 0, 1])) < 0.2) continue;
-            surfaces.push(sheet(`oak.leaf${leaves++}`, add(at, mul(out, -Ls * 0.35)), ld, Ls, (x) => Ls * 0.32 * oakLeaf(x), [jit(0.4), jit(0.4), 1], -0.1, 11,
-              { hue: leafHue, dark: spring ? 0.1 : 0.2, pale: spring ? 0.15 : 0, clump: { centre: c, radius: rc }, weight: 0.45 }));
-          }
-          if (spring)
-            for (let l = 0; l < 6; l++) {
-              const at = lump(0.6 + R() * 0.3, R());
-              const cl = 8 + R() * 8;
-              strands.push({ pts: [at, add(at, [jit(1.5), jit(1.5), -cl * 0.5]), add(at, [jit(2.5), jit(2.5), -cl])], w: 1.1, t: 0.5, hue: 'catkin' });
-              catkins++;
-            }
+    // the boughs: a few massive limbs from where the trunk divides, each crooked, each dividing again twice
+    const boughs: Bough[] = [];
+    const ends: { p: V3; d: V3 }[] = [];
+    const crownW = H * p.spread;
+    const grow = (from: V3, dir: V3, L: number, r0: number, depth: number) => {
+      const segs = depth === 0 ? 4 : 3;
+      const pts: V3[] = [from];
+      let d = norm(dir), at = from;
+      const elbows: { at: V3; d: V3; s: number }[] = [];
+      for (let k = 0; k < segs; k++) {
+        // an elbow: turn sideways and a little up or down, the way oak limbs zig-zag
+        const side = norm(cross(d, [0, 0, 1]));
+        d = norm(add(add(d, mul(side, jit(0.45))), [0, 0, jit(0.25) + (depth === 0 ? 0.05 : 0.1)]));
+        const seg = (L / segs) * (0.8 + R() * 0.4);
+        for (let q = 1; q <= 4; q++) pts.push(add(at, mul(d, (seg * q) / 4)));
+        at = add(at, mul(d, seg));
+        elbows.push({ at, d, s: (k + 1) / segs });
+      }
+      const r = (s: number) => r0 * (1 - 0.82 * s) + (depth === 2 ? 0.8 : 1.5);
+      boughs.push({ pts: smoothPath(pts, 2), r, depth });
+      if (depth === 2) { ends.push({ p: at, d }); return; }
+      for (const e of elbows) {
+        const n = depth === 0 ? 2 : 2;
+        for (let c = 0; c < n; c++) {
+          if (e.s < 0.3 && depth === 0) continue;
+          const side = norm(cross(e.d, [0, 0, 1]));
+          const cd = norm(add(add(e.d, mul(side, (c ? 1 : -1) * (0.6 + R() * 0.5))), [0, 0, 0.2 + jit(0.25)]));
+          grow(e.at, cd, L * (0.42 - 0.12 * e.s) * (depth === 0 ? 1 : 0.8), r(e.s) * 0.55, depth + 1);
         }
       }
+      ends.push({ p: at, d });
+    };
+    for (let k = 0; k < p.limbs; k++) {
+      const a = (k / p.limbs) * Math.PI * 2 + jit(0.4) + 0.3;
+      const centre = k === 0;
+      const elev = rad(centre ? 62 + jit(8) : 22 + R() * 22);
+      const dir: V3 = [Math.cos(a) * Math.cos(elev), Math.sin(a) * Math.cos(elev), Math.sin(elev)];
+      const L = centre ? H * 0.5 : crownW * (0.42 + jit(0.05));
+      const from = add(trunkPts[trunkPts.length - 1], [0, 0, -Rt * 0.3]);
+      grow(from, dir, L, Rt * (centre ? 0.6 : 0.5), 0);
     }
-    limbs.sort((a, b) => a.z - b.z).forEach((l) => anchors.push(alongPath('branch', l.pts, l.r)));
+    boughs.forEach((b, i) => surfaces.push(tube(`oak.bough${i}`, b.pts, b.r, b.depth === 0 ? 12 : b.depth === 1 ? 8 : 6,
+      { ...bark, cross: false, chunks: [1, Math.max(2, Math.round(b.pts.length / 3))], weight: b.depth === 0 ? 1 : 0.8 })));
+    boughs.filter((b) => b.depth === 0).sort((a, b) => a.pts[a.pts.length - 1][2] - b.pts[b.pts.length - 1][2])
+      .forEach((b) => anchors.push(alongPath('branch', b.pts, b.r)));
+
+    // the foliage: the bough ends gathered into a few masses (each carried by the boughs under it), domed on
+    // top and flatter below, with sky between them
+    let masses = 0, catkins = 0;
+    if (!bare) {
+      const cell = crownW * 0.24;
+      const groups = new Map<string, V3[]>();
+      for (const e of ends) {
+        const key = `${Math.round(e.p[0] / cell)},${Math.round(e.p[1] / cell)},${Math.round(e.p[2] / (cell * 0.8))}`;
+        (groups.get(key) ?? groups.set(key, []).get(key)!).push(e.p);
+      }
+      for (const pts of groups.values()) {
+        if (pts.length < 2) continue;
+        const c = pts.reduce((s, q) => add(s, mul(q, 1 / pts.length)), [0, 0, 0] as V3);
+        let rad0 = 0;
+        for (const q of pts) rad0 = Math.max(rad0, len(sub(q, c)));
+        const rc = Math.max(cell * 0.55, rad0 * 0.95) * (spring ? 0.92 : 1);
+        const ph = Array.from({ length: 6 }, () => R() * 6.28);
+        const mass = (u: number, v: number): V3 => {
+          const th = u * Math.PI, phi = v * Math.PI * 2;
+          const bump = 1 + 0.16 * Math.sin(2 * phi + ph[0]) * Math.sin(2 * th + ph[1]) + 0.08 * Math.sin(5 * phi + ph[2]) * Math.sin(4 * th + ph[3])
+            + 0.05 * Math.sin(11 * phi + ph[4]) * Math.sin(7 * th + ph[5]);
+          const z = Math.cos(th);
+          // domed on top, flatter and tucked under below
+          const rz = z > 0 ? 0.72 : 0.42;
+          return add(c, [rc * bump * Math.sin(th) * Math.cos(phi), rc * bump * Math.sin(th) * Math.sin(phi) * 0.95, rc * bump * rz * z]);
+        };
+        const g = grid(`oak.mass${masses}`, 13, 30, mass, { closedJ: true, silhouette: true, cross: true, chunks: [1, 1], dark: spring ? 0.3 : 0.38, clump: { centre: add(c, [0, 0, -rc * 0.25]), radius: rc }, weight: 0.8, texture: 'foliage' });
+        const mid = g.P[6][7], nn = g.N[6][7];
+        surfaces.push(nn[0] * (mid[0] - c[0]) + nn[1] * (mid[1] - c[1]) + nn[2] * (mid[2] - c[2]) >= 0 ? g : { ...g, N: g.N.map((row) => row.map((x) => [-x[0], -x[1], -x[2]] as V3)) });
+        masses++;
+        if (spring)
+          for (let l = 0; l < 10; l++) {
+            const at = mass(0.62 + R() * 0.3, R());
+            const cl = 7 + R() * 7;
+            strands.push({ pts: [at, add(at, [jit(1.2), jit(1.2), -cl * 0.5]), add(at, [jit(2), jit(2), -cl])], w: 0.6, t: 0.6 });
+            catkins++;
+          }
+      }
+    }
+    // how it measures up against what an oak is: the crown's width against the tree's height, where the trunk divides
+    const all = surfaces.flatMap((s) => s.P.flat());
+    const xs = all.map((q) => q[0] - q[1]), top = Math.max(...all.map((q) => q[2]));
+    const crown = all.filter((q) => q[2] > Ht);
+    const cw = crown.length ? Math.max(...crown.map((q) => Math.hypot(q[0], q[1]))) * 2 : 0;
+    void xs;
     return {
       surfaces, strands, anchors,
+      measures: { crownWidthToHeight: cw / top, trunkToHeight: Ht / top, limbs: p.limbs, masses },
       structure: [
-        `The roots (${nRoots}) grow from the trunk at base, into the ground.`,
-        'The bark is set into the trunk as deep furrows broken into blocky ridges.',
-        `The thick branches (${p.limbs}) grow from the trunk at along 0.5 to 1, spreading wide.`,
-        `The smaller branches (${p.limbs * 4}) grow from the thick branches.`,
-        ...(winter ? [] : [`The leaves grow from the twigs as ${clumps} clumps, ${leaves} of them breaking the outline, ${spring ? 'fresh and pale in spring' : 'full green'}.`]),
-        ...(catkins ? [`The catkins (${catkins}) hang from the twigs.`] : []),
+        'The trunk flares at its foot where it meets the ground.',
+        'The bark is set into the trunk as deep vertical fissures.',
+        `The massive limbs (${p.limbs}) grow from the trunk at top, where it divides at ${Math.round((Ht / top) * 100)}% of the height, bending at elbows.`,
+        `The boughs (${boughs.length - p.limbs}) grow from the limbs at their elbows, and again from those.`,
+        ...(bare ? [] : [`The foliage hangs from the bough ends as ${masses} masses, the crown ${(cw / top).toFixed(2)} times as wide as the tree is tall.`]),
+        ...(catkins ? [`The catkins (${catkins}) hang from the masses.`] : []),
       ],
     };
   },
@@ -218,7 +237,7 @@ export const MEADOW = definePart({
   ],
   params: {
     radius: { default: 850, min: 100, max: 4000, means: 'world units' },
-    blades: { default: 42000, min: 0, max: 150000, means: 'how many blades (only where the usual frame sees the ground)' },
+    blades: { default: 16000, min: 0, max: 150000, means: 'how many blades (only where the usual frame sees the ground)' },
     clear: { default: 60, min: 0, max: 400, means: 'radius round the centre left bare (a trunk stands there)' },
     seed: { default: 11, min: 0, max: 9999, means: 'which meadow' },
   },
@@ -230,7 +249,7 @@ export const MEADOW = definePart({
       const x = Rg * (2 * u - 1);
       const half = Math.sqrt(Math.max(0, 1 - (x * x) / (Rg * Rg))) * Rg;
       return [x, half * (2 * v - 1), 0];
-    }, { planar: true, hue: 'grass', dark: 0.3, edges: {}, cross: false, silhouette: false });
+    }, { planar: true, hue: 'grass', dark: 0.04, edges: {}, cross: false, silhouette: false });
     const ground: Surface = { ...disc, N: disc.N.map((r) => r.map(() => [0, 0, 1] as V3)) };
     const strands: Strand[] = [];
     let n = 0;
@@ -250,7 +269,7 @@ export const MEADOW = definePart({
         const d: V3 = [Math.cos(az) * Math.sin(lean), Math.sin(az) * Math.sin(lean), Math.cos(lean)];
         const bend = 0.35 + R() * 0.4;
         const pts = [b, add(b, mul(d, L * 0.45)), add(add(b, mul(d, L * 0.8)), [d[0] * L * bend * 0.3, d[1] * L * bend * 0.3, -L * bend * 0.05]), add(add(b, mul(d, L)), [d[0] * L * bend * 0.6, d[1] * L * bend * 0.6, -L * bend * 0.15])];
-        strands.push({ pts, w: 0.3, t: 0.4 + R() * 0.45, hue: 'grass', even: true });
+        strands.push({ pts, w: 0.28, t: 0.3 + R() * 0.35, hue: 'grass', even: true });
       }
     }
     return {

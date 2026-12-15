@@ -35,6 +35,10 @@ export interface Built {
   strands?: Strand[];
   /** Ground cover drawn under everything else, and taking the floor's shadows: its centre and radius. */
   underlay?: { centre: V3; radius: number };
+  /** Measures of the built part, read against its identity. */
+  measures?: Record<string, number>;
+  /** The hollow of a container, in its own frame: its floor, its rim and its inside radius at a height. */
+  cavity?: { floor: number; rim: number; radius: (z: number) => number };
   /** How the part is put together, in the vocabulary's sentences (the roots grow from the trunk at base ...). */
   structure?: string[];
 }
@@ -59,6 +63,9 @@ export interface Part {
   aim?: 'dir' | 'turn';
   /** What a drawing of it most often misses, for the agent expanding a short brief (and the reason it is drawn so). */
   details?: string[];
+  /** What it measures in life, from its references: each measure its build reports must fall in [min, max], or
+   *  the drawing does not look like the thing (a likeness check, not a matter of taste). */
+  identity?: Record<string, { min: number; max: number; means: string }>;
   build: (p: Record<string, unknown>) => Built;
 }
 

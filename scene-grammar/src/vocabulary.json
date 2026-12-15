@@ -9,20 +9,169 @@
     "no contact": "Nothing carries it. Only where the world has no gravity, or the brief asks for it."
   },
   "relations": [
-    { "id": "stands on", "family": "bears weight", "seat": "lowest", "orient": "up", "needs": ["ground", "top", "branch"], "means": "upright, its lowest point resting on the parent" },
-    { "id": "sits on", "family": "bears weight", "seat": "lowest", "orient": "up", "needs": ["ground", "top", "branch"], "means": "an animal or a person at rest on the parent, upright" },
-    { "id": "rests on", "family": "bears weight", "seat": "lowest", "orient": "keep", "needs": ["ground", "top"], "means": "lying as it fell, on its side or flat" },
-    { "id": "stands in", "family": "bears weight", "seat": "origin", "orient": "up", "needs": ["inside"], "means": "its base inside a container (stems in a vase)" },
-    { "id": "perches on", "family": "bears weight", "seat": "lowest", "orient": "up", "needs": ["branch", "twig", "rim", "top"], "means": "a bird or a small animal gripping the parent from above" },
-    { "id": "clings to", "family": "bears weight", "seat": "origin", "orient": "out", "needs": ["trunk", "side"], "means": "holding on to an upright surface (a squirrel on a trunk)" },
-    { "id": "hangs from", "family": "bears weight", "seat": "origin", "orient": "down", "needs": ["underside", "branch", "twig"], "means": "below the parent, held from above (a catkin, a lamp)" },
-    { "id": "leans on", "family": "bears weight", "seat": "lowest", "orient": "keep", "needs": ["side", "trunk"], "means": "standing on the ground with its top against the parent" },
-    { "id": "grows from", "family": "part of", "seat": "origin", "orient": "out", "needs": ["ground", "stem", "trunk", "branch", "twig"], "means": "living growth out of the parent (a leaf from a stem, a branch from a trunk)" },
-    { "id": "fixed to", "family": "part of", "seat": "origin", "orient": "out", "needs": ["top", "side", "underside", "surface"], "means": "made and attached (a handle on a cup, a sign on a post)" },
-    { "id": "set into", "family": "part of", "seat": "origin", "orient": "out", "needs": ["trunk", "side", "surface"], "means": "sunk into the parent's surface (a bird hole in a trunk, a socket in a panel)" },
-    { "id": "wraps round", "family": "part of", "seat": "origin", "orient": "keep", "needs": ["trunk", "stem", "branch"], "means": "following round the parent (ivy round a trunk)" },
-    { "id": "floats above", "family": "no contact", "seat": "origin", "orient": "keep", "needs": ["any"], "means": "held by nothing" },
-    { "id": "orbits", "family": "no contact", "seat": "origin", "orient": "keep", "needs": ["any"], "means": "circling the parent, held by nothing" }
+    {
+      "id": "stands on",
+      "family": "bears weight",
+      "seat": "lowest",
+      "orient": "up",
+      "needs": [
+        "ground",
+        "top",
+        "branch"
+      ],
+      "means": "upright, its lowest point resting on the parent"
+    },
+    {
+      "id": "sits on",
+      "family": "bears weight",
+      "seat": "lowest",
+      "orient": "up",
+      "needs": [
+        "ground",
+        "top",
+        "branch"
+      ],
+      "means": "an animal or a person at rest on the parent, upright"
+    },
+    {
+      "id": "rests on",
+      "family": "bears weight",
+      "seat": "lowest",
+      "orient": "keep",
+      "needs": [
+        "ground",
+        "top"
+      ],
+      "means": "lying as it fell, on its side or flat"
+    },
+    {
+      "id": "stands in",
+      "family": "bears weight",
+      "seat": "origin",
+      "orient": "up",
+      "needs": [
+        "inside"
+      ],
+      "means": "its base rests on the floor inside a container, and it rises out through the mouth (stems in a vase)"
+    },
+    {
+      "id": "perches on",
+      "family": "bears weight",
+      "seat": "lowest",
+      "orient": "up",
+      "needs": [
+        "branch",
+        "twig",
+        "rim",
+        "top"
+      ],
+      "means": "a bird or a small animal gripping the parent from above"
+    },
+    {
+      "id": "clings to",
+      "family": "bears weight",
+      "seat": "origin",
+      "orient": "out",
+      "needs": [
+        "trunk",
+        "side"
+      ],
+      "means": "holding on to an upright surface (a squirrel on a trunk)"
+    },
+    {
+      "id": "hangs from",
+      "family": "bears weight",
+      "seat": "origin",
+      "orient": "down",
+      "needs": [
+        "underside",
+        "branch",
+        "twig"
+      ],
+      "means": "below the parent, held from above (a catkin, a lamp)"
+    },
+    {
+      "id": "leans on",
+      "family": "bears weight",
+      "seat": "lowest",
+      "orient": "keep",
+      "needs": [
+        "side",
+        "trunk"
+      ],
+      "means": "standing on the ground with its top against the parent"
+    },
+    {
+      "id": "grows from",
+      "family": "part of",
+      "seat": "origin",
+      "orient": "out",
+      "needs": [
+        "ground",
+        "stem",
+        "trunk",
+        "branch",
+        "twig"
+      ],
+      "means": "living growth out of the parent (a leaf from a stem, a branch from a trunk)"
+    },
+    {
+      "id": "fixed to",
+      "family": "part of",
+      "seat": "origin",
+      "orient": "out",
+      "needs": [
+        "top",
+        "side",
+        "underside",
+        "surface"
+      ],
+      "means": "made and attached (a handle on a cup, a sign on a post)"
+    },
+    {
+      "id": "set into",
+      "family": "part of",
+      "seat": "origin",
+      "orient": "out",
+      "needs": [
+        "trunk",
+        "side",
+        "surface"
+      ],
+      "means": "sunk into the parent's surface (a bird hole in a trunk, a socket in a panel)"
+    },
+    {
+      "id": "wraps round",
+      "family": "part of",
+      "seat": "origin",
+      "orient": "keep",
+      "needs": [
+        "trunk",
+        "stem",
+        "branch"
+      ],
+      "means": "following round the parent (ivy round a trunk)"
+    },
+    {
+      "id": "floats above",
+      "family": "no contact",
+      "seat": "origin",
+      "orient": "keep",
+      "needs": [
+        "any"
+      ],
+      "means": "held by nothing"
+    },
+    {
+      "id": "orbits",
+      "family": "no contact",
+      "seat": "origin",
+      "orient": "keep",
+      "needs": [
+        "any"
+      ],
+      "means": "circling the parent, held by nothing"
+    }
   ],
   "anchors": {
     "ground": "the open ground, at a point given by at",
@@ -52,13 +201,45 @@
     "season": "spring, summer, autumn or winter, read by parts that change with it"
   },
   "checks": [
-    { "id": "relation", "means": "every relation and anchor is a word in this file" },
-    { "id": "joins", "means": "the part can join that way, and the parent offers that anchor" },
-    { "id": "order", "means": "a parent is placed before what joins it, from the ground out" },
-    { "id": "support", "means": "with gravity, every part reaches the ground through parts that carry it" },
-    { "id": "overlap", "means": "two solids that are not joined do not fill the same space" },
-    { "id": "tip", "means": "a part standing on something has its weight over what it stands on" },
-    { "id": "hidden", "means": "what is behind something solid is not seen (painter's order)" },
-    { "id": "light", "means": "one key light, and every tone and shadow comes from it" }
+    {
+      "id": "relation",
+      "means": "every relation and anchor is a word in this file"
+    },
+    {
+      "id": "joins",
+      "means": "the part can join that way, and the parent offers that anchor"
+    },
+    {
+      "id": "order",
+      "means": "a parent is placed before what joins it, from the ground out"
+    },
+    {
+      "id": "support",
+      "means": "with gravity, every part reaches the ground through parts that carry it"
+    },
+    {
+      "id": "overlap",
+      "means": "two solids that are not joined do not fill the same space"
+    },
+    {
+      "id": "tip",
+      "means": "a part standing on something has its weight over what it stands on"
+    },
+    {
+      "id": "contained",
+      "means": "a part that stands in a container rests on its floor, stays inside its walls below the rim and leaves through its mouth"
+    },
+    {
+      "id": "likeness",
+      "means": "a part measures what the thing measures in life (its identity, taken from references): an oak's crown about as wide as it is tall, a short trunk dividing low"
+    },
+    {
+      "id": "hidden",
+      "means": "what is behind something solid is not seen (painter's order)"
+    },
+    {
+      "id": "light",
+      "means": "one key light, and every tone and shadow comes from it"
+    }
   ]
 }

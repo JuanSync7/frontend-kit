@@ -235,6 +235,12 @@
           "max": 360,
           "means": "spin of the head about its own axis, degrees"
         },
+        "rise": {
+          "default": 0,
+          "min": 0,
+          "max": 2000,
+          "means": "how far the stem rises straight before it bends (out of a vase neck); 0 bends from 40% up"
+        },
         "open": {
           "default": 0.7,
           "min": 0.2,
@@ -308,6 +314,12 @@
           "min": 0,
           "max": 360,
           "means": "spin of the head about its own axis, degrees"
+        },
+        "rise": {
+          "default": 0,
+          "min": 0,
+          "max": 2000,
+          "means": "how far the stem rises straight before it bends (out of a vase neck); 0 bends from 40% up"
         }
       }
     },
@@ -376,6 +388,12 @@
           "min": 0,
           "max": 360,
           "means": "spin of the head about its own axis, degrees"
+        },
+        "rise": {
+          "default": 0,
+          "min": 0,
+          "max": 2000,
+          "means": "how far the stem rises straight before it bends (out of a vase neck); 0 bends from 40% up"
         },
         "rays": {
           "default": 21,
@@ -450,6 +468,12 @@
           "min": 0,
           "max": 360,
           "means": "spin of the head about its own axis, degrees"
+        },
+        "rise": {
+          "default": 0,
+          "min": 0,
+          "max": 2000,
+          "means": "how far the stem rises straight before it bends (out of a vase neck); 0 bends from 40% up"
         }
       }
     },
@@ -518,6 +542,12 @@
           "min": 0,
           "max": 360,
           "means": "spin of the head about its own axis, degrees"
+        },
+        "rise": {
+          "default": 0,
+          "min": 0,
+          "max": 2000,
+          "means": "how far the stem rises straight before it bends (out of a vase neck); 0 bends from 40% up"
         },
         "whorls": {
           "default": 9,
@@ -598,7 +628,7 @@
     {
       "id": "oak",
       "name": "Oak tree",
-      "depicts": "An English oak: a stout trunk flaring into roots, deeply furrowed bark, crooked limbs spreading wide from low on the trunk, and a broad clumpy crown of lobed leaves",
+      "depicts": "A mature English oak grown in the open: a short massive trunk dividing low into a few huge crooked limbs that spread wide, and a broad rounded crown of foliage masses with sky between them",
       "labels": [
         "oak",
         "tree",
@@ -622,12 +652,12 @@
         "branch"
       ],
       "details": [
-        "the trunk flares into roots where it meets the ground, and the roots run into the grass",
-        "oak bark is deeply furrowed, broken into blocky ridges, never smooth",
-        "the limbs leave the trunk low and spread wide and crooked: the crown is broader than it is tall",
-        "leaves are lobed and grow in clusters at the twig ends, so the crown is clumpy with sky between the clumps",
-        "spring: fresh pale leaves and catkins hanging from the twigs; autumn: brown leaves and acorns",
-        "the crown is shaded as a few masses lit from the key, not leaf by leaf"
+        "a short, massive trunk that divides low into a few huge limbs (RBG Victoria: trunk dividing low, branches massive and wide-spreading)",
+        "the limbs are crooked, bending at elbows, and spread wide: the crown is broad and rounded, about as wide as the tree is tall or wider",
+        "the crown is open: large branches show between the foliage masses, and the outline against the sky is jagged, never smooth",
+        "the foliage hangs in masses carried by the boughs: domed and lit on top, dark and flatter underneath, the far masses darker than the near",
+        "grey-brown bark, deeply fissured in long vertical ridges; the trunk flares where it meets the ground",
+        "spring: catkins hang among fresh leaves; the crown is a little thinner than in summer"
       ],
       "params": {
         "height": {
@@ -637,28 +667,22 @@
           "means": "ground to the crown top, world units (cm)"
         },
         "spread": {
-          "default": 1,
-          "min": 0.5,
-          "max": 1.6,
-          "means": "how wide the limbs reach, as a fraction of the usual"
+          "default": 1.15,
+          "min": 0.7,
+          "max": 1.8,
+          "means": "crown width as a fraction of the height"
         },
         "trunk": {
-          "default": 42,
-          "min": 8,
-          "max": 200,
-          "means": "trunk radius above the flare"
+          "default": 0,
+          "min": 0,
+          "max": 300,
+          "means": "trunk radius; 0 takes 5.5% of the height"
         },
         "limbs": {
-          "default": 7,
+          "default": 5,
           "min": 3,
-          "max": 10,
-          "means": "thick branches from the trunk"
-        },
-        "leaf": {
-          "default": 15,
-          "min": 4,
-          "max": 40,
-          "means": "leaf length, world units (drawn a little large so it reads)"
+          "max": 7,
+          "means": "massive limbs from where the trunk divides"
         },
         "season": {
           "default": "summer",
@@ -708,7 +732,7 @@
           "means": "world units"
         },
         "blades": {
-          "default": 42000,
+          "default": 16000,
           "min": 0,
           "max": 150000,
           "means": "how many blades (only where the usual frame sees the ground)"

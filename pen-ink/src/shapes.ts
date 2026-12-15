@@ -62,14 +62,16 @@ export function revolve(name: string, profile: [number, number][], ni: number, n
 export function tube(name: string, path: V3[], r: (s: number) => number, ni = 9, opts: SurfaceOpts = {}): Surface {
   const n = path.length;
   const tangent = (i: number) => norm(sub(path[Math.min(n - 1, i + 1)], path[Math.max(0, i - 1)]));
-  let ref: V3 = Math.abs(tangent(0)[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0];
+  // frames carried along the path without twisting (each one the last, turned onto the new tangent's plane), so a
+  // bending tube never flips inside out at a bend and leaves a pale ring
+  const t0 = tangent(0);
+  let a: V3 = norm(cross(Math.abs(t0[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0], t0));
   const frames: [V3, V3][] = [];
   for (let i = 0; i < n; i++) {
     const t = tangent(i);
-    const a = norm(cross(ref, t));
-    const b = cross(t, a);
-    frames.push([a, b]);
-    ref = b;
+    const pa = sub(a, mul(t, dot(a, t)));
+    a = len(pa) > 1e-6 ? norm(pa) : norm(cross(Math.abs(t[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0], t));
+    frames.push([a, cross(t, a)]);
   }
   const at = (s: number): [V3, V3, V3] => {
     const x = Math.max(0, Math.min(n - 1, s * (n - 1))), k = Math.min(n - 2, Math.floor(x)), t = x - k;

@@ -45,8 +45,9 @@ export interface Surface {
   hue?: string;
   /** How dark the material is in full light, 0..1 (green grass, bark): a fact of the material, like pale. */
   dark?: number;
-  /** leaves: covered in small leaf marks by tone instead of hatched in lines (a tree's foliage). */
-  texture?: 'leaves';
+  /** leaves: small leaf marks by tone; foliage: the engraver's groups of short parallel strokes, with a jagged
+   *  edge against the sky. Either instead of hatched lines. */
+  texture?: 'leaves' | 'foliage';
   /** A clump this surface belongs to (a leaf in a crown): its tone follows the way out of the clump. */
   clump?: { centre: V3; radius: number };
 }

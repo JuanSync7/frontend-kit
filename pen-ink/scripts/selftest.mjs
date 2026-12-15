@@ -67,13 +67,28 @@ ok(checkSpec(vaseLeaf).some((f) => f.startsWith('[joins]')), `relations: a leaf 
 const loose = { key: { at: [600, -360, 1400] }, parts: [{ id: 'l', part: 'leaf', at: [0, 0, 80] }] };
 ok(checkSpec(loose).some((f) => f.startsWith('[support]')), 'relations: a leaf placed at a point, joined to nothing, is not caught');
 ok(!checkSpec({ ...loose, world: { gravity: false } }).some((f) => f.startsWith('[support]')), 'relations: with gravity off a free part is still flagged');
+// contained: a stem standing in a vase rests on its floor and rises out through the neck; one that bends in the
+// neck pokes through the wall, and a leaf low on a stem inside the vase does too
+const bent = drawScene({ key: { at: [600, -360, 1400] }, parts: [
+  { id: 'vase', part: 'vase', rel: 'stands on', to: 'ground' },
+  { id: 'rose', part: 'rose', rel: 'stands in', to: 'vase', params: { head: [-90, 40, 420] } },
+] });
+ok(bent.report.sense.some((f) => f.startsWith('[contained]')), `contained: a stem bending through the vase neck is not caught (${bent.report.sense.join('; ')})`);
+const sunk = drawScene({ key: { at: [600, -360, 1400] }, parts: [
+  { id: 'vase', part: 'vase', rel: 'stands on', to: 'ground' },
+  { id: 'rose', part: 'rose', rel: 'stands in', to: 'vase', params: { head: [-90, 40, 420], rise: 260 } },
+  { id: 'l', part: 'leaf', rel: 'grows from', to: 'rose', where: { along: 0.12, around: 90 } },
+] });
+ok(sunk.report.sense.some((f) => f.startsWith("[contained] 'l'")), `contained: a leaf inside the vase poking through its wall is not caught (${sunk.report.sense.join('; ')})`);
+ok(!sunk.report.sense.some((f) => f.startsWith("[contained] 'rose'")), `contained: a stem rising straight out of the neck is flagged (${sunk.report.sense.join('; ')})`);
+ok(sunk.report.parts.rose.lo[2] < 20, 'contained: the stem does not rest on the vase floor');
 const grown = drawScene({ key: { at: [600, -360, 1400] }, colour: false, parts: [
   { id: 'vase', part: 'vase', rel: 'stands on', to: 'ground' },
-  { id: 'rose', part: 'rose', rel: 'stands in', to: 'vase', params: { head: [-30, 20, 200] } },
-  { id: 'l', part: 'leaf', rel: 'grows from', to: 'rose', where: { along: 0.4, around: 90 } },
+  { id: 'rose', part: 'rose', rel: 'stands in', to: 'vase', params: { head: [-30, 20, 460], rise: 270 } },
+  { id: 'l', part: 'leaf', rel: 'grows from', to: 'rose', where: { along: 0.45, around: 90 } },
 ] });
 ok(grown.report.sense.length === 0, `relations: a rose in a vase with a leaf on its stem does not hold: ${grown.report.sense.join('; ')}`);
-ok(grown.report.sentences[2] === 'The l (leaf) grows from rose at along 0.4, around 90.', `relations: sentences: ${grown.report.sentences[2]}`);
+ok(grown.report.sentences[2] === 'The l (leaf) grows from rose at along 0.45, around 90.', `relations: sentences: ${grown.report.sentences[2]}`);
 // the leaf's base sits on the stem: its lowest point is not on the floor and not in the air above the stem's top
 ok(grown.report.parts.l.lo[2] > grown.report.parts.vase.hi[2] - 60, 'relations: the leaf is not on the stem');
 const clash = drawScene({ key: { at: [600, -360, 1400] }, parts: [

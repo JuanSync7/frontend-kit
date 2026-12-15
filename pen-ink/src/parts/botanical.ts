@@ -15,12 +15,15 @@ const stemParams: Record<string, Param> = {
   size: { default: 1, min: 0.5, max: 2, means: 'scale of the head' },
   stem: { default: 2.2, min: 0.8, max: 6, means: 'stem radius' },
   turn: { default: 0, min: 0, max: 360, means: 'spin of the head about its own axis, degrees' },
+  rise: { default: 0, min: 0, max: 2000, means: 'how far the stem rises straight before it bends (out of a vase neck); 0 bends from 40% up' },
 };
 
 /** The stem: leaves the base straight up, then bends to meet the head along its facing. Leaves grow from it. */
-function stem(head: V3, facing: V3, r: number, name = 'stem'): { surface: Surface; anchor: Anchor } {
+function stem(head: V3, facing: V3, r: number, rise = 0, name = 'stem'): { surface: Surface; anchor: Anchor } {
   const f = norm(facing), h = Math.hypot(...head);
-  const pts = bezier([[0, 0, 0], [0, 0, h * 0.4], sub(head, mul(f, h * 0.35)), head], 28);
+  const pts: V3[] = rise > 0
+    ? [...Array.from({ length: 8 }, (_, k) => [0, 0, (rise * k) / 8] as V3), ...bezier([[0, 0, rise], [0, 0, rise + (head[2] - rise) * 0.35], sub(head, mul(f, (h - rise) * 0.35)), head], 22)]
+    : bezier([[0, 0, 0], [0, 0, h * 0.4], sub(head, mul(f, h * 0.35)), head], 28);
   return { surface: tube(name, pts, () => r, 8, { cross: false, hue: 'leaf' }), anchor: alongPath('stem', pts, () => r) };
 }
 const FLOWER = {
@@ -62,7 +65,7 @@ export const ROSE = definePart({
     });
     for (let i = 0; i < 5; i++)
       ss.push(blade(`rose.sepal${i}`, { length: 14, width: 3, shape: pointTip, open: 1.9, curl: 0.4, cup: 0.1, phi: (i / 5) * Math.PI * 2 + 0.3, base: 2, lift: -6 }, 5, 7));
-    return flower(stem(p.head, p.facing, p.stem), head(ss, p));
+    return flower(stem(p.head, p.facing, p.stem, p.rise), head(ss, p));
   },
 });
 
@@ -76,7 +79,7 @@ export const TULIP = definePart({
       const outer = i % 2 === 0;
       ss.push(blade(`tulip.petal${i}`, { length: outer ? 42 : 39, width: outer ? 15 : 13.5, shape: roundTip, open: outer ? 0.2 : 0.13, curl: -0.22, cup: 0.85, phi: (i / 6) * Math.PI * 2, base: outer ? 3.5 : 2.5, lift: 0, twist: 0.15 }, 7, 11, { pale: 0.25 }));
     }
-    return flower(stem(p.head, p.facing, p.stem), head(ss, p));
+    return flower(stem(p.head, p.facing, p.stem, p.rise), head(ss, p));
   },
 });
 
@@ -92,7 +95,7 @@ export const DAISY = definePart({
     for (let k = 1; k < 90; k++) dots.push({ at: [Math.sqrt(k / 90), ((k * GOLD) / (Math.PI * 2)) % 1], r: 0.42 });
     const disc = revolve('daisy.disc', [[0.01, 4.2], [2.5, 4], [4.5, 3.1], [6.2, 1.6], [6.8, 0.2]], 8, 28, { paint: { dots }, chunks: [1, 1], cross: false });
     ss.push(disc);
-    return flower(stem(p.head, p.facing, p.stem * 0.8), head(ss, p));
+    return flower(stem(p.head, p.facing, p.stem * 0.8, p.rise), head(ss, p));
   },
 });
 
@@ -115,7 +118,7 @@ export const LILY = definePart({
       ss.push(...aimed([revolve(`lily.anther${i}`, [[0.01, -3], [1.3, -1.6], [1.5, 0], [1.3, 1.6], [0.01, 3]], 7, 10, { chunks: [1, 1], weight: 0.6 })], [-Math.sin(a), Math.cos(a), 0.3], tip));
     }
     ss.push(tube('lily.pistil', bezier([[0, 0, 2], [0, 0, 20], [2, 0, 34], [3, 0, 44]], 12), (s) => 0.7 + s * 0.4, 6, { chunks: [1, 1], weight: 0.5 }));
-    return flower(stem(p.head, p.facing, p.stem), head(ss, p));
+    return flower(stem(p.head, p.facing, p.stem, p.rise), head(ss, p));
   },
 });
 
@@ -135,7 +138,7 @@ export const LAVENDER = definePart({
         ss.push(...aimed([revolve(`lavender.floret${w}.${i}`, [[0.01, -r * 1.6], [r * 0.85, -r * 0.8], [r, 0.3], [r * 0.6, r * 1.4], [0.01, r * 1.9]], 6, 8, { chunks: [1, 1], weight: 0.45, cross: false })], [Math.cos(a) * 0.8, Math.sin(a) * 0.8, 1], at));
       }
     }
-    return flower(stem(p.head, p.facing, p.stem * 0.6), head(ss, p));
+    return flower(stem(p.head, p.facing, p.stem * 0.6, p.rise), head(ss, p));
   },
 });
 

@@ -48,7 +48,7 @@ export interface Spec {
   /** Screen units per world unit. */
   scale?: number;
   palette?: Partial<Palette>;
-  /** Draw in coloured inks where parts have a hue (default true); false keeps it all ink. */
+  /** Pen and ink by default: one ink for everything. true draws in coloured inks where parts have a hue. */
   colour?: boolean;
   seed?: number;
   /** Throw shadows on the floor (default true). */
@@ -81,6 +81,9 @@ interface Done {
   kind?: string;
   anchors: Anchor[];
   underlay?: { centre: V3; radius: number };
+  /** A container's hollow, with how the container was placed. */
+  cavity?: { floor: number; rim: number; radius: (z: number) => number; m: M3; at: V3 };
+  measures?: Record<string, number>;
   structure: string[];
 }
 
@@ -164,6 +167,8 @@ export function drawScene(spec: Spec): Drawn {
       parent: pl.rel ? pl.to : pl.on, rel: pl.rel, kind: joinedKind ?? (pl.on ? 'top' : undefined), anchors: (built.anchors ?? []).map((a) => moved(a, m, at)),
       underlay: built.underlay ? { centre: add(apply(m, built.underlay.centre), at), radius: built.underlay.radius } : undefined,
       structure: built.structure ?? [],
+      cavity: built.cavity ? { ...built.cavity, m, at } : undefined,
+      measures: built.measures,
     };
     placed.push(done);
     byId.set(pl.id, done);
@@ -184,7 +189,7 @@ export function drawScene(spec: Spec): Drawn {
   for (const s of all) for (const r of s.P) for (const p of r) { const d = cam.depth(p); dmin = Math.min(dmin, d); dmax = Math.max(dmax, d); }
   const coverZ = placed.find((p) => p.underlay)?.underlay?.centre[2];
   const ctx: Ctx = { cam, light, pal, rand: rng(spec.seed ?? 7), dmin, dmax, ...(coverZ !== undefined ? { ground: coverZ } : {}) };
-  const colour = spec.colour !== false;
+  const colour = spec.colour === true;
   const tint = (s: Surface): Surface => (colour ? s : { ...s, hue: undefined });
 
   // draw each part's surfaces and strands into items
@@ -327,6 +332,48 @@ function senseCheck(placed: Done[], nodes: Node[], gravity: boolean): string[] {
       for (const k of a) if (b.has(k) && +k.split(',')[2] > mouth) shared++;
       if (shared > Math.max(4, a.size * 0.05)) out.push(`[overlap] '${A.id}' and '${B.id}' fill the same space (${shared} cells): move one or join them`);
     }
+  // likeness: what a part measures against what the thing measures in life (its identity, from its references)
+  for (const p of placed) {
+    const id = partOf(p.part)?.identity;
+    if (!id || !p.measures) continue;
+    for (const [k, want] of Object.entries(id)) {
+      const got = p.measures[k];
+      if (got === undefined) continue;
+      if (got < want.min || got > want.max) out.push(`[likeness] '${p.id}' ${k} is ${+got.toFixed(2)}, outside ${want.min} to ${want.max}: ${want.means}`);
+    }
+  }
+  // contained: a part that stands in a container rests on its floor, stays inside its walls below the rim, and
+  // leaves through its mouth (a stem hanging in the neck, or poking through the wall, does not hold)
+  const inside = (p: Done): Done | undefined => {
+    // the container this part stands in, or one an ancestor of it stands in (a leaf on a stem in a vase)
+    let c: Done | undefined = p;
+    while (c) {
+      if (c.rel === 'stands in') return placed.find((q) => q.id === c!.parent);
+      c = placed.find((q) => q.id === c!.parent);
+    }
+    return undefined;
+  };
+  for (const p of placed) {
+    const holder = inside(p);
+    if (holder && p.rel !== 'stands in' && holder.cavity) {
+      const box = holder.cavity, m = box.m;
+      const local = (q: V3): V3 => { const d = [q[0] - box.at[0], q[1] - box.at[1], q[2] - box.at[2]]; return [m[0] * d[0] + m[3] * d[1] + m[6] * d[2], m[1] * d[0] + m[4] * d[1] + m[7] * d[2], m[2] * d[0] + m[5] * d[1] + m[8] * d[2]]; };
+      const poke = p.surfaces.flatMap((s) => s.P.flat()).map(local).find((q) => q[2] < box.rim - 1 && q[2] > box.floor && Math.hypot(q[0], q[1]) > box.radius(q[2]) + 1.5);
+      if (poke) out.push(`[contained] '${p.id}' grows inside '${holder.id}' and pokes through its wall at height ${poke[2].toFixed(0)}: move it above the rim`);
+    }
+    if (p.rel !== 'stands in') continue;
+    const box = placed.find((q) => q.id === p.parent)?.cavity;
+    if (!box) { out.push(`[contained] '${p.id}' stands in '${p.parent}', which has no hollow to stand in`); continue; }
+    const m = box.m;
+    const local = (q: V3): V3 => { const d = [q[0] - box.at[0], q[1] - box.at[1], q[2] - box.at[2]]; return [m[0] * d[0] + m[3] * d[1] + m[6] * d[2], m[1] * d[0] + m[4] * d[1] + m[7] * d[2], m[2] * d[0] + m[5] * d[1] + m[8] * d[2]]; };
+    const pts = p.surfaces.flatMap((s) => s.P.flat()).map(local);
+    const base = Math.min(...pts.slice(0, 200000).map((q) => q[2]));
+    const tol = Math.max(3, (box.rim - box.floor) * 0.02);
+    if (base > box.floor + tol) out.push(`[contained] '${p.id}' stands in '${p.parent}' but its base is ${(base - box.floor).toFixed(0)} above the floor inside: it would hang in the air`);
+    else if (base < box.floor - tol) out.push(`[contained] '${p.id}' goes ${(box.floor - base).toFixed(0)} through the floor of '${p.parent}'`);
+    const poke = pts.find((q) => q[2] < box.rim - 1 && q[2] > box.floor && Math.hypot(q[0], q[1]) > box.radius(q[2]) + 1.5);
+    if (poke) out.push(`[contained] '${p.id}' pokes through the wall of '${p.parent}' at height ${poke[2].toFixed(0)}: it must leave through the mouth`);
+  }
   // tip: a part standing upright on something keeps its weight over where it touches
   if (gravity)
     for (const p of placed) {

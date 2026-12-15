@@ -64,8 +64,13 @@ const spec: Spec = {
 checkSpec(spec);              // [relation], [joins], [order], [support] findings, or []
 const { svg, report } = drawScene(spec);
 report.sentences;             // the scene written back out, with what each part says about itself
-report.sense;                 // [overlap] and [tip] findings from the placed geometry, or []
+report.sense;                 // [overlap], [tip], [contained] and [likeness] findings, or []
 ```
+
+A part that stands in a container must rest on its floor, stay inside its walls below the rim and leave through
+its mouth (`[contained]`), and anything growing from it is held to the same walls. A part can carry an `identity`:
+what the real thing measures, taken from references (an oak's crown about as wide as it is tall, a short trunk
+dividing low), and its build reports `measures` that are read against it (`[likeness]`).
 
 A part says how it may join (`joins`) and what it offers (`offers`), so a leaf can grow from a stem but not from
 a vase, and a bird can perch on a branch but not grow from it. Nothing about leaves or birds is written as a rule:
@@ -101,10 +106,12 @@ That split is what lets an agent draw a new object in a few rounds: it writes a 
 - **Materials, not looks.** `pale` says a material reflects more (a white daisy against a green leaf), and
   `occluded` says geometry hides it (the inside of a mouth). Both are facts about the object.
 
-- **Colour where the material has one.** A surface or a strand can carry a `hue` (leaf, bark, grass, sky ...),
-  and is then hatched in that colour from soft to strong. `colour: false` on a spec keeps everything ink.
-- **Foliage as leaf marks.** A crown is a few lumpy clumps covered in small leaf marks, more of them where the
-  tone is deeper, so it reads as masses lit from the key.
+- **One ink by default.** It is pen and ink: everything is drawn in one ink, and a colour in a brief (a blue
+  sky, green grass) is told by tone and texture. A surface can carry a `hue`, used only when a spec sets
+  `colour: true`.
+- **Foliage the engraver's way.** A crown is a few large masses carried by the boughs, covered in small groups of
+  short parallel strokes at one slant, more and heavier where the tone is deeper, with a jagged edge of leaf
+  clusters against the sky.
 
 ## The parts
 
@@ -114,13 +121,13 @@ That split is what lets an agent draw a new object in a few rounds: it writes a 
 | `box` | Box | box, crate, parcel, block, plinth, case | block | floor or a top | `w`, `d`, `h` |
 | `book` | Closed book | book, hardback, volume, manual, notebook | block | floor or a top | `w`, `d`, `h` |
 | `vase` | Baluster vase | vase, vessel, urn, jar, pot, pottery, ceramic | vessel | floor or a top | `height`, `belly`, `pattern` |
-| `rose` | Rose | rose, flower, bloom, blossom, garden | flower | where `at` says | `head`, `facing`, `size`, `stem`, `turn`, `open` |
-| `tulip` | Tulip | tulip, flower, bulb, cup, spring | flower | where `at` says | `head`, `facing`, `size`, `stem`, `turn` |
-| `daisy` | Daisy | daisy, marguerite, chamomile, flower, wildflower | flower | where `at` says | `head`, `facing`, `size`, `stem`, `turn`, `rays` |
-| `lily` | Lily | lily, stargazer, trumpet, flower, bloom | flower | where `at` says | `head`, `facing`, `size`, `stem`, `turn` |
-| `lavender` | Lavender sprig | lavender, sprig, herb, spike, flower | flower | where `at` says | `head`, `facing`, `size`, `stem`, `turn`, `whorls` |
+| `rose` | Rose | rose, flower, bloom, blossom, garden | flower | where `at` says | `head`, `facing`, `size`, `stem`, `turn`, `rise`, `open` |
+| `tulip` | Tulip | tulip, flower, bulb, cup, spring | flower | where `at` says | `head`, `facing`, `size`, `stem`, `turn`, `rise` |
+| `daisy` | Daisy | daisy, marguerite, chamomile, flower, wildflower | flower | where `at` says | `head`, `facing`, `size`, `stem`, `turn`, `rise`, `rays` |
+| `lily` | Lily | lily, stargazer, trumpet, flower, bloom | flower | where `at` says | `head`, `facing`, `size`, `stem`, `turn`, `rise` |
+| `lavender` | Lavender sprig | lavender, sprig, herb, spike, flower | flower | where `at` says | `head`, `facing`, `size`, `stem`, `turn`, `rise`, `whorls` |
 | `leaf` | Leaf | leaf, foliage, greenery, blade, frond | leaf | where `at` says | `length`, `width`, `dir`, `droop`, `fold`, `roll` |
-| `oak` | Oak tree | oak, tree, english oak, quercus, woodland, park tree | tree | floor or a top | `height`, `spread`, `trunk`, `limbs`, `leaf`, `season`, `seed` |
+| `oak` | Oak tree | oak, tree, english oak, quercus, woodland, park tree | tree | floor or a top | `height`, `spread`, `trunk`, `limbs`, `season`, `seed` |
 | `meadow` | Meadow grass | grass, meadow, lawn, field, turf, ground | ground | floor or a top | `radius`, `blades`, `clear`, `seed` |
 | `hole` | Bird hole | hole, bird hole, hollow, knot hole, nest hole | detail | where `at` says | `w`, `h` |
 | `rabbit` | Rabbit | rabbit, bunny, hare, coney, animal | animal | floor or a top | `length`, `ears` |

@@ -91,10 +91,16 @@ export const LIMITS = {
   /** Leaf marks per screen unit squared at full tone, and a mark's half-length (screen units at scale 1). */
   leafMarks: 0.11,
   leafMark: 2.6,
+  /** Foliage in ink: stroke groups per screen unit squared at full tone, a stroke's length, the one slant every
+   *  group shares (degrees on screen), and the size of the leaf clusters along its edge (screen units at scale 1). */
+  foliageGroups: 0.085,
+  foliageStroke: 4.2,
+  foliageSlant: -55,
+  foliageEdge: 4.5,
 
   // ---- sky ---------------------------------------------------------------------------------------------------------
   /** Sky strokes are horizontal: this tone at the top of the frame, falling to skyLow at the horizon. */
-  skyHigh: 0.4,
+  skyHigh: 0.26,
   skyLow: 0.08,
   /** The frame keeps this much of the ground's width, and stops this far below its centre (of its half-height). */
   groundWidth: 0.86,

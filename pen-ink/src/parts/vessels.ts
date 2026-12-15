@@ -118,16 +118,31 @@ export const VASE = definePart({
   build: ({ height, belly, pattern }) => {
     const pr = vaseProfile(height, belly);
     const outer = revolve('vase.outer', pr, NI, 96, { paint: pattern ? vasePattern(pr, height) : undefined, edges: { i1: true } });
-    // the inside of the mouth: in from the lip and down the neck, in its own shade
+    // the inside: a wall a few units in from the outer one, from the lip down the neck to the floor, so what
+    // stands in the vase goes down into it and out of sight
     const top = pr[pr.length - 1];
-    const innerPr: [number, number][] = [[top[0] - 3, top[1]], [top[0] - 6, top[1] - 8], [pr[pr.length - 5][0] - 3, pr[pr.length - 5][1]], [pr[pr.length - 7][0] - 3, pr[pr.length - 7][1]]].reverse() as [number, number][];
-    const inner = revolve('vase.inner', innerPr, 12, 96, { inner: true, occluded: 0.25, cross: true, edges: { i1: true } });
+    const wall = 4;
+    const floorZ = pr[0][1] + 12 * (height / 258);
+    const innerPr: [number, number][] = [[0.5, floorZ]];
+    for (const [r, z] of resample(pr, 40)) if (z > floorZ + 2 && z < top[1] - 1) innerPr.push([Math.max(1, r - wall), z]);
+    innerPr.push([top[0] - 3, top[1]]);
+    const inner = revolve('vase.inner', innerPr, 40, 96, { inner: true, occluded: 0.3, cross: true, edges: { i1: true } });
     // the lip's top: a narrow flat ring
     const lip = revolve('vase.lip', [[top[0] - 3, top[1]], [top[0], top[1]]], 2, 96, { cross: false, silhouette: false, edges: {} });
+    // the hollow's radius at a height: the outer wall less its thickness
+    const rIn = (z: number) => {
+      for (let i = 0; i < pr.length - 1; i++) {
+        const [r0, z0] = pr[i], [r1, z1] = pr[i + 1];
+        if (z >= z0 && z <= z1) return Math.max(1, r0 + ((r1 - r0) * (z - z0)) / (z1 - z0 || 1) - wall);
+      }
+      return top[0] - 3;
+    };
     const anchors: Anchor[] = [
-      { kind: 'inside', at: (w) => ({ p: [w.at?.[0] ?? 0, w.at?.[1] ?? 0, top[1] - 3], out: [0, 0, 1] }) },
+      // what stands in the vase stands on its floor
+      { kind: 'inside', at: (w) => ({ p: [w.at?.[0] ?? 0, w.at?.[1] ?? 0, floorZ], out: [0, 0, 1] }) },
       { kind: 'rim', at: (w) => { const g = (((w.around ?? 0) + 45) * Math.PI) / 180; return { p: [Math.cos(g) * (top[0] - 1.5), Math.sin(g) * (top[0] - 1.5), top[1]], out: [Math.cos(g), Math.sin(g), 0] }; } },
     ];
-    return { anchors, surfaces: [outer, inner, { ...lip, N: lip.N.map((r) => r.map(() => [0, 0, 1] as [number, number, number])) }] };
+    const cavity = { floor: floorZ, rim: top[1], radius: rIn };
+    return { anchors, cavity, surfaces: [outer, inner, { ...lip, N: lip.N.map((r) => r.map(() => [0, 0, 1] as [number, number, number])) }] };
   },
 });

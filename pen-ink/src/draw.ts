@@ -66,6 +66,13 @@ export function drawSurface(s: Surface, ctx: Ctx, owner: string): Item[] {
     const b = Math.min(cJ - 1, Math.max(0, Math.floor((((fj % nJ) + nJ) % nJ) / nJ * cJ)));
     return a * cJ + b;
   };
+  /** The piece of the cell a point lies in: strokes and paint go with the cell under them, so a piece's paper
+   *  never covers strokes that belong to the cells it covers. */
+  const cellChunk = (fi: number, fj: number) => {
+    const i = Math.min(ni - 2, Math.max(0, Math.floor(fi)));
+    const jw = s.closedJ ? ((Math.floor(fj) % nJ) + nJ) % nJ : Math.min(nJ - 1, Math.max(0, Math.floor(fj)));
+    return chunkOf(i + 0.5, jw + 0.5);
+  };
   const items: Item[] = [];
   const depths: number[][] = [];
   for (let k = 0; k < cI * cJ; k++) {
@@ -133,10 +140,32 @@ export function drawSurface(s: Surface, ctx: Ctx, owner: string): Item[] {
         const jit = (ctx.rand() * 2 - 1) * LIMITS.jitter;
         for (let m = 0; m < run.length - 1; m++) {
           const a = run[m], b = run[m + 1];
-          const it = items[chunkOf((a.fi + b.fi) / 2, (a.fj + b.fj) / 2)];
-          const tm = (a.t + b.t) / 2;
-          it.hatch.seg(a.sc, b.sc, ws[m], ws[m + 1], tm + jit - LIMITS.depthLight * a.dn, (fades[m] + fades[m + 1]) / 2);
-          it.hatch.tones.push(tm);
+          const tm = (a.t + b.t) / 2, sh = tm + jit - LIMITS.depthLight * a.dn, k = (fades[m] + fades[m + 1]) / 2;
+          const ca = cellChunk(a.fi, a.fj), cb = cellChunk(b.fi, b.fj);
+          if (ca === cb) {
+            items[ca].hatch.seg(a.sc, b.sc, ws[m], ws[m + 1], sh, k);
+            items[ca].hatch.tones.push(tm);
+          } else {
+            // a stroke crossing from one piece into the next is cut at the cell edge where the pieces meet, so
+            // neither piece's paper covers the other's part (that left a pale ring round a trunk)
+            const cuts = [0, 1];
+            for (const [p0, p1] of [[a.fj, b.fj], [a.fi, b.fi]]) {
+              const lo = Math.min(p0, p1), hi = Math.max(p0, p1);
+              for (let f = Math.ceil(lo); f <= Math.floor(hi); f++) {
+                const t = (f - p0) / (p1 - p0 || 1e-12);
+                if (t > 0 && t < 1) cuts.push(t);
+              }
+            }
+            cuts.sort((x, y) => x - y);
+            for (let q = 0; q < cuts.length - 1; q++) {
+              const t0 = cuts[q], t1 = cuts[q + 1], tc = (t0 + t1) / 2;
+              const P = (t: number): V2 => [a.sc[0] + (b.sc[0] - a.sc[0]) * t, a.sc[1] + (b.sc[1] - a.sc[1]) * t];
+              const W = (t: number) => ws[m] + (ws[m + 1] - ws[m]) * t;
+              const c = cellChunk(a.fi + (b.fi - a.fi) * tc, a.fj + (b.fj - a.fj) * tc);
+              items[c].hatch.seg(P(t0), P(t1), W(t0), W(t1), sh, k);
+            }
+            items[ca].hatch.tones.push(tm);
+          }
         }
       }
       k = e;
@@ -194,9 +223,44 @@ export function drawSurface(s: Surface, ctx: Ctx, owner: string): Item[] {
     return any;
   };
   if (s.texture === 'leaves') leafMarks();
+  else if (s.texture === 'foliage') leafGroups();
   else {
     along('i');
     if (s.cross !== false) along('j');
+  }
+
+  /** Foliage in ink, the engraver's way: small groups of short parallel strokes, one slant for the whole drawing,
+   *  more groups and heavier strokes where the tone is deeper, until the shade under a mass is near solid. On the
+   *  lit side only a few groups, so the paper reads as leaves in sun. */
+  function leafGroups() {
+    const base = (LIMITS.foliageSlant * Math.PI) / 180;
+    for (let i = 0; i < ni - 1; i++)
+      for (let j = 0; j < nJ; j++) {
+        const c = vert(i + 0.5, j + 0.5);
+        if (!c.vis || !c.facing) continue;
+        const a = vert(i, j).sc, b = vert(i + 1, j).sc, d = vert(i, j + 1).sc, e = vert(i + 1, j + 1).sc;
+        const area = Math.abs((e[0] - a[0]) * (d[1] - b[1]) - (e[1] - a[1]) * (d[0] - b[0])) / 2;
+        const n = Math.round(area * LIMITS.foliageGroups * (0.025 + 1.4 * Math.pow(c.t, 2.4)) / (cam.scale * cam.scale) + ctx.rand() - 0.5);
+        const it = items[cellChunk(i + 0.5, j + 0.5)];
+        for (let q = 0; q < n; q++) {
+          const v = vert(i + ctx.rand(), j + ctx.rand());
+          if (!v.vis) continue;
+          const layers = v.t > LIMITS.tCross ? 2 : 1;
+          for (let l = 0; l < layers; l++) {
+            const g = base + (l ? Math.PI / 2.6 : 0) + (ctx.rand() * 2 - 1) * 0.3;
+            const ux = Math.cos(g), uy = Math.sin(g), px = -uy, py = ux;
+            const L = LIMITS.foliageStroke * cam.scale * (0.7 + ctx.rand() * 0.6);
+            const k = 3 + Math.floor(ctx.rand() * 3);
+            const gap = (widthAt(v.t) * 2.2 + 0.7) * cam.scale;
+            for (let m = 0; m < k; m++) {
+              const off = (m - (k - 1) / 2) * gap, sh = (ctx.rand() - 0.5) * L * 0.4;
+              const cx = v.sc[0] + px * off + ux * sh, cy = v.sc[1] + py * off + uy * sh;
+              it.hatch.line([[cx - ux * L * 0.5, cy - uy * L * 0.5], [cx + ux * L * 0.5, cy + uy * L * 0.5]], widthAt(v.t) * 0.75 * cam.scale, v.t);
+            }
+          }
+          it.hatch.tones.push(v.t);
+        }
+      }
   }
 
   /** Foliage is not hatched in lines: it is covered in small leaf marks, more of them and darker where the tone is
@@ -258,6 +322,21 @@ export function drawSurface(s: Surface, ctx: Ctx, owner: string): Item[] {
   };
   const seg = (bucket: string[][], pa: V3, pb: V3, fi: number, fj: number) => {
     const a = cam.P(pa), b = cam.P(pb);
+    if (s.texture === 'foliage' && bucket === sil) {
+      // foliage against the sky: a jagged edge of small leaf clusters, never a smooth line
+      const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      const n = Math.max(1, Math.round(L / (LIMITS.foliageEdge * cam.scale)));
+      const nx = -(b[1] - a[1]) / (L || 1), ny = (b[0] - a[0]) / (L || 1);
+      let d = `M${a[0].toFixed(1)},${a[1].toFixed(1)}`;
+      for (let q = 0; q < n; q++) {
+        const t0 = q / n, t1 = (q + 1) / n, tm = (t0 + t1) / 2;
+        const bump = LIMITS.foliageEdge * cam.scale * (0.35 + ctx.rand() * 0.45) * (ctx.rand() < 0.5 ? 1 : -1);
+        const cx = a[0] + (b[0] - a[0]) * tm + nx * bump, cy = a[1] + (b[1] - a[1]) * tm + ny * bump;
+        d += `Q${cx.toFixed(1)},${cy.toFixed(1)} ${(a[0] + (b[0] - a[0]) * t1).toFixed(1)},${(a[1] + (b[1] - a[1]) * t1).toFixed(1)}`;
+      }
+      bucket[chunkOf(fi, fj)].push(d);
+      return;
+    }
     bucket[chunkOf(fi, fj)].push(`M${a[0].toFixed(1)},${a[1].toFixed(1)}L${b[0].toFixed(1)},${b[1].toFixed(1)}`);
   };
   const E = s.edges ?? {};
@@ -297,14 +376,14 @@ export function drawSurface(s: Surface, ctx: Ctx, owner: string): Item[] {
       for (let m = 0; m < pts.length - 1; m++) {
         const a = pts[m], b = pts[m + 1];
         if (!(a.facing && b.facing)) continue;
-        paints[chunkOf((a.fi + b.fi) / 2, (a.fj + b.fj) / 2)].push(`M${a.sc[0].toFixed(1)},${a.sc[1].toFixed(1)}L${b.sc[0].toFixed(1)},${b.sc[1].toFixed(1)}`);
+        paints[cellChunk((a.fi + b.fi) / 2, (a.fj + b.fj) / 2)].push(`M${a.sc[0].toFixed(1)},${a.sc[1].toFixed(1)}L${b.sc[0].toFixed(1)},${b.sc[1].toFixed(1)}`);
       }
     }
     for (const d of s.paint.dots ?? []) {
       const v = vert(d.at[0] * (ni - 1), d.at[1] * nJ);
       if (!v.facing) continue;
       const r = d.r * cam.scale;
-      dots[chunkOf(v.fi, v.fj)].push(`M${(v.sc[0] - r).toFixed(1)},${v.sc[1].toFixed(1)}a${r.toFixed(2)},${(r * 0.8).toFixed(2)} 0 1,0 ${(2 * r).toFixed(2)},0a${r.toFixed(2)},${(r * 0.8).toFixed(2)} 0 1,0 ${(-2 * r).toFixed(2)},0`);
+      dots[cellChunk(v.fi, v.fj)].push(`M${(v.sc[0] - r).toFixed(1)},${v.sc[1].toFixed(1)}a${r.toFixed(2)},${(r * 0.8).toFixed(2)} 0 1,0 ${(2 * r).toFixed(2)},0a${r.toFixed(2)},${(r * 0.8).toFixed(2)} 0 1,0 ${(-2 * r).toFixed(2)},0`);
     }
   }
 
