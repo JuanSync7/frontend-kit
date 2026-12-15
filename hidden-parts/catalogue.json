@@ -3140,6 +3140,65 @@
       "from": "2026-12-08-relock"
     },
     {
+      "id": "sewing-frame",
+      "name": "Bookbinder’s sewing frame",
+      "depicts": "A bookbinder’s sewing frame, 42 by 62 by 48 cm: a base board, two turned uprights with a crossbar, four cords stretched from the bar to the base, and behind them a pile of five sewn sections, 28 by 16 cm, spines to the cords. Each section carries a collating mark on its spine, one step along from the mark under it, so the marks run up the spine as a staircase and a missing or misplaced section shows at once. The next section is held up by its spine edge over the pile and turns down onto it, its own mark the next step",
+      "labels": [
+        "wiki",
+        "quire",
+        "bookbinding",
+        "sewing frame",
+        "gathering",
+        "sections",
+        "collation",
+        "collating marks",
+        "sewn book",
+        "interlinked pages",
+        "bound in order",
+        "signature"
+      ],
+      "category": "record",
+      "size": [
+        0.42,
+        0.62,
+        0.48
+      ],
+      "box": [
+        -0.21,
+        0,
+        -0.31,
+        0.21,
+        0.48,
+        0.31
+      ],
+      "foot": [
+        -0.21,
+        -0.31,
+        0.21,
+        0.31
+      ],
+      "stands": "top",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "quire",
+          "motions": [
+            "turnZ"
+          ],
+          "means": "the next section, hinged at its fore-edge: turnZ 0 held up by its spine edge, −0.45 laid on the pile with its spine to the cords"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "quire"
+      ],
+      "from": "2026-12-15-quire"
+    },
+    {
       "id": "stamp-press",
       "name": "Bench stamp press",
       "depicts": "A bench press for an evidence stamp, 36 by 40 by 77 cm: a base with a 30 by 24 cm result card on it, a column with an arm, a lever with a ball, and a ram carrying a 20 cm stamp head that comes down onto the card and leaves its seal",
