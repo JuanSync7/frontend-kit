@@ -119,7 +119,20 @@ export function drawSurface(s: Surface, ctx: Ctx, owner: string): Item[] {
 
   // ---- strokes ------------------------------------------------------------------------------------------------
   const weight = s.ink ?? 1;
-  const emit = (L: Vert[], kind: 'main' | 'cross') => {
+  const emit = (L0: Vert[], kind: 'main' | 'cross') => {
+    // a surface that hands its grain on: each main stroke stops at its own place in the end band, thinning out
+    let jEnd = Infinity, jThin = Infinity, L = L0;
+    if (kind === 'main' && s.joinEnd) {
+      jEnd = nJ * (1 - s.joinEnd * (0.1 + 0.9 * ctx.rand()));
+      jThin = jEnd - nJ * s.joinEnd * 0.3;
+      L = L0.map((v) => (v.fj > jEnd ? { ...v, vis: false } : v));
+    }
+    let jStart = -Infinity, jThinS = -Infinity;
+    if (kind === 'main' && s.joinStart) {
+      jStart = nJ * s.joinStart * (0.1 + 0.9 * ctx.rand());
+      jThinS = jStart + nJ * s.joinStart * 0.3;
+      L = L.map((v) => (v.fj < jStart ? { ...v, vis: false } : v));
+    }
     const n = L.length;
     let k = 0;
     while (k < n) {
@@ -135,6 +148,8 @@ export function drawSurface(s: Surface, ctx: Ctx, owner: string): Item[] {
           if (kind === 'main' && s.taper === 'lin') tap = 1 - 0.97 * ((k + m) / (n - 1));
           else if (m === 0 || m === run.length - 1) tap = LIMITS.taperEnd;
           const dw = 1 + LIMITS.depthWide - (LIMITS.depthWide + LIMITS.depthNarrow) * v.dn;
+          if (v.fj > jThin) tap *= Math.max(0.3, 1 - (v.fj - jThin) / Math.max(1e-6, jEnd - jThin));
+          if (v.fj < jThinS) tap *= Math.max(0.3, 1 - (jThinS - v.fj) / Math.max(1e-6, jThinS - jStart));
           return widthAt(v.t) * tap * (0.35 + 0.65 * fades[m]) * dw * weight;
         });
         const jit = (ctx.rand() * 2 - 1) * LIMITS.jitter;
@@ -293,6 +308,7 @@ export function drawSurface(s: Surface, ctx: Ctx, owner: string): Item[] {
 
   // ---- paper, paint and edges per cell ------------------------------------------------------------------------
   const fills: string[][] = items.map(() => []);
+  const backing: string[] = [], backDepth: number[] = [];
   const edges: string[][] = items.map(() => []);
   const sil: string[][] = items.map(() => []);
   const cellFacing: boolean[][] = [];
@@ -307,6 +323,15 @@ export function drawSurface(s: Surface, ctx: Ctx, owner: string): Item[] {
       const facing = cam.facing(nn) && !buried;
       row.push(facing);
       if ((!facing && !s.twoSided) || buried) continue;
+      // the band where the grain is handed on gets its paper laid early, behind what grows from it, so the
+      // strokes of the limbs show over it and carry the trunk's lines on, and nothing further back shows through
+      if (s.joinEnd && (j + 1) / nJ > 1 - s.joinEnd * 0.9) {
+        backing.push(polyD(pts.map((p) => cam.P(p))));
+        const cq: V3 = [0, 1, 2].map((q) => (pts[0][q] + pts[1][q] + pts[2][q] + pts[3][q]) / 4) as V3;
+        backDepth.push(cam.depth(cq));
+        continue;
+      }
+      if (s.joinStart && j / nJ < s.joinStart * 0.9) continue;
       const k = chunkOf(i + 0.5, j + 0.5);
       fills[k].push(polyD(pts.map((p) => cam.P(p))));
       const cp: V3 = [0, 1, 2].map((q) => (pts[0][q] + pts[1][q] + pts[2][q] + pts[3][q]) / 4) as V3;
@@ -321,6 +346,8 @@ export function drawSurface(s: Surface, ctx: Ctx, owner: string): Item[] {
     return s.twoSided || cellFacing[i][j];
   };
   const seg = (bucket: string[][], pa: V3, pb: V3, fi: number, fj: number) => {
+    // no outline where a part is still inside the parent it grows from
+    if (s.joinStart && fj < nJ * s.joinStart * 0.9) return;
     const a = cam.P(pa), b = cam.P(pb);
     if (s.texture === 'foliage' && bucket === sil) {
       // foliage against the sky: a jagged edge of small leaf clusters, never a smooth line
@@ -401,6 +428,14 @@ export function drawSurface(s: Surface, ctx: Ctx, owner: string): Item[] {
     const box = fills[k].length;
     it.hatch.area = box;
   });
+  if (backing.length) {
+    // and the open end itself, so the inside of the tube never shows as a hole between the limbs
+    backing.push(polyD(s.P.map((row) => cam.P(row[nj - 1]))));
+    // one diameter's worth further back than the band itself: behind the limbs' bases, in front of the far side
+    const lo = backDepth.reduce((m, d) => Math.min(m, d), Infinity), hi = backDepth.reduce((m, d) => Math.max(m, d), -Infinity);
+    const mean = backDepth.reduce((a, b) => a + b, 0) / backDepth.length;
+    items.push({ owner, depth: mean - 2 * (hi - lo), fill: `<path d="${backing.join('')}" fill="${pal.paper}" stroke="${pal.paper}" stroke-width="0.3" stroke-linejoin="round"/>`, paint: '', hatch: new Ink(pal), shadow: new Ink(pal), outline: '' });
+  }
   return items.filter((it) => it.depth > -Infinity);
 }
 

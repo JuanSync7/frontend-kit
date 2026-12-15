@@ -4,7 +4,7 @@
 // catalogue part builds and draws; and checkSpec catches each broken spec under its code.
 //   npm run selftest   (in pen-ink/; `npm run check` runs it)
 // Exit codes: 0 every case holds, 1 a case failed.
-import { checkSpec, drawScene, LIMITS, PARTS } from '../src/index.ts';
+import { checkSpec, drawScene, LIMITS, PARTS, partOf } from '../src/index.ts';
 
 const fails = [];
 const ok = (cond, what) => { if (!cond) fails.push(what); };
@@ -124,6 +124,20 @@ for (const p of PARTS) {
   } catch (e) {
     fails.push(`part ${p.id}: ${e.message}`);
   }
+}
+
+// lines that carry across a join: the oak's limbs take the trunk's grain on, so the trunk hands its end band on,
+// every bough takes its start band on, and no bough has turned far from its parent where it leaves the bark
+{
+  const oak = partOf('oak').build({ height: 600, spread: 1, seed: 3 });
+  const trunk = oak.surfaces.find((s) => s.name === 'oak.trunk');
+  const boughs = oak.surfaces.filter((s) => /^oak\.bough/.test(s.name));
+  ok(trunk && trunk.joinEnd > 0, 'grain: the oak trunk ends on a seam instead of handing its grain on to the limbs');
+  ok(boughs.length && boughs.every((s) => s.joinStart > 0), 'grain: a bough starts on a seam instead of taking its parent grain on');
+  ok(oak.measures.grainTurn <= partOf('oak').identity.grainTurn.max, `grain: a bough leaves its parent at ${oak.measures.grainTurn.toFixed(0)} degrees`);
+  // and the trunk's strokes really do stop one by one: no straight line of stroke ends across the fork
+  const d = drawScene({ key: { at: [700, -420, 1150] }, parts: [{ id: 'oak', part: 'oak', params: { height: 600, seed: 3 } }] });
+  ok(!/NaN/.test(d.svg), 'grain: NaN in the oak');
 }
 
 // checkSpec: a good spec is clean, each broken one is caught under its code

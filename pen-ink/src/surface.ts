@@ -29,6 +29,13 @@ export interface Surface {
   cross?: boolean;
   /** 'lin': each stroke wide at j = 0 narrowing to a point at the end, the flat-face look; 'ends': taper both ends. */
   taper?: 'lin' | 'ends';
+  /** The far end (j1) hands its grain on to parts that grow out of it (a trunk to its limbs): over this share of
+   *  j the strokes end one by one, thinning to a point, and no paper is laid, so the lines of the parts that grow
+   *  from it carry on from them instead of starting at a seam. */
+  joinEnd?: number;
+  /** The near end (j0) grows out of a parent and takes its grain on (a limb from the trunk): over this share of j
+   *  the strokes start one by one, thin at first, with no paper or outline, inside the parent. */
+  joinStart?: number;
   /** Which grid borders are real edges to ink. */
   edges?: { i0?: boolean; i1?: boolean; j0?: boolean; j1?: boolean };
   /** Ink where the surface turns away from the viewer (curved closed surfaces). */

@@ -378,7 +378,7 @@ export function castOnto(item: Item, plane: Plane, casters: Caster[], ctx: Ctx, 
       spread = Math.max(spread, dA);
     }
   }
-  return { cells: covered, gapMax: gaps.length ? Math.max(...gaps.slice(0, 100000)) : 0, spreadDeg: (spread * 180) / Math.PI };
+  return { cells: covered, gapMax: gaps.length ? gaps.reduce((m, g) => Math.max(m, g), 0) : 0, spreadDeg: (spread * 180) / Math.PI };
 }
 
 /** Exact Euclidean distance transform (Felzenszwalb and Huttenlocher), in cells, with the index of the nearest seed. */

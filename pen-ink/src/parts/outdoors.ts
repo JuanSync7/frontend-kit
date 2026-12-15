@@ -37,7 +37,7 @@ const dark = (name: string, c: V3, r: number): Surface => ellipsoid(name, c, [r,
 
 /** One bough: a crooked run of segments from `from` along `dir`, turning at elbows, thinning as it goes. Children
  *  leave it at the elbows; its ends carry the foliage. */
-interface Bough { pts: V3[]; r: (s: number) => number; depth: number }
+interface Bough { pts: V3[]; r: (s: number) => number; depth: number; join: number }
 
 /** Round off a path's corners (Chaikin), so an elbow bends instead of kinking the tube into a ring. */
 function smoothPath(pts: V3[], times: number): V3[] {
@@ -72,6 +72,7 @@ export const OAK = definePart({
     crownWidthToHeight: { min: 0.9, max: 1.8, means: 'a broad, rounded crown, about as wide as the tree is tall or wider (Forestry England, Woodland Trust, RHS: broad and spreading)' },
     trunkToHeight: { min: 0.14, max: 0.32, means: 'a short trunk that divides low into massive limbs (RBG Victoria; Morton Arboretum: a short trunk)' },
     masses: { min: 5, max: 26, means: 'a crown of a handful of large masses with sky between, not one ball and not a cloud of small ones' },
+    grainTurn: { min: 0, max: 40, means: 'degrees a bough has turned from its parent where it comes out of the bark: wood grain runs on from the trunk into every limb, so the strokes carry across the fork without a seam' },
   },
   params: {
     height: { default: 900, min: 200, max: 3000, means: 'ground to the crown top, world units (cm)' },
@@ -95,67 +96,118 @@ export const OAK = definePart({
     const lean: V3 = [jit(0.06) * Ht, jit(0.06) * Ht, 0];
     const trunkPts = bezier([[0, 0, 0], [0, 0, Ht * 0.45], add([0, 0, Ht * 0.8], mul(lean, 0.5)), add([0, 0, Ht], lean)], 16);
     const rT = (s: number) => Rt * (1 - 0.18 * s) * (1 + 0.38 * Math.pow(1 - s, 3));
+    // bark: long vertical fissures broken into ridges; the limbs carry the same fissures on along their length
+    const fissures = (count: number): [number, number][][] => {
+      const out: [number, number][][] = [];
+      for (let k = 0; k < count; k++) {
+        // a fissure never crosses the seam at u = 0/1, or its points would wrap and draw a ring round the limb
+        const u0 = Math.min(0.993, Math.max(0.007, k / count + jit(0.006) + 0.5 / count));
+        let v = R() * 0.06;
+        while (v < 1) {
+          const L = 0.07 + R() * 0.16;
+          const seg: [number, number][] = [];
+          for (let q = 0; q <= 5; q++) {
+            const vv = Math.min(1, v + (L * q) / 5);
+            seg.push([u0 + 0.005 * Math.sin(vv * 23 + k * 1.7), vv]);
+          }
+          out.push(seg);
+          v += L + 0.01 + R() * 0.03;
+        }
+      }
+      return out;
+    };
     const furrows: [number, number][][] = [];
     for (let k = 0; k < 34; k++) {
-      const u0 = k / 34 + jit(0.006);
+      const u0 = Math.min(0.975, Math.max(0.007, k / 34 + jit(0.006) + 0.5 / 34));
       let v = R() * 0.06;
       while (v < 1) {
         const L = 0.07 + R() * 0.16;
         const seg: [number, number][] = [];
         for (let q = 0; q <= 5; q++) {
           const vv = Math.min(1, v + (L * q) / 5);
-          seg.push([(u0 + 0.005 * Math.sin(vv * 23 + k * 1.7) + 1) % 1, vv]);
+          seg.push([u0 + 0.005 * Math.sin(vv * 23 + k * 1.7), vv]);
         }
         furrows.push(seg);
-        if (R() < 0.3) furrows.push([[u0 % 1, v + L], [(u0 + 0.018) % 1, v + L + 0.01]]);
+        if (R() < 0.3) furrows.push([[u0, v + L], [u0 + 0.018, v + L + 0.01]]);
         v += L + 0.01 + R() * 0.03;
       }
     }
-    surfaces.push(tube('oak.trunk', trunkPts, rT, 20, { ...bark, cross: false, chunks: [4, 3], weight: 1.1, paint: { lines: furrows } }));
+    // the trunk is drawn up to the fork, where the limbs take over its grain; above that the limbs' own bases are the trunk
+    const zFork = Ht - Rt * 0.6;
+    const kFork = trunkPts.findIndex((q) => q[2] >= zFork);
+    const trunkDrawn = [...trunkPts.slice(0, kFork), trunkPts[kFork - 1] && trunkPts[kFork] ? add(trunkPts[kFork - 1], mul(sub(trunkPts[kFork], trunkPts[kFork - 1]), (zFork - trunkPts[kFork - 1][2]) / (trunkPts[kFork][2] - trunkPts[kFork - 1][2] || 1))) : trunkPts[kFork]];
+    const sFork = (kFork - 1) / (trunkPts.length - 1);
+    const rTd = (s: number) => rT(s * sFork);
+    // the furrows stop below the band where the trunk hands its grain on, so they never bunch at the fork
+    const joinEnd = (Rt * 0.5) / zFork;
+    const furrowsBelow = furrows.map((f) => f.filter((q) => q[1] < 1 - joinEnd)).filter((f) => f.length >= 2);
+    surfaces.push(tube('oak.trunk', trunkDrawn, rTd, 20, { ...bark, cross: false, chunks: [4, 3], weight: 1.1, paint: { lines: furrowsBelow }, joinEnd }));
     anchors.push(alongPath('trunk', trunkPts, rT));
     // the boughs: a few massive limbs from where the trunk divides, each crooked, each dividing again twice
     const boughs: Bough[] = [];
     const ends: { p: V3; d: V3 }[] = [];
     const crownW = H * p.spread;
-    const grow = (from: V3, dir: V3, L: number, r0: number, depth: number) => {
+    // Every bough leaves its parent along the parent's own grain and only then bends away, so its strokes carry on
+    // from the parent's without a seam: wood is one piece of fibre from the trunk to the twig ends.
+    let grainTurn = 0;
+    const grow = (from: V3, along: V3, dir: V3, L: number, r0: number, depth: number, inside: number) => {
       const segs = depth === 0 ? 4 : 3;
-      const pts: V3[] = [from];
-      let d = norm(dir), at = from;
+      let d = norm(dir);
+      // the collar: out of the parent along its grain, turning into the bough's own way
+      const Lb = Math.max(r0 * 3, L * 0.2);
+      const collar = bezier([from, add(from, mul(along, Lb * 0.5)), add(from, add(mul(along, Lb * 0.45), mul(d, Lb * 0.45))), add(from, add(mul(along, Lb * 0.4), mul(d, Lb)))], 8);
+      const pts: V3[] = [...collar];
+      let at = collar[collar.length - 1];
       const elbows: { at: V3; d: V3; s: number }[] = [];
       for (let k = 0; k < segs; k++) {
         // an elbow: turn sideways and a little up or down, the way oak limbs zig-zag
         const side = norm(cross(d, [0, 0, 1]));
         d = norm(add(add(d, mul(side, jit(0.45))), [0, 0, jit(0.25) + (depth === 0 ? 0.05 : 0.1)]));
-        const seg = (L / segs) * (0.8 + R() * 0.4);
+        const seg = ((L - Lb * 0.6) / segs) * (0.8 + R() * 0.4);
         for (let q = 1; q <= 4; q++) pts.push(add(at, mul(d, (seg * q) / 4)));
         at = add(at, mul(d, seg));
         elbows.push({ at, d, s: (k + 1) / segs });
       }
       const r = (s: number) => r0 * (1 - 0.82 * s) + (depth === 2 ? 0.8 : 1.5);
-      boughs.push({ pts: smoothPath(pts, 2), r, depth });
+      const path = smoothPath(pts, 2);
+      // the share of the path (by point, as the tube is parametrised) that is still inside the parent
+      let run = 0, kIn = 0;
+      for (let q = 1; q < path.length && run < inside; q++) { run += len(sub(path[q], path[q - 1])); kIn = q; }
+      boughs.push({ pts: path, r, depth, join: kIn / (path.length - 1) });
+      // how far the bough has turned from its parent's grain where it comes out of the parent's bark: past this a
+      // fork reads as two tubes stuck together, because the strokes cannot carry across it
+      const te = norm(sub(path[Math.min(path.length - 1, kIn + 1)], path[kIn]));
+      grainTurn = Math.max(grainTurn, (Math.acos(Math.max(-1, Math.min(1, te[0] * along[0] + te[1] * along[1] + te[2] * along[2]))) * 180) / Math.PI);
       if (depth === 2) { ends.push({ p: at, d }); return; }
       for (const e of elbows) {
-        const n = depth === 0 ? 2 : 2;
-        for (let c = 0; c < n; c++) {
+        for (let c = 0; c < 2; c++) {
           if (e.s < 0.3 && depth === 0) continue;
           const side = norm(cross(e.d, [0, 0, 1]));
           const cd = norm(add(add(e.d, mul(side, (c ? 1 : -1) * (0.6 + R() * 0.5))), [0, 0, 0.2 + jit(0.25)]));
-          grow(e.at, cd, L * (0.42 - 0.12 * e.s) * (depth === 0 ? 1 : 0.8), r(e.s) * 0.55, depth + 1);
+          // start a little back inside the parent, on its axis, so the child grows out of it
+          grow(sub(e.at, mul(e.d, r(e.s) * 1.2)), e.d, cd, L * (0.42 - 0.12 * e.s) * (depth === 0 ? 1 : 0.8), r(e.s) * 0.62, depth + 1, r(e.s) * 1.1);
         }
       }
       ends.push({ p: at, d });
     };
+    const trunkTop = trunkPts[trunkPts.length - 1];
+    const trunkUp = norm(sub(trunkTop, trunkPts[trunkPts.length - 3]));
     for (let k = 0; k < p.limbs; k++) {
       const a = (k / p.limbs) * Math.PI * 2 + jit(0.4) + 0.3;
       const centre = k === 0;
       const elev = rad(centre ? 62 + jit(8) : 22 + R() * 22);
       const dir: V3 = [Math.cos(a) * Math.cos(elev), Math.sin(a) * Math.cos(elev), Math.sin(elev)];
       const L = centre ? H * 0.5 : crownW * (0.42 + jit(0.05));
-      const from = add(trunkPts[trunkPts.length - 1], [0, 0, -Rt * 0.3]);
-      grow(from, dir, L, Rt * (centre ? 0.6 : 0.5), 0);
+      // each limb starts down inside the trunk, beside its axis on its own side, running up the trunk's grain, so
+      // the trunk's fibres split into the limbs at the fork and the limbs together close over the trunk's top
+      const side: V3 = norm([Math.cos(a), Math.sin(a), 0]);
+      const rFork = rT(sFork);
+      // start below the trunk's drawn top, so trunk and limb overlap and no gap opens between their strokes
+      const from = add(add(trunkDrawn[trunkDrawn.length - 1], mul(trunkUp, -Rt * 0.5)), mul(side, centre ? 0 : rFork * 0.36));
+      grow(from, trunkUp, dir, L + Rt * 1.1, rFork * (centre ? 0.7 : 0.68), 0, Rt * 0.5);
     }
     boughs.forEach((b, i) => surfaces.push(tube(`oak.bough${i}`, b.pts, b.r, b.depth === 0 ? 12 : b.depth === 1 ? 8 : 6,
-      { ...bark, cross: false, chunks: [1, Math.max(2, Math.round(b.pts.length / 3))], weight: b.depth === 0 ? 1 : 0.8 })));
+      { ...bark, cross: false, ...(b.depth === 0 ? { paint: { lines: fissures(14) } } : {}), chunks: [1, Math.max(2, Math.round(b.pts.length / 3))], weight: b.depth === 0 ? 1 : 0.8, joinStart: b.join })));
     boughs.filter((b) => b.depth === 0).sort((a, b) => a.pts[a.pts.length - 1][2] - b.pts[b.pts.length - 1][2])
       .forEach((b) => anchors.push(alongPath('branch', b.pts, b.r)));
 
@@ -200,13 +252,13 @@ export const OAK = definePart({
     }
     // how it measures up against what an oak is: the crown's width against the tree's height, where the trunk divides
     const all = surfaces.flatMap((s) => s.P.flat());
-    const xs = all.map((q) => q[0] - q[1]), top = Math.max(...all.map((q) => q[2]));
+    const xs = all.map((q) => q[0] - q[1]), top = all.reduce((m, q) => Math.max(m, q[2]), -Infinity);
     const crown = all.filter((q) => q[2] > Ht);
-    const cw = crown.length ? Math.max(...crown.map((q) => Math.hypot(q[0], q[1]))) * 2 : 0;
+    const cw = crown.reduce((m, q) => Math.max(m, Math.hypot(q[0], q[1])), 0) * 2;
     void xs;
     return {
       surfaces, strands, anchors,
-      measures: { crownWidthToHeight: cw / top, trunkToHeight: Ht / top, limbs: p.limbs, masses },
+      measures: { crownWidthToHeight: cw / top, trunkToHeight: Ht / top, limbs: p.limbs, masses, grainTurn },
       structure: [
         'The trunk flares at its foot where it meets the ground.',
         'The bark is set into the trunk as deep vertical fissures.',

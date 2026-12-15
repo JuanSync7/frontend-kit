@@ -153,6 +153,17 @@ export const BOWL = definePart({
 A part returns surfaces built from `grid`, `quad`, `box`, `revolve`, `tube` and `blade`. It never sets a tone, a
 gap or a colour. Add it to `PARTS` in `src/catalogue.ts`, then run `npm run part:done`.
 
+Where one tube grows out of another, as a limb grows out of a trunk, the lines must carry across the join. A seam
+between the two reads as two pipes stuck together. Three things make the lines carry across.
+
+- The child starts inside the parent, running along the parent's grain, and only then turns its own way. The oak
+  measures this as `grainTurn`, the angle where the bough comes out of the bark, and its likeness check holds it
+  under 40 degrees. A bough that leaves at its own angle measures 66 to 77.
+- The parent sets `joinEnd` on its tube. Over that share of its length its strokes stop one by one, thinning, and its
+  paper is laid early, behind the parts that grow from it, so their strokes show over it.
+- Each child sets `joinStart`, the share of its path still inside the parent. Its strokes begin one by one there,
+  with no paper and no outline.
+
 ## Working on it
 
 ```sh

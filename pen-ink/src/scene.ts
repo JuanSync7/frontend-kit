@@ -367,7 +367,7 @@ function senseCheck(placed: Done[], nodes: Node[], gravity: boolean): string[] {
     const m = box.m;
     const local = (q: V3): V3 => { const d = [q[0] - box.at[0], q[1] - box.at[1], q[2] - box.at[2]]; return [m[0] * d[0] + m[3] * d[1] + m[6] * d[2], m[1] * d[0] + m[4] * d[1] + m[7] * d[2], m[2] * d[0] + m[5] * d[1] + m[8] * d[2]]; };
     const pts = p.surfaces.flatMap((s) => s.P.flat()).map(local);
-    const base = Math.min(...pts.slice(0, 200000).map((q) => q[2]));
+    const base = pts.reduce((m, q) => Math.min(m, q[2]), Infinity);
     const tol = Math.max(3, (box.rim - box.floor) * 0.02);
     if (base > box.floor + tol) out.push(`[contained] '${p.id}' stands in '${p.parent}' but its base is ${(base - box.floor).toFixed(0)} above the floor inside: it would hang in the air`);
     else if (base < box.floor - tol) out.push(`[contained] '${p.id}' goes ${(box.floor - base).toFixed(0)} through the floor of '${p.parent}'`);
