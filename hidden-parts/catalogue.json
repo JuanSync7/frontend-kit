@@ -3199,6 +3199,129 @@
       "from": "2026-12-15-quire"
     },
     {
+      "id": "lever-frame",
+      "name": "Signal box lever frame",
+      "depicts": "The interlocking lever frame of a railway signal box, 1.2 m long: seven 107 cm levers in a cast base, each leaning back when normal, with a number plate, a turned grip and a catch handle whose rod runs down the blade to a block at its foot. Locking bars run along the front of the base, so a lever comes over toward the signalman only when the levers it depends on are set and none that conflicts is pulled. One lever is pulled over, and its catch handle is the accent",
+      "labels": [
+        "guard",
+        "write guard",
+        "interlocking",
+        "lever frame",
+        "signal box",
+        "locked lever",
+        "deterministic check",
+        "permission check",
+        "sql firewall",
+        "deny by default",
+        "rules in steel",
+        "railway",
+        "points and signals"
+      ],
+      "category": "machine",
+      "size": [
+        0.512,
+        1.2,
+        1.172
+      ],
+      "box": [
+        -0.312,
+        0,
+        -0.6,
+        0.2,
+        1.172,
+        0.6
+      ],
+      "foot": [
+        -0.2,
+        -0.6,
+        0.2,
+        0.6
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "lever",
+          "motions": [
+            "turnZ"
+          ],
+          "means": "the lever that is pulled: turnZ 0 normal, leaning back, −0.48 reversed, pulled over toward the signalman (+x)"
+        },
+        {
+          "name": "catch",
+          "motions": [
+            "turnZ"
+          ],
+          "means": "the catch handle of the pulled lever: comes over with it (the same turnZ)"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "catch"
+      ],
+      "from": "2026-12-16-claix-core"
+    },
+    {
+      "id": "semaphore-signal",
+      "name": "Semaphore signal",
+      "depicts": "A short-post semaphore stop signal, as stands at a platform end or a siding, 1.74 m to the top of its finial: a square timber post on a plinth, a 71 cm arm with a band near its end pivoted on a spindle in front of the post, a spectacle plate with two glasses on the far side of the pivot, an oil lamp behind the spectacle, and a ladder up the back. The arm level says stop, and it drops to say the line is clear",
+      "labels": [
+        "semaphore",
+        "signal arm",
+        "stop signal",
+        "line clear",
+        "proceed",
+        "allow or deny",
+        "go or stop",
+        "railway signal",
+        "answer shown",
+        "decision shown",
+        "all clear"
+      ],
+      "category": "machine",
+      "size": [
+        0.472,
+        0.32,
+        1.74
+      ],
+      "box": [
+        -0.312,
+        0,
+        -0.16,
+        0.16,
+        1.74,
+        0.16
+      ],
+      "foot": [
+        -0.16,
+        -0.16,
+        0.16,
+        0.16
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "arm",
+          "motions": [
+            "turnX"
+          ],
+          "means": "the arm with its spectacle: turnX 0 level (stop), −0.75 dropped (the line is clear)"
+        }
+      ],
+      "carried": [],
+      "hot": [],
+      "from": "2026-12-16-claix-core"
+    },
+    {
       "id": "stamp-press",
       "name": "Bench stamp press",
       "depicts": "A bench press for an evidence stamp, 36 by 40 by 77 cm: a base with a 30 by 24 cm result card on it, a column with an arm, a lever with a ball, and a ram carrying a 20 cm stamp head that comes down onto the card and leaves its seal",
