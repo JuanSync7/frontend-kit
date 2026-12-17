@@ -4583,6 +4583,747 @@
       "carried": [],
       "hot": [],
       "from": "measurement"
+    },
+    {
+      "id": "game-console",
+      "name": "Games console and CRT on a cabinet",
+      "depicts": "A speedrunner’s corner, 50 by 84 cm and 84 cm high: a low TV cabinet with two doors, a 14-inch CRT television on it, a games console beside the set with a memory card in its slot, and a controller on the cabinet’s front edge. The memory card holds the save states a runner reloads to practise one hard jump again and again",
+      "labels": [
+        "speedrun",
+        "speedrunner",
+        "save state",
+        "save point",
+        "game",
+        "games console",
+        "video game",
+        "practice",
+        "retry",
+        "reload",
+        "simulation run",
+        "try again"
+      ],
+      "category": "machine",
+      "size": [
+        0.5,
+        0.84,
+        0.84
+      ],
+      "box": [
+        -0.25,
+        0,
+        -0.42,
+        0.25,
+        0.84,
+        0.42
+      ],
+      "foot": [
+        -0.25,
+        -0.42,
+        0.25,
+        0.42
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "card",
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveX",
+              "range": [
+                0,
+                0.06
+              ],
+              "by": "the console’s card slot"
+            }
+          ],
+          "means": "the memory card with the save state: moveX 0 in its slot, 0.06 pulled out"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "card"
+      ],
+      "from": "2026-12-17-silicon-vs-software"
+    },
+    {
+      "id": "tare-pot",
+      "name": "Tare pot with an eel on skewers",
+      "depicts": "A glazed earthenware pot, 33 cm across and 26 cm high, of the sweet soy glaze (tare) an eel restaurant keeps going for decades: every grilled eel is dipped in it, so the sauce is made by the work. Over the rim a split eel on two bamboo skewers is lifted out after its dip",
+      "labels": [
+        "pot",
+        "tare",
+        "sauce",
+        "sauce pot",
+        "eel",
+        "kept knowledge",
+        "lessons kept",
+        "made by the work",
+        "what stays",
+        "house knowledge",
+        "institutional memory",
+        "heritage"
+      ],
+      "category": "item",
+      "size": [
+        0.33,
+        0.4,
+        0.305
+      ],
+      "box": [
+        -0.165,
+        0,
+        -0.2,
+        0.165,
+        0.305,
+        0.2
+      ],
+      "foot": [
+        -0.165,
+        -0.165,
+        0.165,
+        0.165
+      ],
+      "stands": "top",
+      "front": "any",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "eel",
+          "does": [
+            {
+              "action": "lift",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.3
+              ],
+              "by": "the pot it is dipped in"
+            }
+          ],
+          "means": "the eel on its skewers: moveY 0 just over the rim after its dip, up to 0.3 lifted to the grill"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "eel"
+      ],
+      "from": "2026-12-17-aion-chip"
+    },
+    {
+      "id": "speed-hump",
+      "name": "Speed bump on a stretch of road, with its sign",
+      "depicts": "A 1.8 m stretch of two-lane road, 90 cm wide, with a speed bump across it, 60 cm long and 6.5 cm high, its chevrons being painted along the crown, and beside the road a round speed-limit sign on a 1.2 m post. The sign holds a rule only if a driver reads it; the bump holds it with nobody reading anything",
+      "labels": [
+        "bump",
+        "speed bump",
+        "road hump",
+        "speed sign",
+        "road sign",
+        "traffic calming",
+        "enforced rule",
+        "check that runs",
+        "rule in the road",
+        "guardrail",
+        "sign versus bump",
+        "road"
+      ],
+      "category": "surface",
+      "size": [
+        1.8,
+        1.355,
+        1.25
+      ],
+      "box": [
+        -0.9,
+        0,
+        -0.765,
+        0.9,
+        1.25,
+        0.59
+      ],
+      "foot": [
+        -0.9,
+        -0.59,
+        0.9,
+        0.59
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {
+        "road": {
+          "y": 0.03,
+          "area": [
+            -0.9,
+            -0.31,
+            -0.35,
+            0.59
+          ]
+        }
+      },
+      "bays": {},
+      "movers": [
+        {
+          "name": "chevrons",
+          "does": [
+            {
+              "action": "trace",
+              "channel": "reveal",
+              "range": [
+                0,
+                1
+              ],
+              "by": "the line painter’s run along the crown"
+            }
+          ],
+          "means": "the chevrons along the bump’s crown, painted in as the bump is finished"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "chevrons"
+      ],
+      "from": "2026-12-17-build-the-bump-not-the-sign"
+    },
+    {
+      "id": "music-stand",
+      "name": "Music stand with a score",
+      "depicts": "A folding music stand, 1.12 m high, on four splayed legs: a column up to a 52 by 32 cm desk with a ledge, and on it a score open at two pages of staves, the right-hand page turning over. The score says how a piece is to be played; it is not the playing",
+      "labels": [
+        "sheet music",
+        "score",
+        "music stand",
+        "notation",
+        "written rules",
+        "style guide",
+        "voice rules",
+        "description",
+        "how it should sound",
+        "instructions",
+        "rules of a voice",
+        "page turn"
+      ],
+      "category": "record",
+      "size": [
+        0.34,
+        0.52,
+        1.12
+      ],
+      "box": [
+        -0.17,
+        0,
+        -0.26,
+        0.17,
+        1.12,
+        0.26
+      ],
+      "foot": [
+        -0.17,
+        -0.17,
+        0.17,
+        0.17
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "page",
+          "does": [
+            {
+              "action": "open",
+              "channel": "turnY",
+              "range": [
+                0,
+                2.9
+              ],
+              "by": "the score’s spine"
+            }
+          ],
+          "means": "the right-hand page: turnY 0 open on the right, 2.9 turned over to the left"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "page"
+      ],
+      "from": "2026-12-17-teaching-an-ai-my-voice"
+    },
+    {
+      "id": "paper-stack",
+      "name": "Stack of paper cards",
+      "depicts": "A loose stack of five A4 paper cards, 30 by 21 cm, each a little turned on the one below, and a sixth card on top with a sketch on it that lifts and fans out. What a model draws when it has nothing to go on but “documents”",
+      "labels": [
+        "paper stack",
+        "stack of paper",
+        "cards",
+        "sheets",
+        "documents",
+        "default answer",
+        "the most likely answer",
+        "drafts",
+        "pile",
+        "papers",
+        "sketch",
+        "same drawing"
+      ],
+      "category": "item",
+      "size": [
+        0.34,
+        0.26,
+        0.037
+      ],
+      "box": [
+        -0.17,
+        0,
+        -0.13,
+        0.17,
+        0.037,
+        0.13
+      ],
+      "foot": [
+        -0.17,
+        -0.13,
+        0.17,
+        0.13
+      ],
+      "stands": "top",
+      "front": "any",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "card",
+          "does": [
+            {
+              "action": "lift",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.14
+              ],
+              "by": "the stack it lies on"
+            }
+          ],
+          "means": "the top card: moveY 0 on the stack, 0.14 lifted to fan out"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "card"
+      ],
+      "from": "2026-12-17-the-same-drawing-fifty-times"
+    },
+    {
+      "id": "patient-monitor",
+      "name": "Heart monitor on a rolling stand",
+      "depicts": "A bedside heart monitor, 40 by 30 cm, on a 1.05 m pole with a five-arm rolling base: its screen draws the ECG trace, an alarm lamp sits on top, and an electrode lead hangs from its side port. When the lead comes off the patient the monitor sounds “lead off” rather than drawing a flat line, because no signal is not the same as no heartbeat",
+      "labels": [
+        "heart monitor",
+        "patient monitor",
+        "ECG",
+        "lead off",
+        "alarm",
+        "flat line",
+        "no signal",
+        "unknown",
+        "missing data",
+        "vital signs",
+        "sensor",
+        "loose wire"
+      ],
+      "category": "machine",
+      "size": [
+        0.59,
+        0.57,
+        1.41
+      ],
+      "box": [
+        -0.295,
+        0,
+        -0.26,
+        0.295,
+        1.41,
+        0.31
+      ],
+      "foot": [
+        -0.29,
+        -0.26,
+        0.29,
+        0.26
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "lead",
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnX",
+              "range": [
+                -0.7,
+                0
+              ],
+              "by": "its plug in the side port"
+            }
+          ],
+          "means": "the loose electrode lead: turnX 0 hanging, −0.7 swung out from the stand"
+        },
+        {
+          "name": "trace",
+          "does": [
+            {
+              "action": "trace",
+              "channel": "reveal",
+              "range": [
+                0,
+                1
+              ],
+              "by": "the monitor’s screen"
+            }
+          ],
+          "means": "the ECG trace, drawn across the screen"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "lead"
+      ],
+      "from": "2026-12-17-unknown-is-not-zero"
+    },
+    {
+      "id": "flap-board",
+      "name": "Split-flap departures board with a clock",
+      "depicts": "An airport’s split-flap departures board, 1 m wide and 1.67 m high on two legs: two rows of five flap cells for times and gates, one flap falling over to the next figure, and a station clock above with its second hand running. The minimum connection time it shows is a budget of minutes that the plane, the walk and the boarding all share",
+      "labels": [
+        "clock",
+        "clock period",
+        "departures board",
+        "split-flap",
+        "flip-flop",
+        "timetable",
+        "minimum connection time",
+        "airport",
+        "deadline",
+        "time budget",
+        "schedule",
+        "timing"
+      ],
+      "category": "record",
+      "size": [
+        0.4,
+        1,
+        1.67
+      ],
+      "box": [
+        -0.2,
+        0,
+        -0.5,
+        0.2,
+        1.67,
+        0.5
+      ],
+      "foot": [
+        -0.2,
+        -0.5,
+        0.2,
+        0.5
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "flap",
+          "does": [
+            {
+              "action": "open",
+              "channel": "turnZ",
+              "range": [
+                -3,
+                0
+              ],
+              "by": "the hinge across the cell’s middle"
+            }
+          ],
+          "means": "the cell’s top flap: turnZ 0 standing, −3.0 fallen over to show the next figure"
+        },
+        {
+          "name": "hand",
+          "does": [
+            {
+              "action": "spin",
+              "channel": "turnX",
+              "period": 6.283,
+              "by": "the clock’s centre arbor"
+            }
+          ],
+          "means": "the second hand: one turn a period"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "flap"
+      ],
+      "from": "2026-12-17-a-clock-target-is-a-budget"
+    },
+    {
+      "id": "andon-station",
+      "name": "Andon cord station",
+      "depicts": "A line-side andon station as on a car plant floor, 1.9 m high: a steel post on a base plate, a three-tier stack light on top, a call board on the post, and an arm out over the line with the andon cord hanging from the lever of a pull switch, with a pull handle and a pull tag at its end. Any worker pulls the cord to call for help, and the line waits until the problem is cleared",
+      "labels": [
+        "andon",
+        "andon cord",
+        "pull cord",
+        "stop the line",
+        "call for help",
+        "raise a flag",
+        "escalate",
+        "human in the loop",
+        "sign-off",
+        "jidoka",
+        "stack light",
+        "production line"
+      ],
+      "category": "machine",
+      "size": [
+        0.32,
+        0.885,
+        1.89
+      ],
+      "box": [
+        -0.16,
+        0,
+        -0.16,
+        0.16,
+        1.89,
+        0.725
+      ],
+      "foot": [
+        -0.16,
+        -0.16,
+        0.16,
+        0.16
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "lever",
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnX",
+              "range": [
+                0,
+                0.4
+              ],
+              "by": "the pull switch’s spindle"
+            }
+          ],
+          "means": "the switch lever with the cord on its tip: turnX 0 at rest, 0.4 pulled down"
+        },
+        {
+          "name": "handle",
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnX",
+              "range": [
+                0,
+                0.4
+              ],
+              "by": "the cord it hangs from",
+              "with": "lever",
+              "times": 1
+            }
+          ],
+          "means": "the pull handle at the cord’s end, riding the lever"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "handle"
+      ],
+      "from": "2026-12-17-a-harness-the-size-of-a-project"
+    },
+    {
+      "id": "tool-chest",
+      "name": "Rolling tool chest",
+      "depicts": "A workshop’s rolling tool chest, 46 by 72 cm and 1.06 m high on four castors: five drawers of tools with long pulls, a handle bar on each side, and one drawer slid out on its runners with a spanner lying in it. Which drawers a worker may open is the list of tools a job is allowed",
+      "labels": [
+        "toolbox",
+        "tool chest",
+        "tools",
+        "allowed tools",
+        "tool list",
+        "permissions",
+        "capabilities",
+        "workshop",
+        "kit",
+        "what it may use",
+        "tool access",
+        "spanner"
+      ],
+      "category": "storage",
+      "size": [
+        0.485,
+        0.87,
+        1.01
+      ],
+      "box": [
+        -0.23,
+        0,
+        -0.435,
+        0.255,
+        1.01,
+        0.435
+      ],
+      "foot": [
+        -0.23,
+        -0.36,
+        0.23,
+        0.36
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "drawer",
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveX",
+              "range": [
+                0,
+                0.32
+              ],
+              "by": "its runners in the chest"
+            }
+          ],
+          "means": "the fourth drawer: moveX 0..0.32 pulls it out"
+        },
+        {
+          "name": "spanner",
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveX",
+              "range": [
+                0,
+                0.32
+              ],
+              "by": "the drawer it lies in",
+              "with": "drawer",
+              "times": 1
+            }
+          ],
+          "means": "the spanner in the open drawer, riding it"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "spanner"
+      ],
+      "from": "2026-12-17-agents-across-a-company"
+    },
+    {
+      "id": "card-reader",
+      "name": "Punched-card reader with its deck",
+      "depicts": "A desk-top punched-card reader, 40 by 60 cm: a deck of 80-column cards (18.7 by 8.3 cm) stands in the input hopper, a read head bridges the track, and read cards pile in the stacker. Each card fed through is one rule of the deck, checked the same way every time, the way a foundry’s rule deck once came as a box of cards",
+      "labels": [
+        "deck",
+        "rule deck",
+        "punched cards",
+        "card reader",
+        "rules",
+        "rule check",
+        "DRC",
+        "batch job",
+        "program",
+        "foundry rules",
+        "fixed procedure",
+        "repeatable"
+      ],
+      "category": "machine",
+      "size": [
+        0.4,
+        0.6,
+        0.34
+      ],
+      "box": [
+        -0.2,
+        0,
+        -0.3,
+        0.2,
+        0.34,
+        0.3
+      ],
+      "foot": [
+        -0.2,
+        -0.3,
+        0.2,
+        0.3
+      ],
+      "stands": "top",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "card",
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveZ",
+              "range": [
+                0,
+                0.28
+              ],
+              "by": "the card track under the read head"
+            }
+          ],
+          "means": "the top card: moveZ 0 half fed out of the hopper, 0.28 fed through to the stacker"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "card"
+      ],
+      "from": "2026-12-17-agents-you-can-repeat"
     }
   ]
 }

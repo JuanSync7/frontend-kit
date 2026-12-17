@@ -205,6 +205,16 @@ case in the code), then the id, name and description. A part made for no one sce
 | `nail-fixture` | Clamshell nail-bed fixture | mutation, mutation gate, planted bug, fault injection, bed of nails, assertion, test fixture, harness, catch, coverage | 0.521 × 0.6 × 0.225 | top | – | – | lid (open); fault (lift) | fault |
 | `pallet` | Pallet | pallet, shipping, delivery, logistics, release, batch, staging | 1 × 0.9 × 0.13 | floor | – | top top | – | – |
 | `crate` | Shipping crate | crate, package, shipment, release, deliverable, product, ship, deploy, artifact | 0.91 × 0.84 × 0.71 | any | – | – | – | – |
+| `game-console` | Games console and CRT on a cabinet | speedrun, speedrunner, save state, save point, game, games console, video game, practice, retry, reload, simulation run, try again | 0.5 × 0.84 × 0.84 | floor | – | – | card (slide) | card |
+| `tare-pot` | Tare pot with an eel on skewers | pot, tare, sauce, sauce pot, eel, kept knowledge, lessons kept, made by the work, what stays, house knowledge, institutional memory, heritage | 0.33 × 0.4 × 0.305 | top | – | – | eel (lift) | eel |
+| `speed-hump` | Speed bump on a stretch of road, with its sign | bump, speed bump, road hump, speed sign, road sign, traffic calming, enforced rule, check that runs, rule in the road, guardrail, sign versus bump, road | 1.8 × 1.355 × 1.25 | floor | – | top road | chevrons (trace) | chevrons |
+| `music-stand` | Music stand with a score | sheet music, score, music stand, notation, written rules, style guide, voice rules, description, how it should sound, instructions, rules of a voice, page turn | 0.34 × 0.52 × 1.12 | floor | – | – | page (open) | page |
+| `paper-stack` | Stack of paper cards | paper stack, stack of paper, cards, sheets, documents, default answer, the most likely answer, drafts, pile, papers, sketch, same drawing | 0.34 × 0.26 × 0.037 | top | – | – | card (lift) | card |
+| `patient-monitor` | Heart monitor on a rolling stand | heart monitor, patient monitor, ECG, lead off, alarm, flat line, no signal, unknown, missing data, vital signs, sensor, loose wire | 0.59 × 0.57 × 1.41 | floor | – | – | lead (swing); trace (trace) | lead |
+| `flap-board` | Split-flap departures board with a clock | clock, clock period, departures board, split-flap, flip-flop, timetable, minimum connection time, airport, deadline, time budget, schedule, timing | 0.4 × 1 × 1.67 | floor | – | – | flap (open); hand (spin) | flap |
+| `andon-station` | Andon cord station | andon, andon cord, pull cord, stop the line, call for help, raise a flag, escalate, human in the loop, sign-off, jidoka, stack light, production line | 0.32 × 0.885 × 1.89 | floor | – | – | lever (swing); handle (swing) | handle |
+| `tool-chest` | Rolling tool chest | toolbox, tool chest, tools, allowed tools, tool list, permissions, capabilities, workshop, kit, what it may use, tool access, spanner | 0.485 × 0.87 × 1.01 | floor | – | – | drawer (slide); spanner (slide) | spanner |
+| `card-reader` | Punched-card reader with its deck | deck, rule deck, punched cards, card reader, rules, rule check, DRC, batch job, program, foundry rules, fixed procedure, repeatable | 0.4 × 0.6 × 0.34 | top | – | – | card (slide) | card |
 <!-- catalogue:end -->
 
 Pieces drawn inside parts, not placed on their own: `legs`, `padlock`, `drawerFront`, `slatsX`.
