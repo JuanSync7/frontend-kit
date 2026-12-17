@@ -22,7 +22,7 @@ const json = `${JSON.stringify({ schema: 'hidden-parts-catalogue/1', parts: entr
 const cell = (s) => String(s).replaceAll('|', '\\|');
 const rows = entries.map((e) => {
   const anchors = Object.keys(e.anchors).join(', ') || '–';
-  const movers = e.movers.map((m) => `${m.name} (${m.motions.join(', ')})`).join('; ') || (e.carried.length ? 'carried whole' : '–'); // prettier-ignore
+  const movers = e.movers.map((m) => `${m.name} (${[...new Set(m.does.map((d) => d.action))].join(', ')})`).join('; ') || (e.carried.length ? 'carried whole (travel)' : '–'); // prettier-ignore
   const holds = [...Object.keys(e.tops).map((t) => `top ${t}`), ...Object.keys(e.bays).map((b) => `bay ${b}`)].join(', ') || '–'; // prettier-ignore
   return `| \`${e.id}\` | ${cell(e.name)} | ${cell(e.labels.join(', '))} | ${e.size.join(' × ')} | ${e.stands} | ${anchors} | ${holds} | ${movers} | ${e.hot.join(', ') || '–'} |`; // prettier-ignore
 });

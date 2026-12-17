@@ -7,11 +7,18 @@ import { auditCatalogue, auditPart } from '../src/audit.ts';
 import { PARTS } from '../src/catalogue.ts';
 import { checkSpec } from '../src/coherence.ts';
 import { compositionIssues } from '../src/composition.ts';
+import { act, rides } from '../src/actions.ts';
+import { loopIssues } from '../src/actioncheck.ts';
 import { definePart } from '../src/part.ts';
-import { checkVariety, originIssues, reuseOf } from '../src/variety.ts';
+import { checkVariety, leadShares, originIssues, reuseOf } from '../src/variety.ts';
 import { search } from '../src/catalogue.ts';
 import { stem } from '../src/words.ts';
 import { garmr } from './fixtures/garmr.ts';
+
+/** How the fixture box's lid moves: it opens on its hinge edge, to its stop. */
+const LID = act('open', 'turnX', [-1.9, 0], 'its hinge along the back edge');
+/** The lid declared another way (a broken case), the tag still on it. */
+const lidDoes = (d) => (p) => [{ name: 'lid', pivot: [0, p.h, 0], does: [d], means: 'the lid' }, good.movers(p)[1]]; // prettier-ignore
 
 /** A good part: a box on the floor with a port, a top, a lid that turns, and a tag on the lid that turns with it
  *  and may be hot: a small accent on the object, never the lid itself. */
@@ -30,8 +37,8 @@ const good = {
   anchors: () => ({ port: { at: [-0.2, 0.1, 0], kind: 'port', means: 'a lead' } }),
   tops: (p) => ({ top: { y: p.h + 0.02, area: [-0.2, -0.2, 0.2, 0.2] } }),
   movers: (p) => [
-    { name: 'lid', pivot: [0, p.h, 0], motions: ['turnX'], means: 'the lid' },
-    { name: 'tag', pivot: [0, p.h, 0], motions: ['turnX'], means: 'the tag on the lid' },
+    { name: 'lid', pivot: [0, p.h, 0], does: [LID], means: 'the lid' },
+    { name: 'tag', pivot: [0, p.h, 0], does: [rides(LID, 'lid')], means: 'the tag on the lid' },
   ],
   hot: ['tag'],
   build(k, p, o) {
@@ -51,7 +58,7 @@ const plain = (k, p) => {
   k.object('body', () => k.box(-0.2, 0, -0.2, 0.2, p.h, 0.2));
   k.moving('lid', [0, p.h, 0], () => k.box(-0.2, 0, -0.2, 0.2, 0.02, 0.2));
 };
-const drawer = (more) => (p) => [...good.movers(p), ...more.map((name) => ({ name, pivot: [0, 0, 0], motions: ['moveX'], means: name }))]; // prettier-ignore
+const drawer = (more) => (p) => [...good.movers(p), ...more.map((name) => ({ name, pivot: [0, 0, 0], does: [act('slide', 'moveX', [0, 0.3], 'its runners in the box')], means: name }))]; // prettier-ignore
 const HOT = { fill: 'signal', tier: 'hot' };
 
 /** The file in the drawer (the knowledge card's sheet): a drawer that slides and a thin file standing in it, its
@@ -100,6 +107,18 @@ const partCases = [
     },
   ],
   ['mover', { movers: () => [] }],
+  ['mover', { movers: (p) => good.movers(p).map((m) => ({ ...m, does: [] })) }],
+  // The vocabulary of motion (the owner, 11 December 2026): a lid does not slide about its hinge; an open stops
+  // within half a turn; an action names its mechanism; a spin has a period that divides a turn, and no range; a
+  // rider rides a mover of the part; a part carried whole travels, it is not lifted.
+  ['action', { movers: lidDoes({ ...LID, action: 'slide' }) }],
+  ['action', { movers: lidDoes({ ...LID, range: [-4, 0] }) }],
+  ['action', { movers: lidDoes({ ...LID, by: 'hinge' }) }],
+  ['action', { movers: lidDoes({ action: 'spin', channel: 'turnX', period: 1, by: 'its axle through the box' }) }],
+  ['action', { movers: lidDoes({ action: 'spin', channel: 'turnX', period: Math.PI, range: [0, 1], by: 'its axle through the box' }) }], // prettier-ignore
+  ['action', { movers: lidDoes({ ...LID, action: 'wobble' }) }],
+  ['action', { movers: (p) => [good.movers(p)[0], { ...good.movers(p)[1], does: [rides(LID, 'door')] }] }],
+  ['action', { carried: [act('lift', 'moveY', [0, 1], 'a crane’s hook above')] }],
   ['foot', { foot: () => [-0.6, -0.2, 0.2, 0.2] }],
   ['anchor', { anchors: () => ({ port: { at: [-0.9, 0.1, 0], kind: 'port', means: 'a lead' } }) }],
   ['top', { tops: () => ({ top: { y: 0.42, area: [-0.6, -0.2, 0.2, 0.2] } }) }],
@@ -170,6 +189,7 @@ const scene = (edit) => {
   return s;
 };
 const inst = (s, id) => s.parts.find((p) => p.id === id);
+const track = (s, mover) => s.motion.tracks.find((t) => t.mover === mover);
 const specCases = [
   ['spec', (s) => void (s.id = 'garmr')],
   ['spec', (s) => void (s.floor = 4)],
@@ -192,13 +212,13 @@ const specCases = [
   ['link', (s) => void (s.links[1].via = [[1.385, 0.1, 1.42], [1.385, 0.1, 0.68], [1.835, 0.1, 0.68]].map(([x, y, z]) => [x - 0.6, y, z]))], // prettier-ignore
   ['link', (s) => void (s.links[1].via[1][1] = -0.05) || void (s.links[1].via[2][1] = -0.05)],
   ['motion', (s) => void (s.motion.cycle = 20)],
-  ['motion', (s) => void (s.motion.tracks[1].channel = 'moveY')],
-  ['motion', (s) => void (s.motion.tracks[1].mover = 'gate.arm')],
+  ['action', (s) => void (track(s, 'gate.boom').action = 'slide')],
+  ['motion', (s) => void (track(s, 'gate.boom').mover = 'gate.arm')],
   ['motion', (s) => void (s.motion.tracks = s.motion.tracks.map((t) => ({ ...t, keys: t.keys.map(([a, v]) => [2.7 + a * 0.35, v]) })))], // prettier-ignore
-  ['frame', (s) => void (s.motion.tracks[2].keys[1][1] = 2.5)],
+  ['frame', (s) => void (track(s, 'request').keys[1][1] = 2.5)],
   ['link', (s) => void s.links[0].via.slice(0, 3).forEach((c) => (c[0] = 1.12))],
   ['link', (s) => void [1, 2, 3].forEach((i) => (s.links[1].via[i][1] = 0.3))],
-  ['motion', (s) => void (s.motion.tracks = [{ mover: 'budget.hold', channel: 'scaleY', keys: [[0, 0], [0.4, 1], [2.1, 1], [2.5, 0.9]], shown: [0, 4.6] }])], // prettier-ignore
+  ['motion', (s) => void (s.motion.tracks = [{ mover: 'budget.hold', action: 'fill', keys: [[0, 0.9], [0.4, 1], [2.1, 1], [2.5, 0.9]] }])], // prettier-ignore
   ['signature', (s) => void (delete s.signature, (s.id = '2026-12-11-garmr'), (s.day = '2026-12-11'))],
   ['signature', (s) => void (s.signature.noun = 'quota')],
   ['signature', (s) => void (s.signature = { part: 'provider', noun: 'budget' })],
@@ -211,8 +231,27 @@ const specCases = [
   ['prominence', (s) => void (s.hot = 'ledger.entry')],
   ['concept', (s) => void ((inst(s, 'ledger-store').role = 'host'), (s.concepts[3].parts = ['ledger-desk', 'ledger']))], // prettier-ignore
   ['concept', (s) => void ((inst(s, 'ledger-desk').role = 'host'), (s.concepts[3].parts = ['ledger-store', 'ledger']), (s.source += ' at a desk'), (s.signature = { part: 'ledger-desk', noun: 'desk' }))], // prettier-ignore
-  ['motion', (s) => void (s.motion.tracks = s.motion.tracks.filter((t) => t.channel === 'reveal'))],
+  ['motion', (s) => void (s.motion.tracks = s.motion.tracks.filter((t) => t.action === 'scribble'))],
   ['hot', (s) => void (s.motion.tracks = s.motion.tracks.filter((t) => t.mover !== 'budget.tag'))],
+  // The loop closes (the owner, 11 December 2026: "it should not suddenly restart"): a request that travels out
+  // and is never brought back (the old hard restart); a line written and never drawn out; a barrier run at one
+  // steady rate; a `shown` window, which popped a mover out to hide the restart.
+  ['loop', (s) => void track(s, 'request').keys.splice(2)],
+  ['loop', (s) => void (track(s, 'ledger.entry').keys = [[2.15, 0], [2.55, 1]])],
+  ['loop', (s) => void (track(s, 'gate.boom').ease = 'steady')],
+  ['spec', (s) => void (track(s, 'request').shown = [0, 4.6])],
+  // A mover does only what its part declares, within its range: a boom lifted past its stop; a request with no
+  // lane under it (nothing slides across the bare floor); a request carried off its lane's end; a tag whose
+  // hold moves without it, and a tag that does not follow its hold.
+  ['action', (s) => void (track(s, 'gate.boom').keys[1][1] = -2.5)],
+  ['action', (s) => void delete inst(s, 'request').on],
+  ['action', (s) => void (track(s, 'request').keys = [[1.15, 0], [1.95, 1.2], [4.05, 1.2], [4.85, 0]])],
+  ['action', (s) => void (s.motion.tracks = s.motion.tracks.filter((t) => t.mover !== 'budget.tag'))],
+  ['action', (s) => void (track(s, 'budget.tag').keys[1][1] = 0.3)],
+  // The lead: an action no track does, a word that is no action, and a scene where everything slides.
+  ['lead', (s) => void (s.motion.lead = 'spin')],
+  ['lead', (s) => void (s.motion.lead = 'wobble')],
+  ['lead', (s) => void ((s.motion.lead = 'travel'), (s.motion.tracks = [track(s, 'request')]))],
   // Reuse reaches back to the first radar day: garmr, not marked its run's origin, reuses only the table.
   ['reuse', (s) => void delete s.origin],
 ];
@@ -244,7 +283,7 @@ try {
   clean('garmr with its desk a host', checkSpec(scene((s) => void ((inst(s, 'ledger-desk').role = 'host'), (s.concepts[3].parts = ['ledger-store', 'ledger'])))),); // prettier-ignore
   clean('garmr with no links', checkSpec(scene((s) => void delete s.links)));
   const revealOnly = checkSpec(
-    scene((s) => void (s.motion.tracks = s.motion.tracks.filter((t) => t.channel === 'reveal'))),
+    scene((s) => void (s.motion.tracks = s.motion.tracks.filter((t) => t.action === 'scribble'))),
   );
   if (!revealOnly.some((f) => f.includes('every track is a reveal'))) {
     failed++;
@@ -363,7 +402,27 @@ try {
     console.log(`  MISSED the recent days' parts and signatures on a variety finding: got ${sigFound.join(' | ')}`);
   }
   clean('the first scene (variety)', checkVariety(garmr, []));
-  const week = Array.from({ length: 7 }, (_, i) => day({ parts: [garmr.parts[0]] }, `2026-12-1${i}`));
+  // The lead's variety: the day after a scene that led with a fill may not lead with a fill; with another lead
+  // it may; and of eight scenes, three leading with one action are too many (two are not).
+  const other = (d, lead) => scene((x) => void ((x.id = `${d}-other`), (x.day = d), (x.parts = [x.parts[0]]), (x.motion.lead = lead))); // prettier-ignore
+  expect('the same lead a day later (lead)', 'lead', checkVariety(next, [other('2026-12-09', 'fill')]));
+  clean('another lead a day later (lead)', checkVariety(next, [other('2026-12-09', 'open')]));
+  const eight = (leads) => leads.map((l, i) => other(`2026-12-1${i}`, l));
+  expect('three of eight scenes lead with a fill (lead)', 'lead', leadShares(eight(['fill', 'open', 'spin', 'fill', 'type', 'tick', 'fill', 'press']))); // prettier-ignore
+  clean('two of eight scenes lead with a fill (lead)', leadShares(eight(['fill', 'open', 'spin', 'fill', 'type', 'tick', 'lift', 'press']))); // prettier-ignore
+  // A spin closes on whole periods, and a steady one runs the whole cycle: a reel that ends 0.9 of a turn on;
+  // one that turns steadily for half the cycle and stops (its rate jumps at the wrap); a whole turn is clean.
+  const reel = { action: 'spin', channel: 'turnX', period: Math.PI * 2, by: 'its hub on the deck' };
+  const loop = (keys, ease) => {
+    const out = [];
+    loopIssues({ mover: 'reel', action: 'spin', keys, ease }, reel, 6, (c, m) => void out.push(`[${c}] ${m}`));
+    return out;
+  };
+  expect('a reel that ends 0.9 of a turn on (loop)', 'loop', loop([[0, 0], [6, Math.PI * 1.8]], 'steady')); // prettier-ignore
+  expect('a reel that turns steadily for half the cycle (loop)', 'loop', loop([[0, 0], [3, Math.PI * 2]], 'steady')); // prettier-ignore
+  clean('a reel that turns once, steadily (loop)', loop([[0, 0], [6, Math.PI * 2]], 'steady'));
+  clean('a wheel that clicks a whole period on and rests (loop)', loop([[1.4, 0], [2.4, Math.PI * 2]]));
+  const week = Array.from({ length: 7 }, (_, i) => day({ parts: [garmr.parts[0]], motion: { ...garmr.motion, lead: 'open' } }, `2026-12-1${i}`)); // prettier-ignore
   clean('a look-alike eight days back (variety)', checkVariety(day({}, '2026-12-17'), [day({}, '2026-12-01'), ...week])); // prettier-ignore
   // Search: stems, synonyms and the words the round-1 eval found nothing for.
   const words = [['tests', 'workbench'], ['simulator', 'reference-standard'], ['deny', 'barrier-gate'], ['ticket', 'parcel'], ['FPGA', 'fpga-card'], ['logging', 'ledger-book'], ['emulator', 'reference-standard'], ['reject', 'barrier-gate']]; // prettier-ignore
@@ -382,7 +441,7 @@ try {
       failed++;
       console.log(`  MISSED search '${w}': expected ${id}`);
     }
-  total = partCases.length + specCases.length + 5 + 2 + 4 + words.length + 1 + 3 + compositions.length + r2.length;
+  total = partCases.length + specCases.length + 5 + 2 + 4 + 4 + words.length + 1 + 3 + compositions.length + r2.length;
 } catch (e) {
   console.error(`hidden-parts selftest: could not build the fixtures: ${e instanceof Error ? e.stack : e}`);
   console.log('hidden-parts selftest: exit 2 CANNOT: the fixtures could not be built');

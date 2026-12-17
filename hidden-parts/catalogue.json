@@ -116,9 +116,16 @@
       "bays": {},
       "movers": [],
       "carried": [
-        "moveX",
-        "moveY",
-        "moveZ"
+        {
+          "action": "travel",
+          "channel": "moveX",
+          "by": "the top it stands on"
+        },
+        {
+          "action": "travel",
+          "channel": "moveZ",
+          "by": "the top it stands on"
+        }
       ],
       "hot": [
         "label"
@@ -194,8 +201,16 @@
       "movers": [
         {
           "name": "boom",
-          "motions": [
-            "turnX"
+          "does": [
+            {
+              "action": "open",
+              "channel": "turnX",
+              "range": [
+                -1.35,
+                0
+              ],
+              "by": "its pivot on the cabinet"
+            }
           ],
           "means": "the boom across the lane (+z): turnX −1.35 lifts it"
         }
@@ -258,15 +273,33 @@
       "movers": [
         {
           "name": "plate",
-          "motions": [
-            "turnZ"
+          "does": [
+            {
+              "action": "open",
+              "channel": "turnZ",
+              "range": [
+                -0.95,
+                0
+              ],
+              "by": "its hinge across the lane"
+            }
           ],
           "means": "the plate: turnZ 0 lying flat in the lane, −0.95 tilted up across it"
         },
         {
           "name": "band",
-          "motions": [
-            "turnZ"
+          "does": [
+            {
+              "action": "open",
+              "channel": "turnZ",
+              "range": [
+                -0.95,
+                0
+              ],
+              "by": "the plate it is on",
+              "with": "plate",
+              "times": 1
+            }
           ],
           "means": "the chevron band across the plate: tilts with it (the same turnZ)"
         }
@@ -276,6 +309,197 @@
         "band"
       ],
       "from": "2026-12-10-agentbrakes"
+    },
+    {
+      "id": "boundary-fence",
+      "name": "Boundary fence with a swing gate",
+      "depicts": "A post-and-rail boundary fence between two plots, 2.2 m long and 1.05 m high, with a 71 cm framed gate at one end hung clear of its post on strap hinges. The gate swings on a vertical hinge and shuts against a latch post, and a no-entry notice is screwed to its middle rail",
+      "labels": [
+        "boundary",
+        "forbidden boundary",
+        "fence",
+        "swing gate",
+        "forbidden dependency",
+        "module boundary",
+        "architecture boundary",
+        "layering",
+        "no entry",
+        "keep out",
+        "import rule",
+        "perimeter"
+      ],
+      "category": "flow",
+      "size": [
+        0.1,
+        2.2,
+        1.05
+      ],
+      "box": [
+        -0.04,
+        0,
+        -1.1,
+        0.06,
+        1.05,
+        1.1
+      ],
+      "foot": [
+        -0.04,
+        -1.1,
+        0.04,
+        1.1
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {
+        "length": {
+          "default": 2.2,
+          "min": 1.6,
+          "max": 2.6,
+          "means": "along the fence (z), metres"
+        }
+      },
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "gate",
+          "does": [
+            {
+              "action": "open",
+              "channel": "turnY",
+              "range": [
+                -1,
+                0
+              ],
+              "by": "its strap hinges on the hinge post"
+            }
+          ],
+          "means": "the gate leaf on its hinge: turnY 0 shut in the line of the fence, −1 swung open into the plot behind (−x)"
+        },
+        {
+          "name": "notice",
+          "does": [
+            {
+              "action": "open",
+              "channel": "turnY",
+              "range": [
+                -1,
+                0
+              ],
+              "by": "the gate it is screwed to",
+              "with": "gate",
+              "times": 1
+            }
+          ],
+          "means": "the no-entry notice on the gate: swings with it (the same turnY)"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "notice"
+      ],
+      "from": "2026-12-13-ael"
+    },
+    {
+      "id": "bell-board",
+      "name": "Call-bell board",
+      "depicts": "A call-bell board as hung below stairs in a big house, here on two posts: a 144 by 70 cm board with three 16 cm bells, each on a 20 cm sprung arm from its own carrier with a 20 by 12 cm name tag hanging under it. A call rings one bell only: the middle bell swings on its arm and its tag swings with it, and the other two hang still. The call is made at a 30 cm pull lever on the board’s face, which tips outward past the board’s end",
+      "labels": [
+        "trigger",
+        "triggering",
+        "call bell",
+        "bell board",
+        "fires",
+        "does not fire",
+        "summon",
+        "invoke",
+        "activation",
+        "which one answers",
+        "false trigger",
+        "name tag",
+        "bell pull"
+      ],
+      "category": "record",
+      "size": [
+        0.42,
+        1.44,
+        1.42
+      ],
+      "box": [
+        -0.2,
+        0,
+        -0.72,
+        0.22,
+        1.42,
+        0.72
+      ],
+      "foot": [
+        -0.2,
+        -0.72,
+        0.2,
+        0.72
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "bell",
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnX",
+              "range": [
+                -0.55,
+                0.55
+              ],
+              "by": "its carrier on the board"
+            }
+          ],
+          "means": "the middle bell on its sprung arm: turnX 0 hangs still, ±0.55 is a full swing either way along the board"
+        },
+        {
+          "name": "pull",
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnX",
+              "range": [
+                0,
+                0.9
+              ],
+              "by": "its pivot on the board’s face"
+            }
+          ],
+          "means": "the pull lever: turnX 0 stands upright, 0.9 is pulled outward past the board’s end"
+        },
+        {
+          "name": "tag",
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnX",
+              "range": [
+                -0.55,
+                0.55
+              ],
+              "by": "the bell it hangs under",
+              "with": "bell",
+              "times": 1
+            }
+          ],
+          "means": "the name tag under the middle bell: swings with it (the same turnX)"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "tag"
+      ],
+      "from": "2026-12-14-skill-doctor"
     },
     {
       "id": "witness-board",
@@ -323,8 +547,16 @@
       "movers": [
         {
           "name": "pick",
-          "motions": [
-            "moveZ"
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveZ",
+              "range": [
+                -0.25,
+                0.25
+              ],
+              "by": "its rail along the board"
+            }
           ],
           "means": "the pick tab: moveZ 0 between the readings, −0.25 over reading A, 0.25 over reading B"
         }
@@ -334,6 +566,89 @@
         "pick"
       ],
       "from": "2026-12-11-leanhardware"
+    },
+    {
+      "id": "figure-proof-desk",
+      "name": "Figure proofing desk",
+      "depicts": "A proofing desk, 64 by 96 cm and 88 cm high: on its top a 52 by 50 cm sheet with a figure, a bar chart, as it was drawn, a ruled rail, and a 30 cm wide proof of a printed column with the same chart at its print size between lines of text. A straightedge slides over the rail down the desk, and on it a gauge as wide as the column, 30 cm, comes to the chart’s labels",
+      "labels": [
+        "figure",
+        "print proof",
+        "column width",
+        "print size",
+        "contact sheet",
+        "proof sheet",
+        "column gauge",
+        "figure audit",
+        "plot at print size",
+        "camera-ready",
+        "readability"
+      ],
+      "category": "record",
+      "size": [
+        0.64,
+        0.96,
+        0.958
+      ],
+      "box": [
+        -0.32,
+        0,
+        -0.48,
+        0.32,
+        0.958,
+        0.48
+      ],
+      "foot": [
+        -0.32,
+        -0.48,
+        0.32,
+        0.48
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "edge",
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveX",
+              "range": [
+                -0.25,
+                0.17
+              ],
+              "by": "the ruled rail it rides over"
+            }
+          ],
+          "means": "the straightedge across the desk: moveX −0.25 at the head of the column, 0.17 on the labels of the printed chart"
+        },
+        {
+          "name": "gauge",
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveX",
+              "range": [
+                -0.25,
+                0.17
+              ],
+              "by": "the ruled rail it rides over",
+              "with": "edge",
+              "times": 1
+            }
+          ],
+          "means": "the column gauge on the straightedge: give it the straightedge’s track"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "gauge"
+      ],
+      "from": "2026-12-12-figure-police"
     },
     {
       "id": "conveyor",
@@ -398,8 +713,16 @@
       "movers": [
         {
           "name": "slats",
-          "motions": [
-            "moveX"
+          "does": [
+            {
+              "action": "run",
+              "channel": "moveX",
+              "range": [
+                0,
+                0.24
+              ],
+              "by": "its two end rollers"
+            }
           ],
           "means": "the belt running along x"
         }
@@ -509,9 +832,16 @@
       "bays": {},
       "movers": [],
       "carried": [
-        "moveX",
-        "moveY",
-        "moveZ"
+        {
+          "action": "travel",
+          "channel": "moveX",
+          "by": "the top it stands on"
+        },
+        {
+          "action": "travel",
+          "channel": "moveZ",
+          "by": "the top it stands on"
+        }
       ],
       "hot": [
         "body"
@@ -559,9 +889,16 @@
       "bays": {},
       "movers": [],
       "carried": [
-        "moveX",
-        "moveY",
-        "moveZ"
+        {
+          "action": "travel",
+          "channel": "moveX",
+          "by": "the top it stands on"
+        },
+        {
+          "action": "travel",
+          "channel": "moveZ",
+          "by": "the top it stands on"
+        }
       ],
       "hot": [
         "body"
@@ -695,15 +1032,33 @@
       "movers": [
         {
           "name": "hold",
-          "motions": [
-            "scaleY"
+          "does": [
+            {
+              "action": "fill",
+              "channel": "scaleY",
+              "range": [
+                0,
+                1
+              ],
+              "by": "the column it stands in"
+            }
           ],
           "means": "the hold standing on what is spent: scaleY 0..1 of its full height"
         },
         {
           "name": "tag",
-          "motions": [
-            "moveY"
+          "does": [
+            {
+              "action": "fill",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.66
+              ],
+              "by": "the hold it marks",
+              "with": "hold",
+              "times": 0.66
+            }
           ],
           "means": "the hold’s tag at its top, beside it: moveY is the hold’s height (its full height times its scaleY)"
         }
@@ -760,8 +1115,16 @@
       "movers": [
         {
           "name": "entry",
-          "motions": [
-            "reveal"
+          "does": [
+            {
+              "action": "scribble",
+              "channel": "reveal",
+              "range": [
+                0,
+                1
+              ],
+              "by": "the ledger’s open page"
+            }
           ],
           "means": "the next line, written as it is revealed"
         }
@@ -875,15 +1238,28 @@
       "movers": [
         {
           "name": "wheel",
-          "motions": [
-            "turnX"
+          "does": [
+            {
+              "action": "spin",
+              "channel": "turnX",
+              "period": 0.524,
+              "by": "its hub between the posts"
+            }
           ],
           "means": "the wheel on its hub: turnX, one tooth is 0.52 rad, forward only"
         },
         {
           "name": "pawl",
-          "motions": [
-            "turnX"
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnX",
+              "range": [
+                0,
+                0.15
+              ],
+              "by": "its pin on the post"
+            }
           ],
           "means": "the pawl: turnX 0 down on the teeth, about 0.15 to lift over a tooth"
         }
@@ -939,8 +1315,16 @@
       "movers": [
         {
           "name": "slip",
-          "motions": [
-            "moveX"
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveX",
+              "range": [
+                0,
+                0.3
+              ],
+              "by": "its own cubby"
+            }
           ],
           "means": "the slip being posted: moveX 0 in its cubby, up to 0.3 out in front of it"
         }
@@ -1022,8 +1406,16 @@
       "movers": [
         {
           "name": "needle",
-          "motions": [
-            "turnZ"
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnZ",
+              "range": [
+                -1.05,
+                1.05
+              ],
+              "by": "its pivot under the scale"
+            }
           ],
           "means": "turnZ 0 is mid-scale; a reading v is (60 − 120 v)° in radians"
         }
@@ -1086,23 +1478,57 @@
       "movers": [
         {
           "name": "trace",
-          "motions": [
-            "reveal"
+          "does": [
+            {
+              "action": "trace",
+              "channel": "reveal",
+              "range": [
+                0,
+                1
+              ],
+              "by": "the chart under the pen"
+            }
           ],
           "means": "the plotted line, revealed as the pen goes"
         },
         {
           "name": "gantry",
-          "motions": [
-            "moveX"
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveX",
+              "range": [
+                0,
+                0.66
+              ],
+              "by": "its rails along the chart"
+            }
           ],
           "means": "the bar across the chart: moveX 0..0.66"
         },
         {
           "name": "pen",
-          "motions": [
-            "moveX",
-            "moveZ"
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveX",
+              "range": [
+                0,
+                0.66
+              ],
+              "by": "the bar it hangs from",
+              "with": "gantry",
+              "times": 1
+            },
+            {
+              "action": "slide",
+              "channel": "moveZ",
+              "range": [
+                -0.6,
+                0
+              ],
+              "by": "the bar it hangs from"
+            }
           ],
           "means": "the pen: moveX 0..0.66 along time, moveZ −0.6..0 up the use"
         }
@@ -1177,8 +1603,16 @@
       "movers": [
         {
           "name": "readout",
-          "motions": [
-            "reveal"
+          "does": [
+            {
+              "action": "type",
+              "channel": "reveal",
+              "range": [
+                0,
+                1
+              ],
+              "by": "its digit display"
+            }
           ],
           "means": "the reference value, its digits lit in order"
         }
@@ -1538,16 +1972,42 @@
       "movers": [
         {
           "name": "drawer",
-          "motions": [
-            "moveX"
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveX",
+              "range": [
+                0,
+                0.55
+              ],
+              "by": "its runners in the cabinet"
+            }
           ],
           "means": "the third drawer: moveX 0..0.55 pulls it out"
         },
         {
           "name": "sheet",
-          "motions": [
-            "moveX",
-            "moveY"
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveX",
+              "range": [
+                0,
+                0.55
+              ],
+              "by": "the drawer it is filed in",
+              "with": "drawer",
+              "times": 1
+            },
+            {
+              "action": "lift",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.42
+              ],
+              "by": "the drawer it is filed in"
+            }
           ],
           "means": "the document: moveX with the drawer, moveY 0..0.42 lifts it"
         }
@@ -2077,8 +2537,16 @@
       "movers": [
         {
           "name": "screen",
-          "motions": [
-            "reveal"
+          "does": [
+            {
+              "action": "type",
+              "channel": "reveal",
+              "range": [
+                0,
+                1
+              ],
+              "by": "the monitor’s screen"
+            }
           ],
           "means": "the terminal lines, typed in order"
         }
@@ -2277,15 +2745,31 @@
       "movers": [
         {
           "name": "output",
-          "motions": [
-            "reveal"
+          "does": [
+            {
+              "action": "type",
+              "channel": "reveal",
+              "range": [
+                0,
+                1
+              ],
+              "by": "the terminal’s screen"
+            }
           ],
           "means": "the test output, typed line by line"
         },
         {
           "name": "verdict",
-          "motions": [
-            "reveal"
+          "does": [
+            {
+              "action": "tick",
+              "channel": "reveal",
+              "range": [
+                0,
+                1
+              ],
+              "by": "the output it marks"
+            }
           ],
           "means": "the tick or cross, drawn stroke by stroke over the output"
         }
@@ -2351,15 +2835,33 @@
       "movers": [
         {
           "name": "card",
-          "motions": [
-            "moveY"
+          "does": [
+            {
+              "action": "lift",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.12
+              ],
+              "by": "the riser it seats in"
+            }
           ],
           "means": "the card: moveY 0 seated in the riser, up to 0.12 lifted out"
         },
         {
           "name": "lights",
-          "motions": [
-            "moveY"
+          "does": [
+            {
+              "action": "lift",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.12
+              ],
+              "by": "the card they are on",
+              "with": "card",
+              "times": 1
+            }
           ],
           "means": "the card’s status lights: move with it (the same moveY)"
         }
@@ -2426,15 +2928,31 @@
       "movers": [
         {
           "name": "lid",
-          "motions": [
-            "turnX"
+          "does": [
+            {
+              "action": "open",
+              "channel": "turnX",
+              "range": [
+                -1.9,
+                0
+              ],
+              "by": "its hinge along the socket’s back"
+            }
           ],
           "means": "the lid: turnX 0 shut, −1.9 open"
         },
         {
           "name": "chip",
-          "motions": [
-            "moveY"
+          "does": [
+            {
+              "action": "lift",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.08
+              ],
+              "by": "the socket it seats in"
+            }
           ],
           "means": "the chip: moveY 0 seated, up to 0.08 lifted out"
         }
@@ -2499,8 +3017,16 @@
       "movers": [
         {
           "name": "traces",
-          "motions": [
-            "reveal"
+          "does": [
+            {
+              "action": "trace",
+              "channel": "reveal",
+              "range": [
+                0,
+                1
+              ],
+              "by": "the board’s copper traces"
+            }
           ],
           "means": "the signal path, lit along its traces from chip to chip"
         }
@@ -2566,9 +3092,25 @@
       "movers": [
         {
           "name": "kernel",
-          "motions": [
-            "moveY",
-            "moveZ"
+          "does": [
+            {
+              "action": "lift",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.05
+              ],
+              "by": "the chips it lies on"
+            },
+            {
+              "action": "slide",
+              "channel": "moveZ",
+              "range": [
+                0,
+                0.62
+              ],
+              "by": "the tray’s side rails"
+            }
           ],
           "means": "the fused kernel, a band: moveY 0.04 lifts it clear of the chips, moveZ 0..0.62 sweeps it from the lane to the last row"
         }
@@ -2634,29 +3176,53 @@
       "movers": [
         {
           "name": "reel-a",
-          "motions": [
-            "turnX"
+          "does": [
+            {
+              "action": "spin",
+              "channel": "turnX",
+              "period": 6.283,
+              "by": "its hub on the deck"
+            }
           ],
           "means": "the left reel, paying tape out: turnX"
         },
         {
           "name": "reel-b",
-          "motions": [
-            "turnX"
+          "does": [
+            {
+              "action": "spin",
+              "channel": "turnX",
+              "period": 6.283,
+              "by": "its hub on the deck"
+            }
           ],
           "means": "the right reel, taking tape up: turnX"
         },
         {
           "name": "tape-a",
-          "motions": [
-            "turnX"
+          "does": [
+            {
+              "action": "spin",
+              "channel": "turnX",
+              "period": 6.283,
+              "by": "the reel it is wound on",
+              "with": "reel-a",
+              "times": 1
+            }
           ],
           "means": "the tape wound on the left reel: turns with it (the same turnX)"
         },
         {
           "name": "tape-b",
-          "motions": [
-            "turnX"
+          "does": [
+            {
+              "action": "spin",
+              "channel": "turnX",
+              "period": 6.283,
+              "by": "the reel it is wound on",
+              "with": "reel-b",
+              "times": 1
+            }
           ],
           "means": "the tape wound on the right reel: turns with it (the same turnX)"
         }
@@ -2723,15 +3289,33 @@
       "movers": [
         {
           "name": "card",
-          "motions": [
-            "moveX"
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveX",
+              "range": [
+                -0.435,
+                0
+              ],
+              "by": "the slot through the wall"
+            }
           ],
           "means": "the skill’s card: moveX 0 rests in front of the wall, −0.435 is through the slot"
         },
         {
           "name": "label",
-          "motions": [
-            "moveX"
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveX",
+              "range": [
+                -0.435,
+                0
+              ],
+              "by": "the card it is stuck on",
+              "with": "card",
+              "times": 1
+            }
           ],
           "means": "the description label on the card’s face: moves with the card (the same moveX)"
         }
@@ -2787,15 +3371,33 @@
       "movers": [
         {
           "name": "unit",
-          "motions": [
-            "moveZ"
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveZ",
+              "range": [
+                0,
+                0.18
+              ],
+              "by": "its slot in the chassis"
+            }
           ],
           "means": "the first matrix-unit sled: moveZ 0 seated, 0.18 drawn out of its slot"
         },
         {
           "name": "die",
-          "motions": [
-            "moveZ"
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveZ",
+              "range": [
+                0,
+                0.18
+              ],
+              "by": "the sled it is mounted on",
+              "with": "unit",
+              "times": 1
+            }
           ],
           "means": "the matrix unit’s die on the sled’s top, its array of cells: moves with the sled (the same moveZ)"
         }
@@ -2851,15 +3453,33 @@
       "movers": [
         {
           "name": "tray",
-          "motions": [
-            "moveX"
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveX",
+              "range": [
+                0,
+                0.8
+              ],
+              "by": "its rails through the wall"
+            }
           ],
           "means": "the tray: moveX 0 at the left hatch, 0.8 at the right hatch"
         },
         {
           "name": "card",
-          "motions": [
-            "moveX"
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveX",
+              "range": [
+                0,
+                0.8
+              ],
+              "by": "the tray it lies on",
+              "with": "tray",
+              "times": 1
+            }
           ],
           "means": "the card on the tray: moves with it (the same moveX)"
         }
@@ -2915,8 +3535,16 @@
       "movers": [
         {
           "name": "clause",
-          "motions": [
-            "moveY"
+          "does": [
+            {
+              "action": "lift",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.22
+              ],
+              "by": "its row in the page"
+            }
           ],
           "means": "the clause: moveY 0 locked in its row, 0.22 lifted out of the page"
         }
@@ -2926,6 +3554,358 @@
         "clause"
       ],
       "from": "2026-12-08-relock"
+    },
+    {
+      "id": "sewing-frame",
+      "name": "Bookbinder’s sewing frame",
+      "depicts": "A bookbinder’s sewing frame, 42 by 62 by 48 cm: a base board, two turned uprights with a crossbar, four cords stretched from the bar to the base, and behind them a pile of five sewn sections, 28 by 16 cm, spines to the cords. Each section carries a collating mark on its spine, one step along from the mark under it, so the marks run up the spine as a staircase and a missing or misplaced section shows at once. The next section is held up by its spine edge over the pile and turns down onto it, its own mark the next step",
+      "labels": [
+        "wiki",
+        "quire",
+        "bookbinding",
+        "sewing frame",
+        "gathering",
+        "sections",
+        "collation",
+        "collating marks",
+        "sewn book",
+        "interlinked pages",
+        "bound in order",
+        "signature"
+      ],
+      "category": "record",
+      "size": [
+        0.42,
+        0.62,
+        0.48
+      ],
+      "box": [
+        -0.21,
+        0,
+        -0.31,
+        0.21,
+        0.48,
+        0.31
+      ],
+      "foot": [
+        -0.21,
+        -0.31,
+        0.21,
+        0.31
+      ],
+      "stands": "top",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "quire",
+          "does": [
+            {
+              "action": "open",
+              "channel": "turnZ",
+              "range": [
+                -0.45,
+                0
+              ],
+              "by": "its fore-edge on the pile"
+            }
+          ],
+          "means": "the next section, hinged at its fore-edge: turnZ 0 held up by its spine edge, −0.45 laid on the pile with its spine to the cords"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "quire"
+      ],
+      "from": "2026-12-15-quire"
+    },
+    {
+      "id": "lever-frame",
+      "name": "Signal box lever frame",
+      "depicts": "The interlocking lever frame of a railway signal box, 1.2 m long: seven 107 cm levers in a cast base, each leaning back when normal, with a number plate, a turned grip and a catch handle whose rod runs down the blade to a block at its foot. Locking bars run along the front of the base, so a lever comes over toward the signalman only when the levers it depends on are set and none that conflicts is pulled. One lever is pulled over, and its catch handle is the accent",
+      "labels": [
+        "guard",
+        "write guard",
+        "interlocking",
+        "lever frame",
+        "signal box",
+        "locked lever",
+        "deterministic check",
+        "permission check",
+        "sql firewall",
+        "deny by default",
+        "rules in steel",
+        "railway",
+        "points and signals"
+      ],
+      "category": "machine",
+      "size": [
+        0.512,
+        1.2,
+        1.172
+      ],
+      "box": [
+        -0.312,
+        0,
+        -0.6,
+        0.2,
+        1.172,
+        0.6
+      ],
+      "foot": [
+        -0.2,
+        -0.6,
+        0.2,
+        0.6
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "lever",
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnZ",
+              "range": [
+                -0.48,
+                0
+              ],
+              "by": "its pivot in the base"
+            }
+          ],
+          "means": "the lever that is pulled: turnZ 0 normal, leaning back, −0.48 reversed, pulled over toward the signalman (+x)"
+        },
+        {
+          "name": "catch",
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnZ",
+              "range": [
+                -0.48,
+                0
+              ],
+              "by": "the lever it is on",
+              "with": "lever",
+              "times": 1
+            }
+          ],
+          "means": "the catch handle of the pulled lever: comes over with it (the same turnZ)"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "catch"
+      ],
+      "from": "2026-12-16-claix-core"
+    },
+    {
+      "id": "semaphore-signal",
+      "name": "Semaphore signal",
+      "depicts": "A short-post semaphore stop signal, as stands at a platform end or a siding, 1.74 m to the top of its finial: a square timber post on a plinth, a 71 cm arm with a band near its end pivoted on a spindle in front of the post, a spectacle plate with two glasses on the far side of the pivot, an oil lamp behind the spectacle, and a ladder up the back. The arm level says stop, and it drops to say the line is clear",
+      "labels": [
+        "semaphore",
+        "signal arm",
+        "stop signal",
+        "line clear",
+        "proceed",
+        "allow or deny",
+        "go or stop",
+        "railway signal",
+        "answer shown",
+        "decision shown",
+        "all clear"
+      ],
+      "category": "machine",
+      "size": [
+        0.472,
+        0.32,
+        1.74
+      ],
+      "box": [
+        -0.312,
+        0,
+        -0.16,
+        0.16,
+        1.74,
+        0.16
+      ],
+      "foot": [
+        -0.16,
+        -0.16,
+        0.16,
+        0.16
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "arm",
+          "does": [
+            {
+              "action": "open",
+              "channel": "turnX",
+              "range": [
+                -0.75,
+                0
+              ],
+              "by": "its spindle on the post"
+            }
+          ],
+          "means": "the arm with its spectacle: turnX 0 level (stop), −0.75 dropped (the line is clear)"
+        }
+      ],
+      "carried": [],
+      "hot": [],
+      "from": "2026-12-16-claix-core"
+    },
+    {
+      "id": "canary-cage",
+      "name": "Canary cage on a pit-prop set",
+      "depicts": "A timber set as holds the roof of a mine gallery, 1.76 m high: two round pit props 1.1 m apart with a squared cap across them and a wedge at each end. From the cap hangs a round wire canary cage, 36 cm across with a domed top, a tray and a perch, and beside it a miner’s safety lamp. The canary sits on the perch while the air is good and drops from it when it is not, so the bird is the test that can fail",
+      "labels": [
+        "canary",
+        "test",
+        "tests that can fail",
+        "mutation testing",
+        "sentinel",
+        "detector",
+        "early warning",
+        "vacuous test",
+        "test theater",
+        "proof it fails",
+        "mine",
+        "pit prop",
+        "gallery"
+      ],
+      "category": "machine",
+      "size": [
+        0.36,
+        1.4,
+        1.76
+      ],
+      "box": [
+        -0.18,
+        0,
+        -0.7,
+        0.18,
+        1.76,
+        0.7
+      ],
+      "foot": [
+        -0.09,
+        -0.7,
+        0.09,
+        0.7
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "bird",
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnZ",
+              "range": [
+                0,
+                3.142
+              ],
+              "by": "its grip on the perch"
+            }
+          ],
+          "means": "the canary: turnZ 0 upright on its perch, 3.14 dropped, hanging under it"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "bird"
+      ],
+      "from": "2026-12-17-mutaprobe"
+    },
+    {
+      "id": "tipping-skip",
+      "name": "Side-tipping mine skip on its track",
+      "depicts": "A side-tipping skip wagon, as runs on the narrow-gauge track of a mine or a quarry, on 1.6 m of track: two rails on five timber sleepers, a steel frame on four flanged wheels, a triangular stand at each end, and between the stands a V-shaped body 104 cm long hung on trunnions. The body stands upright to be filled and is tipped over sideways to empty its load",
+      "labels": [
+        "skip",
+        "mine wagon",
+        "tipper",
+        "tip out",
+        "dump",
+        "payload",
+        "the change",
+        "diff",
+        "planted fault",
+        "mutation",
+        "spoil",
+        "mine",
+        "quarry",
+        "narrow gauge",
+        "track"
+      ],
+      "category": "freight",
+      "size": [
+        0.9,
+        1.6,
+        0.68
+      ],
+      "box": [
+        -0.45,
+        0,
+        -0.8,
+        0.45,
+        0.68,
+        0.8
+      ],
+      "foot": [
+        -0.45,
+        -0.8,
+        0.45,
+        0.8
+      ],
+      "stands": "floor",
+      "front": "any",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "tub",
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnZ",
+              "range": [
+                -0.6,
+                0
+              ],
+              "by": "its trunnions on the stands"
+            }
+          ],
+          "means": "the body on its trunnions: turnZ 0 upright, −0.6 tipped over toward +x"
+        }
+      ],
+      "carried": [],
+      "hot": [],
+      "from": "2026-12-17-mutaprobe"
     },
     {
       "id": "stamp-press",
@@ -2972,15 +3952,31 @@
       "movers": [
         {
           "name": "ram",
-          "motions": [
-            "moveY"
+          "does": [
+            {
+              "action": "press",
+              "channel": "moveY",
+              "range": [
+                -0.18,
+                0
+              ],
+              "by": "its column over the anvil"
+            }
           ],
           "means": "the ram with its stamp head: moveY 0 raised, −0.18 down on the card"
         },
         {
           "name": "seal",
-          "motions": [
-            "reveal"
+          "does": [
+            {
+              "action": "print",
+              "channel": "reveal",
+              "range": [
+                0,
+                1
+              ],
+              "by": "the stamp head"
+            }
           ],
           "means": "the seal the stamp leaves on the card: drawn in when the head comes down"
         }
@@ -3036,15 +4032,31 @@
       "movers": [
         {
           "name": "gauge",
-          "motions": [
-            "moveY"
+          "does": [
+            {
+              "action": "press",
+              "channel": "moveY",
+              "range": [
+                -0.4,
+                0
+              ],
+              "by": "its guide over the gap"
+            }
           ],
           "means": "the clearance gauge: moveY 0 raised above the gap, −0.4 down in it"
         },
         {
           "name": "links",
-          "motions": [
-            "reveal"
+          "does": [
+            {
+              "action": "connect",
+              "channel": "reveal",
+              "range": [
+                0,
+                1
+              ],
+              "by": "the panels they join"
+            }
           ],
           "means": "the lines between the panels, drawn in as they are routed"
         }
@@ -3100,8 +4112,16 @@
       "movers": [
         {
           "name": "cursor",
-          "motions": [
-            "moveY"
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveY",
+              "range": [
+                -0.2,
+                0
+              ],
+              "by": "the margin of the sheet"
+            }
           ],
           "means": "the cursor bar: moveY 0 at the top line, −0.2 on a cited line inside a hunk"
         }
@@ -3157,15 +4177,33 @@
       "movers": [
         {
           "name": "tray",
-          "motions": [
-            "moveX"
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveX",
+              "range": [
+                -1,
+                0
+              ],
+              "by": "the scanner’s roller bed"
+            }
           ],
           "means": "the tray: moveX 0 waits on the infeed table, −0.5 in the tunnel, −1.0 out at the far end"
         },
         {
           "name": "bag",
-          "motions": [
-            "moveX"
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveX",
+              "range": [
+                -1,
+                0
+              ],
+              "by": "the tray it lies in",
+              "with": "tray",
+              "times": 1
+            }
           ],
           "means": "the bag in the tray, what is scanned: moves with it (the same moveX)"
         }
@@ -3222,16 +4260,42 @@
       "movers": [
         {
           "name": "drawer",
-          "motions": [
-            "moveX"
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveX",
+              "range": [
+                0,
+                0.3
+              ],
+              "by": "its rails in the cabinet"
+            }
           ],
           "means": "the drawer drawn out: moveX 0 shut, 0.3 out on its rails"
         },
         {
           "name": "card",
-          "motions": [
-            "moveX",
-            "moveY"
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveX",
+              "range": [
+                0,
+                0.3
+              ],
+              "by": "the drawer it is filed in",
+              "with": "drawer",
+              "times": 1
+            },
+            {
+              "action": "lift",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.14
+              ],
+              "by": "the drawer it is filed in"
+            }
           ],
           "means": "the cited card, last in the drawer: moveX as the drawer (0..0.3), moveY 0..0.1 raised out of it once the drawer is out"
         }
@@ -3288,22 +4352,48 @@
       "movers": [
         {
           "name": "entry",
-          "motions": [
-            "moveY"
+          "does": [
+            {
+              "action": "stack",
+              "channel": "moveY",
+              "range": [
+                -0.25,
+                0
+              ],
+              "by": "the plinth at the row’s end"
+            }
           ],
           "means": "the new volume: moveY 0 hangs above the end of the row, −0.25 set down on the plinth"
         },
         {
           "name": "links",
-          "motions": [
-            "reveal"
+          "does": [
+            {
+              "action": "connect",
+              "channel": "reveal",
+              "range": [
+                0,
+                1
+              ],
+              "by": "the two volumes they chain"
+            }
           ],
           "means": "the pair of links that chain the new volume to the last"
         },
         {
           "name": "seal",
-          "motions": [
-            "moveY"
+          "does": [
+            {
+              "action": "stack",
+              "channel": "moveY",
+              "range": [
+                -0.25,
+                0
+              ],
+              "by": "the volume it is on",
+              "with": "entry",
+              "times": 1
+            }
           ],
           "means": "the new volume’s seal, its fingerprint, on its face: moves with it (the same moveY)"
         }
@@ -3359,15 +4449,31 @@
       "movers": [
         {
           "name": "lid",
-          "motions": [
-            "turnZ"
+          "does": [
+            {
+              "action": "open",
+              "channel": "turnZ",
+              "range": [
+                0,
+                1.3
+              ],
+              "by": "its hinge along the back edge"
+            }
           ],
           "means": "the lid: turnZ 0 closed on the board, 1.3 swung open on its hinge"
         },
         {
           "name": "fault",
-          "motions": [
-            "moveY"
+          "does": [
+            {
+              "action": "lift",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.02
+              ],
+              "by": "its pads on the board"
+            }
           ],
           "means": "the planted fault, a chip on the board: moveY 0 seated, up to 0.02 lifted as it is set in"
         }

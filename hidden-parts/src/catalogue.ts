@@ -13,10 +13,15 @@ import { tapeRecorder } from './parts/recording.ts';
 import { nailFixture } from './parts/fixtures.ts';
 import { cardCatalogue, chainedLog } from './parts/library.ts';
 import { xrayScanner } from './parts/security.ts';
-import { laneStop } from './parts/stops.ts';
+import { bellBoard } from './parts/signals.ts';
+import { sewingFrame } from './parts/binding.ts';
+import { leverFrame, semaphoreSignal } from './parts/railway.ts';
+import { canaryCage, tippingSkip } from './parts/mining.ts';
+import { boundaryFence, laneStop } from './parts/stops.ts';
 import { npuChassis } from './parts/accelerator.ts';
 import { gloveBox } from './parts/quarantine.ts';
 import { pageForme } from './parts/printing.ts';
+import { figureProofDesk } from './parts/proofing.ts';
 import { stampPress } from './parts/stamping.ts';
 import { witnessBoard } from './parts/witness.ts';
 import { budgetColumn, ledgerBook, lectern, pigeonholeSorter } from './parts/records.ts';
@@ -32,7 +37,10 @@ export const PARTS: readonly Part[] = [
   parcel,
   barrierGate,
   laneStop,
+  boundaryFence,
+  bellBoard,
   witnessBoard,
+  figureProofDesk,
   conveyor,
   taskStation,
   cube,
@@ -74,6 +82,11 @@ export const PARTS: readonly Part[] = [
   npuChassis,
   gloveBox,
   pageForme,
+  sewingFrame,
+  leverFrame,
+  semaphoreSignal,
+  canaryCage,
+  tippingSkip,
   stampPress,
   diagramBoard,
   citationBoard,
@@ -108,7 +121,7 @@ export function entryOf(part: Part) {
     anchors: Object.fromEntries(Object.entries(part.anchors(p)).map(([k, a]) => [k, { ...a, at: a.at.map(round) }])),
     tops: part.tops(p),
     bays: part.bays(p),
-    movers: part.movers(p).map((m) => ({ name: m.name, motions: m.motions, means: m.means })),
+    movers: part.movers(p).map((m) => ({ name: m.name, does: m.does.map((d) => ({ ...d, range: d.range?.map(round), period: d.period === undefined ? undefined : round(d.period) })), means: m.means })), // prettier-ignore
     carried: part.carried,
     hot: part.hot,
     from: part.from,
