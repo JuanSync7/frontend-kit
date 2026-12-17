@@ -3322,6 +3322,126 @@
       "from": "2026-12-16-claix-core"
     },
     {
+      "id": "canary-cage",
+      "name": "Canary cage on a pit-prop set",
+      "depicts": "A timber set as holds the roof of a mine gallery, 1.76 m high: two round pit props 1.1 m apart with a squared cap across them and a wedge at each end. From the cap hangs a round wire canary cage, 36 cm across with a domed top, a tray and a perch, and beside it a miner’s safety lamp. The canary sits on the perch while the air is good and drops from it when it is not, so the bird is the test that can fail",
+      "labels": [
+        "canary",
+        "test",
+        "tests that can fail",
+        "mutation testing",
+        "sentinel",
+        "detector",
+        "early warning",
+        "vacuous test",
+        "test theater",
+        "proof it fails",
+        "mine",
+        "pit prop",
+        "gallery"
+      ],
+      "category": "machine",
+      "size": [
+        0.36,
+        1.4,
+        1.76
+      ],
+      "box": [
+        -0.18,
+        0,
+        -0.7,
+        0.18,
+        1.76,
+        0.7
+      ],
+      "foot": [
+        -0.09,
+        -0.7,
+        0.09,
+        0.7
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "bird",
+          "motions": [
+            "turnZ"
+          ],
+          "means": "the canary: turnZ 0 upright on its perch, 3.14 dropped, hanging under it"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "bird"
+      ],
+      "from": "2026-12-17-mutaprobe"
+    },
+    {
+      "id": "tipping-skip",
+      "name": "Side-tipping mine skip on its track",
+      "depicts": "A side-tipping skip wagon, as runs on the narrow-gauge track of a mine or a quarry, on 1.6 m of track: two rails on five timber sleepers, a steel frame on four flanged wheels, a triangular stand at each end, and between the stands a V-shaped body 104 cm long hung on trunnions. The body stands upright to be filled and is tipped over sideways to empty its load",
+      "labels": [
+        "skip",
+        "mine wagon",
+        "tipper",
+        "tip out",
+        "dump",
+        "payload",
+        "the change",
+        "diff",
+        "planted fault",
+        "mutation",
+        "spoil",
+        "mine",
+        "quarry",
+        "narrow gauge",
+        "track"
+      ],
+      "category": "freight",
+      "size": [
+        0.9,
+        1.6,
+        0.68
+      ],
+      "box": [
+        -0.45,
+        0,
+        -0.8,
+        0.45,
+        0.68,
+        0.8
+      ],
+      "foot": [
+        -0.45,
+        -0.8,
+        0.45,
+        0.8
+      ],
+      "stands": "floor",
+      "front": "any",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "tub",
+          "motions": [
+            "turnZ"
+          ],
+          "means": "the body on its trunnions: turnZ 0 upright, −0.6 tipped over toward +x"
+        }
+      ],
+      "carried": [],
+      "hot": [],
+      "from": "2026-12-17-mutaprobe"
+    },
+    {
       "id": "stamp-press",
       "name": "Bench stamp press",
       "depicts": "A bench press for an evidence stamp, 36 by 40 by 77 cm: a base with a 30 by 24 cm result card on it, a column with an arm, a lever with a ball, and a ram carrying a 20 cm stamp head that comes down onto the card and leaves its seal",
