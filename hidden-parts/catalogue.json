@@ -311,6 +311,197 @@
       "from": "2026-12-10-agentbrakes"
     },
     {
+      "id": "boundary-fence",
+      "name": "Boundary fence with a swing gate",
+      "depicts": "A post-and-rail boundary fence between two plots, 2.2 m long and 1.05 m high, with a 71 cm framed gate at one end hung clear of its post on strap hinges. The gate swings on a vertical hinge and shuts against a latch post, and a no-entry notice is screwed to its middle rail",
+      "labels": [
+        "boundary",
+        "forbidden boundary",
+        "fence",
+        "swing gate",
+        "forbidden dependency",
+        "module boundary",
+        "architecture boundary",
+        "layering",
+        "no entry",
+        "keep out",
+        "import rule",
+        "perimeter"
+      ],
+      "category": "flow",
+      "size": [
+        0.1,
+        2.2,
+        1.05
+      ],
+      "box": [
+        -0.04,
+        0,
+        -1.1,
+        0.06,
+        1.05,
+        1.1
+      ],
+      "foot": [
+        -0.04,
+        -1.1,
+        0.04,
+        1.1
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {
+        "length": {
+          "default": 2.2,
+          "min": 1.6,
+          "max": 2.6,
+          "means": "along the fence (z), metres"
+        }
+      },
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "gate",
+          "does": [
+            {
+              "action": "open",
+              "channel": "turnY",
+              "range": [
+                -1,
+                0
+              ],
+              "by": "its strap hinges on the hinge post"
+            }
+          ],
+          "means": "the gate leaf on its hinge: turnY 0 shut in the line of the fence, −1 swung open into the plot behind (−x)"
+        },
+        {
+          "name": "notice",
+          "does": [
+            {
+              "action": "open",
+              "channel": "turnY",
+              "range": [
+                -1,
+                0
+              ],
+              "by": "the gate it is screwed to",
+              "with": "gate",
+              "times": 1
+            }
+          ],
+          "means": "the no-entry notice on the gate: swings with it (the same turnY)"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "notice"
+      ],
+      "from": "2026-12-13-ael"
+    },
+    {
+      "id": "bell-board",
+      "name": "Call-bell board",
+      "depicts": "A call-bell board as hung below stairs in a big house, here on two posts: a 144 by 70 cm board with three 16 cm bells, each on a 20 cm sprung arm from its own carrier with a 20 by 12 cm name tag hanging under it. A call rings one bell only: the middle bell swings on its arm and its tag swings with it, and the other two hang still. The call is made at a 30 cm pull lever on the board’s face, which tips outward past the board’s end",
+      "labels": [
+        "trigger",
+        "triggering",
+        "call bell",
+        "bell board",
+        "fires",
+        "does not fire",
+        "summon",
+        "invoke",
+        "activation",
+        "which one answers",
+        "false trigger",
+        "name tag",
+        "bell pull"
+      ],
+      "category": "record",
+      "size": [
+        0.42,
+        1.44,
+        1.42
+      ],
+      "box": [
+        -0.2,
+        0,
+        -0.72,
+        0.22,
+        1.42,
+        0.72
+      ],
+      "foot": [
+        -0.2,
+        -0.72,
+        0.2,
+        0.72
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "bell",
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnX",
+              "range": [
+                -0.55,
+                0.55
+              ],
+              "by": "its carrier on the board"
+            }
+          ],
+          "means": "the middle bell on its sprung arm: turnX 0 hangs still, ±0.55 is a full swing either way along the board"
+        },
+        {
+          "name": "pull",
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnX",
+              "range": [
+                0,
+                0.9
+              ],
+              "by": "its pivot on the board’s face"
+            }
+          ],
+          "means": "the pull lever: turnX 0 stands upright, 0.9 is pulled outward past the board’s end"
+        },
+        {
+          "name": "tag",
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnX",
+              "range": [
+                -0.55,
+                0.55
+              ],
+              "by": "the bell it hangs under",
+              "with": "bell",
+              "times": 1
+            }
+          ],
+          "means": "the name tag under the middle bell: swings with it (the same turnX)"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "tag"
+      ],
+      "from": "2026-12-14-skill-doctor"
+    },
+    {
       "id": "witness-board",
       "name": "Two-reading witness board",
       "depicts": "A standing board, 100 by 70 cm on two posts, with two raised panels side by side, each the same short run of a counter drawn as three waveforms (clock, enable and clear, count) that differ only at the end: reading A holds the count, reading B clears it. A 20 by 12 cm pick tab slides along the top of the board to the reading the designer says is right",
@@ -3363,6 +3554,358 @@
         "clause"
       ],
       "from": "2026-12-08-relock"
+    },
+    {
+      "id": "sewing-frame",
+      "name": "Bookbinder’s sewing frame",
+      "depicts": "A bookbinder’s sewing frame, 42 by 62 by 48 cm: a base board, two turned uprights with a crossbar, four cords stretched from the bar to the base, and behind them a pile of five sewn sections, 28 by 16 cm, spines to the cords. Each section carries a collating mark on its spine, one step along from the mark under it, so the marks run up the spine as a staircase and a missing or misplaced section shows at once. The next section is held up by its spine edge over the pile and turns down onto it, its own mark the next step",
+      "labels": [
+        "wiki",
+        "quire",
+        "bookbinding",
+        "sewing frame",
+        "gathering",
+        "sections",
+        "collation",
+        "collating marks",
+        "sewn book",
+        "interlinked pages",
+        "bound in order",
+        "signature"
+      ],
+      "category": "record",
+      "size": [
+        0.42,
+        0.62,
+        0.48
+      ],
+      "box": [
+        -0.21,
+        0,
+        -0.31,
+        0.21,
+        0.48,
+        0.31
+      ],
+      "foot": [
+        -0.21,
+        -0.31,
+        0.21,
+        0.31
+      ],
+      "stands": "top",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "quire",
+          "does": [
+            {
+              "action": "open",
+              "channel": "turnZ",
+              "range": [
+                -0.45,
+                0
+              ],
+              "by": "its fore-edge on the pile"
+            }
+          ],
+          "means": "the next section, hinged at its fore-edge: turnZ 0 held up by its spine edge, −0.45 laid on the pile with its spine to the cords"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "quire"
+      ],
+      "from": "2026-12-15-quire"
+    },
+    {
+      "id": "lever-frame",
+      "name": "Signal box lever frame",
+      "depicts": "The interlocking lever frame of a railway signal box, 1.2 m long: seven 107 cm levers in a cast base, each leaning back when normal, with a number plate, a turned grip and a catch handle whose rod runs down the blade to a block at its foot. Locking bars run along the front of the base, so a lever comes over toward the signalman only when the levers it depends on are set and none that conflicts is pulled. One lever is pulled over, and its catch handle is the accent",
+      "labels": [
+        "guard",
+        "write guard",
+        "interlocking",
+        "lever frame",
+        "signal box",
+        "locked lever",
+        "deterministic check",
+        "permission check",
+        "sql firewall",
+        "deny by default",
+        "rules in steel",
+        "railway",
+        "points and signals"
+      ],
+      "category": "machine",
+      "size": [
+        0.512,
+        1.2,
+        1.172
+      ],
+      "box": [
+        -0.312,
+        0,
+        -0.6,
+        0.2,
+        1.172,
+        0.6
+      ],
+      "foot": [
+        -0.2,
+        -0.6,
+        0.2,
+        0.6
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "lever",
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnZ",
+              "range": [
+                -0.48,
+                0
+              ],
+              "by": "its pivot in the base"
+            }
+          ],
+          "means": "the lever that is pulled: turnZ 0 normal, leaning back, −0.48 reversed, pulled over toward the signalman (+x)"
+        },
+        {
+          "name": "catch",
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnZ",
+              "range": [
+                -0.48,
+                0
+              ],
+              "by": "the lever it is on",
+              "with": "lever",
+              "times": 1
+            }
+          ],
+          "means": "the catch handle of the pulled lever: comes over with it (the same turnZ)"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "catch"
+      ],
+      "from": "2026-12-16-claix-core"
+    },
+    {
+      "id": "semaphore-signal",
+      "name": "Semaphore signal",
+      "depicts": "A short-post semaphore stop signal, as stands at a platform end or a siding, 1.74 m to the top of its finial: a square timber post on a plinth, a 71 cm arm with a band near its end pivoted on a spindle in front of the post, a spectacle plate with two glasses on the far side of the pivot, an oil lamp behind the spectacle, and a ladder up the back. The arm level says stop, and it drops to say the line is clear",
+      "labels": [
+        "semaphore",
+        "signal arm",
+        "stop signal",
+        "line clear",
+        "proceed",
+        "allow or deny",
+        "go or stop",
+        "railway signal",
+        "answer shown",
+        "decision shown",
+        "all clear"
+      ],
+      "category": "machine",
+      "size": [
+        0.472,
+        0.32,
+        1.74
+      ],
+      "box": [
+        -0.312,
+        0,
+        -0.16,
+        0.16,
+        1.74,
+        0.16
+      ],
+      "foot": [
+        -0.16,
+        -0.16,
+        0.16,
+        0.16
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "arm",
+          "does": [
+            {
+              "action": "open",
+              "channel": "turnX",
+              "range": [
+                -0.75,
+                0
+              ],
+              "by": "its spindle on the post"
+            }
+          ],
+          "means": "the arm with its spectacle: turnX 0 level (stop), −0.75 dropped (the line is clear)"
+        }
+      ],
+      "carried": [],
+      "hot": [],
+      "from": "2026-12-16-claix-core"
+    },
+    {
+      "id": "canary-cage",
+      "name": "Canary cage on a pit-prop set",
+      "depicts": "A timber set as holds the roof of a mine gallery, 1.76 m high: two round pit props 1.1 m apart with a squared cap across them and a wedge at each end. From the cap hangs a round wire canary cage, 36 cm across with a domed top, a tray and a perch, and beside it a miner’s safety lamp. The canary sits on the perch while the air is good and drops from it when it is not, so the bird is the test that can fail",
+      "labels": [
+        "canary",
+        "test",
+        "tests that can fail",
+        "mutation testing",
+        "sentinel",
+        "detector",
+        "early warning",
+        "vacuous test",
+        "test theater",
+        "proof it fails",
+        "mine",
+        "pit prop",
+        "gallery"
+      ],
+      "category": "machine",
+      "size": [
+        0.36,
+        1.4,
+        1.76
+      ],
+      "box": [
+        -0.18,
+        0,
+        -0.7,
+        0.18,
+        1.76,
+        0.7
+      ],
+      "foot": [
+        -0.09,
+        -0.7,
+        0.09,
+        0.7
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "bird",
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnZ",
+              "range": [
+                0,
+                3.142
+              ],
+              "by": "its grip on the perch"
+            }
+          ],
+          "means": "the canary: turnZ 0 upright on its perch, 3.14 dropped, hanging under it"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "bird"
+      ],
+      "from": "2026-12-17-mutaprobe"
+    },
+    {
+      "id": "tipping-skip",
+      "name": "Side-tipping mine skip on its track",
+      "depicts": "A side-tipping skip wagon, as runs on the narrow-gauge track of a mine or a quarry, on 1.6 m of track: two rails on five timber sleepers, a steel frame on four flanged wheels, a triangular stand at each end, and between the stands a V-shaped body 104 cm long hung on trunnions. The body stands upright to be filled and is tipped over sideways to empty its load",
+      "labels": [
+        "skip",
+        "mine wagon",
+        "tipper",
+        "tip out",
+        "dump",
+        "payload",
+        "the change",
+        "diff",
+        "planted fault",
+        "mutation",
+        "spoil",
+        "mine",
+        "quarry",
+        "narrow gauge",
+        "track"
+      ],
+      "category": "freight",
+      "size": [
+        0.9,
+        1.6,
+        0.68
+      ],
+      "box": [
+        -0.45,
+        0,
+        -0.8,
+        0.45,
+        0.68,
+        0.8
+      ],
+      "foot": [
+        -0.45,
+        -0.8,
+        0.45,
+        0.8
+      ],
+      "stands": "floor",
+      "front": "any",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "tub",
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnZ",
+              "range": [
+                -0.6,
+                0
+              ],
+              "by": "its trunnions on the stands"
+            }
+          ],
+          "means": "the body on its trunnions: turnZ 0 upright, −0.6 tipped over toward +x"
+        }
+      ],
+      "carried": [],
+      "hot": [],
+      "from": "2026-12-17-mutaprobe"
     },
     {
       "id": "stamp-press",
