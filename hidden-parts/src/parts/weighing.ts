@@ -6,9 +6,9 @@ import type { V3 } from '../pen.ts';
 /** Things that put a number on a load: a weighbridge with its dial standing behind the deck. */
 
 /** The deck's half length and half width, its top height; the ramps and the apron round it. */
-const [HX, HZ, DY, RAMP, APRON] = [1.0, 0.5, 0.13, 0.17, 0.2];
+const [HX, HZ, DY, RAMP, APRON] = [1.0, 0.5, 0.19, 0.13, 0.1];
 /** The dial: its centre on the face, the scale's radius, the case round it, and the post's foot. */
-const [DX, DYC, DZ, R, CASE] = [0.55, 1.14, -0.6, 0.22, 0.26];
+const [DX, DYC, DZ, R, CASE] = [0.7, 1.2, -0.55, 0.28, 0.33];
 const DIAL: V3 = [DX, DYC, DZ + 0.04];
 /** The dial's face turns a reading v (0..1) to an angle: 150° at zero, 30° at full scale; the limit is marked at LIMIT. */
 const angle = (v: number): number => ((150 - 120 * v) * Math.PI) / 180;
@@ -25,7 +25,7 @@ export const weighbridge = definePart({
   id: 'weighbridge',
   name: 'Weighbridge',
   depicts:
-    'A weighbridge for loads, 2 m long and 1 m wide: a steel deck 13 cm high with cross ribs, a ramp at each end and a concrete apron round it. Behind the deck stands a post with a 44 cm dial and its limit marked on the scale and written under it, and the needle swings from zero to the reading the load gives',
+    'A weighbridge for loads, 2 m long and 1 m wide: a steel deck 19 cm high with cross ribs, a ramp at each end and a concrete apron round it. Behind the deck stands a post with a 56 cm dial and its limit marked on the scale and written under it, and the needle swings from zero to the reading the load gives',
   labels: ['weighbridge', 'weighing', 'scale', 'score', 'complexity score', 'limit', 'weight limit', 'threshold', 'load', 'cognitive load', 'reading', 'overweight', 'over the limit'], // prettier-ignore
   category: 'machine',
   stands: 'floor',
@@ -41,8 +41,8 @@ export const weighbridge = definePart({
   hotFill: { needle: 'solid' },
   build(k, _p, o) {
     k.object('body', () => {
-      for (const z of [-HZ - APRON, HZ]) k.box(-HX - RAMP, 0, z, HX + RAMP, 0.1, z + APRON);
-      k.box(-HX, 0.06, -HZ, HX, DY, HZ);
+      for (const z of [-HZ - APRON, HZ]) k.box(-HX - RAMP, 0, z, HX + RAMP, 0.03, z + APRON);
+      k.box(-HX, 0.03, -HZ, HX, DY, HZ);
       for (const s of [-1, 1])
         k.slab(
           [
@@ -55,7 +55,7 @@ export const weighbridge = definePart({
         );
       for (let i = 1; i < 10; i++) k.line([[-HX + i * 0.2, DY + 0.001, -HZ], [-HX + i * 0.2, DY + 0.001, HZ]], 'faint'); // prettier-ignore
       // The dial on its post, behind the deck: the post, the case, the scale with the limit marked longer, the written limit.
-      k.cyl(DX, 0.1, DZ, 0.04, DYC - CASE - 0.1);
+      k.cyl(DX, 0.03, DZ, 0.04, DYC - CASE - 0.03);
       k.at([DX, DYC, DZ - 0.04], 0, () => k.cyl(0, 0, 0, CASE, 0.08), Math.PI / 2);
       k.line(Array.from({ length: 41 }, (_, i) => at(R, i / 40)), 'edge'); // prettier-ignore
       for (let i = 0; i <= 20; i++) k.line([at(R, i / 20), at(i % 5 ? R - 0.03 : R - 0.06, i / 20)], 'faint'); // prettier-ignore
@@ -64,7 +64,7 @@ export const weighbridge = definePart({
     });
     k.moving('needle', DIAL, () => {
       const hot = o.hot === 'needle';
-      k.box(-0.007, -0.05, 0.003, 0.007, R - 0.02, 0.012, hot ? { fill: 'signal', tier: 'hot' } : {});
+      k.box(-0.011, -0.06, 0.003, 0.011, R - 0.02, 0.012, hot ? { fill: 'signal', tier: 'hot' } : {});
     });
   },
 });
