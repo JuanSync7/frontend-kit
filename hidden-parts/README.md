@@ -196,6 +196,7 @@ case in the code), then the id, name and description. A part made for no one sce
 | `semaphore-signal` | Semaphore signal | semaphore, signal arm, stop signal, line clear, proceed, allow or deny, go or stop, railway signal, answer shown, decision shown, all clear | 0.472 × 0.32 × 1.74 | floor | – | – | arm (open) | – |
 | `canary-cage` | Canary cage on a pit-prop set | canary, test, tests that can fail, mutation testing, sentinel, detector, early warning, vacuous test, test theater, proof it fails, mine, pit prop, gallery | 0.36 × 1.4 × 1.76 | floor | – | – | bird (swing) | bird |
 | `tipping-skip` | Side-tipping mine skip on its track | skip, mine wagon, tipper, tip out, dump, payload, the change, diff, planted fault, mutation, spoil, mine, quarry, narrow gauge, track | 0.9 × 1.6 × 0.68 | floor | – | – | tub (swing) | – |
+| `weighbridge` | Weighbridge | weighbridge, weighing, scale, score, complexity score, limit, weight limit, threshold, load, cognitive load, reading, overweight, over the limit | 2.34 × 1.4 × 1.4 | floor | – | top deck | needle (swing) | needle |
 | `stamp-press` | Bench stamp press | stamp, evidence stamp, provenance, verdict stamp, seal, sign-off, certified, real tool, proof, approval | 0.36 × 0.4 × 0.77 | any | – | – | ram (press); seal (print) | seal |
 | `diagram-board` | Diagram layout board | diagram, architecture diagram, layout board, flowchart, system map, boxes and lines, clearance, named error, layout check, diagram as code | 0.4 × 1 × 1.5 | floor | – | – | gauge (press); links (connect) | gauge |
 | `citation-board` | Diff board with a citation cursor | citation, diff, hunk, line number, file and line, cited line, line range, review comment, pull request, changed lines | 0.4 × 0.8 × 1.13 | floor | – | – | cursor (slide) | cursor |
@@ -204,7 +205,7 @@ case in the code), then the id, name and description. A part made for no one sce
 | `chained-log` | Chained log | chain, hash chain, audit log, tamper-evident, audit trail, chained log, immutable log, blockchain, record, verify, fingerprint | 1.6 × 0.36 × 0.59 | any | – | – | entry (stack); links (connect); seal (stack) | seal |
 | `nail-fixture` | Clamshell nail-bed fixture | mutation, mutation gate, planted bug, fault injection, bed of nails, assertion, test fixture, harness, catch, coverage | 0.521 × 0.6 × 0.225 | top | – | – | lid (open); fault (lift) | fault |
 | `pallet` | Pallet | pallet, shipping, delivery, logistics, release, batch, staging | 1 × 0.9 × 0.13 | floor | – | top top | – | – |
-| `crate` | Shipping crate | crate, package, shipment, release, deliverable, product, ship, deploy, artifact | 0.91 × 0.84 × 0.71 | any | – | – | – | – |
+| `crate` | Shipping crate | crate, package, shipment, release, deliverable, product, ship, deploy, artifact, block, code block, unit | 0.91 × 0.84 × 0.71 | any | – | – | carried whole (travel) | – |
 <!-- catalogue:end -->
 
 Pieces drawn inside parts, not placed on their own: `legs`, `padlock`, `drawerFront`, `slatsX`.

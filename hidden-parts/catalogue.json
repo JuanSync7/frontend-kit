@@ -3908,6 +3908,84 @@
       "from": "2026-12-17-mutaprobe"
     },
     {
+      "id": "weighbridge",
+      "name": "Weighbridge",
+      "depicts": "A weighbridge for loads, 2 m long and 1 m wide: a steel deck 13 cm high with cross ribs, a ramp at each end and a concrete apron round it. Behind the deck stands a post with a 44 cm dial and its limit marked on the scale and written under it, and the needle swings from zero to the reading the load gives",
+      "labels": [
+        "weighbridge",
+        "weighing",
+        "scale",
+        "score",
+        "complexity score",
+        "limit",
+        "weight limit",
+        "threshold",
+        "load",
+        "cognitive load",
+        "reading",
+        "overweight",
+        "over the limit"
+      ],
+      "category": "machine",
+      "size": [
+        2.34,
+        1.4,
+        1.4
+      ],
+      "box": [
+        -1.17,
+        0,
+        -0.7,
+        1.17,
+        1.4,
+        0.7
+      ],
+      "foot": [
+        -1.17,
+        -0.7,
+        1.17,
+        0.7
+      ],
+      "stands": "floor",
+      "front": "z",
+      "params": {},
+      "anchors": {},
+      "tops": {
+        "deck": {
+          "y": 0.13,
+          "area": [
+            -0.95,
+            -0.45,
+            0.95,
+            0.45
+          ]
+        }
+      },
+      "bays": {},
+      "movers": [
+        {
+          "name": "needle",
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnZ",
+              "range": [
+                -1.05,
+                1.05
+              ],
+              "by": "its pivot under the scale"
+            }
+          ],
+          "means": "turnZ 0 is mid-scale; a reading v is (60 − 120 v)° in radians, 1.05 at zero and the limit at 0.52"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "needle"
+      ],
+      "from": "2026-12-18-hairball"
+    },
+    {
       "id": "stamp-press",
       "name": "Bench stamp press",
       "depicts": "A bench press for an evidence stamp, 36 by 40 by 77 cm: a base with a 30 by 24 cm result card on it, a column with an arm, a lever with a ball, and a ram carrying a 20 cm stamp head that comes down onto the card and leaves its seal",
@@ -4551,7 +4629,10 @@
         "product",
         "ship",
         "deploy",
-        "artifact"
+        "artifact",
+        "block",
+        "code block",
+        "unit"
       ],
       "category": "freight",
       "size": [
@@ -4580,7 +4661,18 @@
       "tops": {},
       "bays": {},
       "movers": [],
-      "carried": [],
+      "carried": [
+        {
+          "action": "travel",
+          "channel": "moveX",
+          "by": "the top it stands on"
+        },
+        {
+          "action": "travel",
+          "channel": "moveZ",
+          "by": "the top it stands on"
+        }
+      ],
       "hot": [],
       "from": "measurement"
     }
