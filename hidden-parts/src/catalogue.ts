@@ -29,6 +29,7 @@ import { drawerStore, filingCabinet, lockedCabinet, policyCabinet } from './part
 import { officeChair, table, trolley, workbench } from './parts/furniture.ts';
 import { workstationTower } from './parts/tower.ts';
 import { weighbridge } from './parts/weighing.ts';
+import { baler } from './parts/baling.ts';
 import { gameConsole } from './parts/games.ts';
 import { tarePot } from './parts/kitchen.ts';
 import { speedHump } from './parts/roads.ts';
@@ -118,6 +119,7 @@ export const PARTS: readonly Part[] = [
   andonStation,
   toolChest,
   cardReader,
+  baler,
 ];
 
 export const partOf = (id: string): Part | undefined => PARTS.find((p) => p.id === id);

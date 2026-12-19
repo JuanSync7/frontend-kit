@@ -5416,6 +5416,89 @@
         "card"
       ],
       "from": "2026-12-17-agents-you-can-repeat"
+    },
+    {
+      "id": "baler",
+      "name": "Vertical baler",
+      "depicts": "A vertical baler for loose stock, 80 by 72 cm and 1.62 m high: four posts and a base round a baling chamber, a head with a hydraulic cylinder on top, a bale of stock strapped in the chamber, and a platen on a rod that comes down on the bale and presses it, with a small tag on the platen",
+      "labels": [
+        "baler",
+        "compress",
+        "compression",
+        "codec",
+        "pack",
+        "packed",
+        "lossless",
+        "squeeze",
+        "compactor",
+        "shrink",
+        "smaller",
+        "weights",
+        "press the load"
+      ],
+      "category": "machine",
+      "size": [
+        0.8,
+        0.72,
+        1.72
+      ],
+      "box": [
+        -0.4,
+        0,
+        -0.36,
+        0.4,
+        1.72,
+        0.36
+      ],
+      "foot": [
+        -0.4,
+        -0.36,
+        0.4,
+        0.36
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "platen",
+          "does": [
+            {
+              "action": "press",
+              "channel": "moveY",
+              "range": [
+                -0.2,
+                0
+              ],
+              "by": "its rod down the chamber"
+            }
+          ],
+          "means": "the platen on its rod: moveY 0 raised, −0.2 pressed down on the bale"
+        },
+        {
+          "name": "tag",
+          "does": [
+            {
+              "action": "press",
+              "channel": "moveY",
+              "range": [
+                -0.2,
+                0
+              ],
+              "by": "the platen it is fixed to"
+            }
+          ],
+          "means": "the tag on the platen front: it comes down with the platen, the same moveY"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "tag"
+      ],
+      "from": "2026-12-19-amafloat"
     }
   ]
 }

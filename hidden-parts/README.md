@@ -216,6 +216,7 @@ case in the code), then the id, name and description. A part made for no one sce
 | `andon-station` | Andon cord station | andon, andon cord, pull cord, stop the line, call for help, raise a flag, escalate, human in the loop, sign-off, jidoka, stack light, production line | 0.32 × 0.885 × 1.89 | floor | – | – | lever (swing); handle (swing) | handle |
 | `tool-chest` | Rolling tool chest | toolbox, tool chest, tools, allowed tools, tool list, permissions, capabilities, workshop, kit, what it may use, tool access, spanner | 0.485 × 0.87 × 1.01 | floor | – | – | drawer (slide); spanner (slide) | spanner |
 | `card-reader` | Punched-card reader with its deck | deck, rule deck, punched cards, card reader, rules, rule check, DRC, batch job, program, foundry rules, fixed procedure, repeatable | 0.4 × 0.6 × 0.34 | top | – | – | card (slide) | card |
+| `baler` | Vertical baler | baler, compress, compression, codec, pack, packed, lossless, squeeze, compactor, shrink, smaller, weights, press the load | 0.8 × 0.72 × 1.72 | floor | – | – | platen (press); tag (press) | tag |
 <!-- catalogue:end -->
 
 Pieces drawn inside parts, not placed on their own: `legs`, `padlock`, `drawerFront`, `slatsX`.
