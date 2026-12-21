@@ -5499,6 +5499,362 @@
         "tag"
       ],
       "from": "2026-12-19-amafloat"
+    },
+    {
+      "id": "prep-board",
+      "name": "Mise en place: board, knife and prep bowls",
+      "depicts": "A cook’s mise en place, 39 by 65 cm: a 50 by 22 cm chopping board with a chef’s knife on it, and behind it a row of four 15 cm prep bowls, each holding an ingredient already cut and measured. The front bowl lifts, to go into the pan once it is hot",
+      "labels": [
+        "mise en place",
+        "prep",
+        "prep bowls",
+        "chopping board",
+        "kitchen",
+        "cook",
+        "ingredients",
+        "laid out",
+        "prepared",
+        "ready before the heat",
+        "plan before you build",
+        "everything in its place"
+      ],
+      "category": "item",
+      "size": [
+        0.39,
+        0.645,
+        0.065
+      ],
+      "box": [
+        -0.195,
+        0,
+        -0.322,
+        0.195,
+        0.065,
+        0.323
+      ],
+      "foot": [
+        -0.195,
+        -0.322,
+        0.195,
+        0.323
+      ],
+      "stands": "top",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "bowl",
+          "does": [
+            {
+              "action": "lift",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.3
+              ],
+              "by": "the board it stands by"
+            }
+          ],
+          "means": "the front prep bowl: moveY 0 set down in its row, up to 0.3 lifted to tip into the pan"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "bowl"
+      ],
+      "from": "2026-12-21-decide-slowly-move-fast"
+    },
+    {
+      "id": "copy-stand",
+      "name": "Copy stand with a camera",
+      "depicts": "A photographer’s copy stand, 48 by 60 cm and 90 cm high: a baseboard, a column at its back with a camera on a sliding carriage looking straight down, two lamps on rods either side, and a drawing laid flat under the lens. Every drawing is photographed the same way, from the same height, under the same light",
+      "labels": [
+        "camera",
+        "copy stand",
+        "photograph",
+        "take a picture",
+        "screenshot",
+        "snapshot",
+        "visual check",
+        "audit",
+        "figure audit",
+        "browser test",
+        "capture",
+        "flash"
+      ],
+      "category": "machine",
+      "size": [
+        0.48,
+        0.6,
+        0.9
+      ],
+      "box": [
+        -0.24,
+        0,
+        -0.3,
+        0.24,
+        0.9,
+        0.3
+      ],
+      "foot": [
+        -0.24,
+        -0.3,
+        0.24,
+        0.3
+      ],
+      "stands": "top",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "camera",
+          "does": [
+            {
+              "action": "lift",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.15
+              ],
+              "by": "its carriage on the column"
+            }
+          ],
+          "means": "the camera on its carriage: moveY 0 at shooting height, up to 0.15 raised"
+        },
+        {
+          "name": "sheet",
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveZ",
+              "range": [
+                0,
+                0.1
+              ],
+              "by": "the baseboard it lies on"
+            }
+          ],
+          "means": "the drawing under the lens: moveZ 0 squared up, 0.1 slid aside for the next"
+        },
+        {
+          "name": "flash",
+          "does": [
+            {
+              "action": "blink",
+              "channel": "reveal",
+              "range": [
+                0,
+                1
+              ],
+              "by": "the lamps’ bulbs"
+            }
+          ],
+          "means": "the lamps’ flash, light falling on the drawing: 0 dark, 1 lit"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "sheet"
+      ],
+      "from": "2026-12-21-how-i-draw-figures"
+    },
+    {
+      "id": "upright-piano",
+      "name": "Upright piano",
+      "depicts": "An upright piano, 1.48 m wide, 60 cm deep and 1.2 m high: the case with its top lid, the music desk and fallboard over a keyboard of 52 white and 36 black keys, and two cheeks either side of the keys. A key gives the same note every time it is pressed, which is what lets a player improvise on it; three keys are held down as a chord",
+      "labels": [
+        "piano",
+        "upright piano",
+        "instrument",
+        "keyboard",
+        "chord",
+        "play",
+        "improvise",
+        "the same note every time",
+        "deterministic",
+        "the tool underneath",
+        "software that stays",
+        "music"
+      ],
+      "category": "machine",
+      "size": [
+        0.6,
+        1.48,
+        1.2
+      ],
+      "box": [
+        -0.3,
+        0,
+        -0.74,
+        0.3,
+        1.2,
+        0.74
+      ],
+      "foot": [
+        -0.3,
+        -0.74,
+        0.3,
+        0.74
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "lid",
+          "does": [
+            {
+              "action": "open",
+              "channel": "turnZ",
+              "range": [
+                0,
+                1.1
+              ],
+              "by": "its hinge along the case’s back"
+            }
+          ],
+          "means": "the top lid: turnZ 0 shut on the case, 1.1 propped open"
+        },
+        {
+          "name": "chord",
+          "does": [
+            {
+              "action": "press",
+              "channel": "moveY",
+              "range": [
+                -0.012,
+                0
+              ],
+              "by": "the keys’ balance rail"
+            }
+          ],
+          "means": "the chord, three white keys: moveY 0 at rest, −0.012 held down"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "chord"
+      ],
+      "from": "2026-12-21-the-software-stays"
+    },
+    {
+      "id": "typewriter",
+      "name": "Manual typewriter",
+      "depicts": "A manual typewriter, 32 by 40 cm and 46 cm high with its sheet in: a body with four rows of round keys and a space bar on a stepped deck, and on its back the carriage, a rubber platen on rails with a sheet of paper rolled in. Each key strikes one letter and steps the carriage one place along, so a page is written one character at a time",
+      "labels": [
+        "typewriter",
+        "type",
+        "typing",
+        "one at a time",
+        "one token per step",
+        "decode",
+        "output",
+        "generate",
+        "write out",
+        "carriage",
+        "keystroke",
+        "letter by letter"
+      ],
+      "category": "machine",
+      "size": [
+        0.32,
+        0.47,
+        0.46
+      ],
+      "box": [
+        -0.16,
+        0,
+        -0.235,
+        0.16,
+        0.46,
+        0.235
+      ],
+      "foot": [
+        -0.16,
+        -0.2,
+        0.16,
+        0.2
+      ],
+      "stands": "top",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "carriage",
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveZ",
+              "range": [
+                -0.14,
+                0
+              ],
+              "by": "its rails on the back of the body"
+            }
+          ],
+          "means": "the carriage and platen: moveZ 0 at the line’s start, −0.14 at its end"
+        },
+        {
+          "name": "sheet",
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveZ",
+              "range": [
+                -0.14,
+                0
+              ],
+              "by": "its rails on the back of the body",
+              "with": "carriage",
+              "times": 1
+            }
+          ],
+          "means": "the sheet rolled into the platen, riding the carriage"
+        },
+        {
+          "name": "text",
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveZ",
+              "range": [
+                -0.14,
+                0
+              ],
+              "by": "its rails on the back of the body",
+              "with": "carriage",
+              "times": 1
+            },
+            {
+              "action": "type",
+              "channel": "reveal",
+              "range": [
+                0,
+                1
+              ],
+              "by": "the sheet in the platen"
+            }
+          ],
+          "means": "the lines typed on the sheet: 0 blank, 1 six lines written"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "sheet"
+      ],
+      "from": "2026-12-21-inference-end-to-end"
     }
   ]
 }

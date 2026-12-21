@@ -217,6 +217,10 @@ case in the code), then the id, name and description. A part made for no one sce
 | `tool-chest` | Rolling tool chest | toolbox, tool chest, tools, allowed tools, tool list, permissions, capabilities, workshop, kit, what it may use, tool access, spanner | 0.485 × 0.87 × 1.01 | floor | – | – | drawer (slide); spanner (slide) | spanner |
 | `card-reader` | Punched-card reader with its deck | deck, rule deck, punched cards, card reader, rules, rule check, DRC, batch job, program, foundry rules, fixed procedure, repeatable | 0.4 × 0.6 × 0.34 | top | – | – | card (slide) | card |
 | `baler` | Vertical baler | baler, compress, compression, codec, pack, packed, lossless, squeeze, compactor, shrink, smaller, weights, press the load | 0.8 × 0.72 × 1.72 | floor | – | – | platen (press); tag (press) | tag |
+| `prep-board` | Mise en place: board, knife and prep bowls | mise en place, prep, prep bowls, chopping board, kitchen, cook, ingredients, laid out, prepared, ready before the heat, plan before you build, everything in its place | 0.39 × 0.645 × 0.065 | top | – | – | bowl (lift) | bowl |
+| `copy-stand` | Copy stand with a camera | camera, copy stand, photograph, take a picture, screenshot, snapshot, visual check, audit, figure audit, browser test, capture, flash | 0.48 × 0.6 × 0.9 | top | – | – | camera (lift); sheet (slide); flash (blink) | sheet |
+| `upright-piano` | Upright piano | piano, upright piano, instrument, keyboard, chord, play, improvise, the same note every time, deterministic, the tool underneath, software that stays, music | 0.6 × 1.48 × 1.2 | floor | – | – | lid (open); chord (press) | chord |
+| `typewriter` | Manual typewriter | typewriter, type, typing, one at a time, one token per step, decode, output, generate, write out, carriage, keystroke, letter by letter | 0.32 × 0.47 × 0.46 | top | – | – | carriage (slide); sheet (slide); text (slide, type) | sheet |
 <!-- catalogue:end -->
 
 Pieces drawn inside parts, not placed on their own: `legs`, `padlock`, `drawerFront`, `slatsX`.
