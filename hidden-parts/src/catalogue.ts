@@ -28,8 +28,13 @@ import { budgetColumn, ledgerBook, lectern, pigeonholeSorter } from './parts/rec
 import { drawerStore, filingCabinet, lockedCabinet, policyCabinet } from './parts/storage.ts';
 import { officeChair, table, trolley, workbench } from './parts/furniture.ts';
 import { workstationTower } from './parts/tower.ts';
+import { weighbridge } from './parts/weighing.ts';
+import { baler } from './parts/baling.ts';
 import { gameConsole } from './parts/games.ts';
-import { tarePot } from './parts/kitchen.ts';
+import { prepBoard, tarePot } from './parts/kitchen.ts';
+import { copyStand } from './parts/photography.ts';
+import { uprightPiano } from './parts/piano.ts';
+import { typewriter } from './parts/typing.ts';
 import { speedHump } from './parts/roads.ts';
 import { musicStand } from './parts/music.ts';
 import { paperStack } from './parts/paper.ts';
@@ -97,6 +102,7 @@ export const PARTS: readonly Part[] = [
   semaphoreSignal,
   canaryCage,
   tippingSkip,
+  weighbridge,
   stampPress,
   diagramBoard,
   citationBoard,
@@ -116,6 +122,11 @@ export const PARTS: readonly Part[] = [
   andonStation,
   toolChest,
   cardReader,
+  baler,
+  prepBoard,
+  copyStand,
+  uprightPiano,
+  typewriter,
 ];
 
 export const partOf = (id: string): Part | undefined => PARTS.find((p) => p.id === id);
