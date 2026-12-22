@@ -8,7 +8,8 @@ import { PARTS } from '../src/catalogue.ts';
 import { checkSpec } from '../src/coherence.ts';
 import { compositionIssues } from '../src/composition.ts';
 import { act, rides } from '../src/actions.ts';
-import { loopIssues } from '../src/actioncheck.ts';
+import { loopIssues, returnIssues } from '../src/actioncheck.ts';
+import { thenBack, thereAndBack } from '../src/motion.ts';
 import { definePart } from '../src/part.ts';
 import { checkVariety, leadShares, originIssues, reuseOf } from '../src/variety.ts';
 import { search } from '../src/catalogue.ts';
@@ -422,6 +423,21 @@ try {
   expect('a reel that turns steadily for half the cycle (loop)', 'loop', loop([[0, 0], [3, Math.PI * 2]], 'steady')); // prettier-ignore
   clean('a reel that turns once, steadily (loop)', loop([[0, 0], [6, Math.PI * 2]], 'steady'));
   clean('a wheel that clicks a whole period on and rests (loop)', loop([[1.4, 0], [2.4, Math.PI * 2]]));
+  // The way back (the owner, 22 December 2026: "Use real actions"): from returnFrom a track is not its first
+  // half played backwards, nothing travels or runs a belt, and a drawn thing is cleared at once, not un-drawn.
+  const back = (day, action, keys) => {
+    const out = [];
+    const does = { action, channel: action === 'press' ? 'moveY' : action === 'travel' ? 'moveX' : 'reveal', range: action === 'press' ? [-0.2, 0] : action === 'travel' ? undefined : [0, 1], by: 'its mechanism' }; // prettier-ignore
+    const tr = { mover: 'm', action, keys };
+    returnIssues({ day, motion: { cycle: 6, tracks: [tr] } }, new Map([[tr, does]]), (c, m) => void out.push(`[${c}] ${m}`)); // prettier-ignore
+    return out;
+  };
+  expect('a press whose way back mirrors its way down (return)', 'return', back('2026-12-22', 'press', thereAndBack([[0.3, 0], [0.8, -0.18]], 6))); // prettier-ignore
+  expect('a parcel carried along its lane and back (return)', 'return', back('2026-12-22', 'travel', [[0.3, 0], [2, 0.5], [4, 0.5], [5, 0]])); // prettier-ignore
+  expect('typed text un-typed over two seconds (return)', 'return', back('2026-12-22', 'type', [[0.2, 0], [2, 1], [3, 1], [5, 0]])); // prettier-ignore
+  clean('a press that comes down, holds and lifts by its own action (return)', back('2026-12-22', 'press', thenBack([[0.3, 0], [0.8, -0.18]], 3, 0.6))); // prettier-ignore
+  clean('a screen that clears in 0.4 s (return)', back('2026-12-22', 'type', thenBack([[0.2, 0], [2, 1]], 5, 0.4))); // prettier-ignore
+  clean('a mirrored press drawn before returnFrom (return)', back('2026-12-17', 'press', thereAndBack([[0.3, 0], [0.8, -0.18]], 6))); // prettier-ignore
   const week = Array.from({ length: 7 }, (_, i) => day({ parts: [garmr.parts[0]], motion: { ...garmr.motion, lead: 'open' } }, `2026-12-1${i}`)); // prettier-ignore
   clean('a look-alike eight days back (variety)', checkVariety(day({}, '2026-12-17'), [day({}, '2026-12-01'), ...week])); // prettier-ignore
   // Search: stems, synonyms and the words the round-1 eval found nothing for.
@@ -441,7 +457,7 @@ try {
       failed++;
       console.log(`  MISSED search '${w}': expected ${id}`);
     }
-  total = partCases.length + specCases.length + 5 + 2 + 4 + 4 + words.length + 1 + 3 + compositions.length + r2.length;
+  total = partCases.length + specCases.length + 5 + 2 + 4 + 4 + 6 + words.length + 1 + 3 + compositions.length + r2.length;
 } catch (e) {
   console.error(`hidden-parts selftest: could not build the fixtures: ${e instanceof Error ? e.stack : e}`);
   console.log('hidden-parts selftest: exit 2 CANNOT: the fixtures could not be built');
