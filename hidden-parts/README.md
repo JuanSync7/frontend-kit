@@ -221,6 +221,7 @@ case in the code), then the id, name and description. A part made for no one sce
 | `copy-stand` | Copy stand with a camera | camera, copy stand, photograph, take a picture, screenshot, snapshot, visual check, audit, figure audit, browser test, capture, flash | 0.48 × 0.6 × 0.9 | top | – | – | camera (lift); sheet (slide); flash (blink) | sheet |
 | `upright-piano` | Upright piano | piano, upright piano, instrument, keyboard, chord, play, improvise, the same note every time, deterministic, the tool underneath, software that stays, music | 0.6 × 1.48 × 1.2 | floor | – | – | lid (open); chord (press) | chord |
 | `typewriter` | Manual typewriter | typewriter, type, typing, one at a time, one token per step, decode, output, generate, write out, carriage, keystroke, letter by letter | 0.32 × 0.47 × 0.46 | top | – | – | carriage (slide); sheet (slide); text (slide, type) | sheet |
+| `cord-switchboard` | Cord switchboard | switchboard, telephone exchange, outside call, api call, connection, operator, middleman, routing calls, phone line, patch board | 1.2 × 0.56 × 1.58 | floor | – | – | cord (connect); drops (open) | cord |
 <!-- catalogue:end -->
 
 Pieces drawn inside parts, not placed on their own: `legs`, `padlock`, `drawerFront`, `slatsX`.

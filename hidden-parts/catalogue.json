@@ -5855,6 +5855,86 @@
         "sheet"
       ],
       "from": "2026-12-21-inference-end-to-end"
+    },
+    {
+      "id": "cord-switchboard",
+      "name": "Cord switchboard",
+      "depicts": "A hand-worked telephone exchange, 1.2 m wide and 1.58 m high: two side cheeks, a key shelf with a row of plugs and keys, an upright face with two rows of jacks and a row of lamps, a row of four drop shutters that fall open when a line wants an answer, and a cord plugged from the shelf up to a jack",
+      "labels": [
+        "switchboard",
+        "telephone exchange",
+        "outside call",
+        "api call",
+        "connection",
+        "operator",
+        "middleman",
+        "routing calls",
+        "phone line",
+        "patch board"
+      ],
+      "category": "machine",
+      "size": [
+        1.2,
+        0.56,
+        1.58
+      ],
+      "box": [
+        -0.6,
+        0,
+        -0.28,
+        0.6,
+        1.58,
+        0.28
+      ],
+      "foot": [
+        -0.6,
+        -0.28,
+        0.6,
+        0.28
+      ],
+      "stands": "floor",
+      "front": "z",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "cord",
+          "does": [
+            {
+              "action": "connect",
+              "channel": "reveal",
+              "range": [
+                0,
+                1
+              ],
+              "by": "its plug on the shelf and a jack on the face"
+            }
+          ],
+          "means": "the answering cord, drawn from the key shelf up to a jack as the line is connected"
+        },
+        {
+          "name": "drops",
+          "does": [
+            {
+              "action": "open",
+              "channel": "turnX",
+              "range": [
+                0,
+                1.5
+              ],
+              "by": "a hinge along its lower edge"
+            }
+          ],
+          "means": "the four drop shutters on one hinge line: turnX 0 is shut flat on the face, 1.5 has fallen open toward +z"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "cord"
+      ],
+      "from": "2026-12-23-makegood"
     }
   ]
 }
