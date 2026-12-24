@@ -5935,6 +5935,88 @@
         "cord"
       ],
       "from": "2026-12-23-makegood"
+    },
+    {
+      "id": "high-jump",
+      "name": "High jump with its bar and mat",
+      "depicts": "A practice high jump as on a school athletics field: two 1.7 m graduated uprights on weighted bases, a 1.97 m crossbar resting on a slider on each with a height card hung from its middle, a peg on each upright at the set height, and a 1.64 m landing mat 46 cm deep behind the bar",
+      "labels": [
+        "test",
+        "high jump",
+        "bar",
+        "crossbar",
+        "pass mark",
+        "standard",
+        "clear the bar",
+        "lowered bar",
+        "acceptance",
+        "height"
+      ],
+      "category": "machine",
+      "size": [
+        2.13,
+        1.3,
+        1.73
+      ],
+      "box": [
+        -1.065,
+        0,
+        -0.65,
+        1.065,
+        1.73,
+        0.65
+      ],
+      "foot": [
+        -1.065,
+        -0.65,
+        1.065,
+        0.65
+      ],
+      "stands": "floor",
+      "front": "z",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "bar",
+          "does": [
+            {
+              "action": "lift",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.45
+              ],
+              "by": "the sliders that carry it up the two uprights"
+            }
+          ],
+          "means": "the crossbar on its two sliders: moveY 0 let down, up to 0.45 back at the set height"
+        },
+        {
+          "name": "tag",
+          "does": [
+            {
+              "action": "lift",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.45
+              ],
+              "by": "the crossbar it hangs from",
+              "with": "bar",
+              "times": 1
+            }
+          ],
+          "means": "the height card hung from the bar: goes up with it (the same moveY)"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "tag"
+      ],
+      "from": "2026-12-24-redhand"
     }
   ]
 }
