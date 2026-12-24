@@ -17,6 +17,8 @@ on:
           - bricks
           - design-tokens
           - hidden-parts
+          - scene-grammar
+          - pen-ink
 jobs:
   publish:
     runs-on: ubuntu-latest

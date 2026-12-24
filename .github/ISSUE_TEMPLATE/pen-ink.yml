@@ -1,0 +1,20 @@
+name: Pen ink
+description: A problem or a request for @juansync7/pen-ink
+labels: ["pen-ink"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, or what you need
+      description: For a part that draws wrong or a shadow that lands wrong, attach a screenshot and the spec.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Package version
+      placeholder: "1.0.0"
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to see it
