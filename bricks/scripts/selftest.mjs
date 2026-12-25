@@ -30,9 +30,24 @@ const say = (ok, what) => {
 };
 const rig = build(RIG);
 const r = inspect(rig);
-say(!r.clipping.length && !r.floating.length && !r.offGrid.length, 'the joint rig passes as built');
-if (r.clipping.length || r.floating.length || r.offGrid.length) console.log(JSON.stringify(r, null, 1));
+say(
+  !r.clipping.length && !r.floating.length && !r.offGrid.length && !r.dangling.length,
+  'the joint rig passes as built',
+);
+if (r.clipping.length || r.floating.length || r.offGrid.length || r.dangling.length)
+  console.log(JSON.stringify(r, null, 1));
 const strays = rig.map(partKey).filter((k) => !CATALOGUE_KEYS.has(k));
 say(!strays.length, `every rig piece is a catalogue shape${strays.length ? ` (not: ${strays.join(', ')})` : ''}`);
 for (const f of FIXTURES) say(inspect(build(f.shapes))[f.expect].length > 0, `${f.expect} catches ${f.name}`);
+
+// Causal build-sequence selftests: an upper piece ordered before its support, and a sub-assembly docked before its hinge.
+const tower = build([
+  { ...brick(0, 0, 0), root: true },
+  brick(0, 3, 0),
+  brick(0, 6, 0),
+]);
+const earlyTop = tower.map((p, i) => (i === 2 ? { ...p, order: 0.01 } : p));
+say(inspect(earlyTop).dangling.length > 0, 'dangling catches a brick ordered before its lower support');
+const earlyFlap = rig.map((p) => (p.sub === 'flap' ? { ...p, order: 0.005, dock: [0.008, 0.01] } : p));
+say(inspect(earlyFlap).dangling.length > 0, 'dangling catches a sub-assembly docked before its parent hinge');
 process.exit(failed ? 1 : 0);

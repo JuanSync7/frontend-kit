@@ -26,8 +26,8 @@ const model: Shape[] = [
   { kind: 'part', part: 'hinge', x: 4, y: 2, z: 0, w: 6, d: 1, h: 1, tone: 'grey' },
 ];
 
-const pieces = build(model);        // every shape swapped into catalogue pieces
-const report = inspect(pieces);     // { clipping, floating, offGrid }, each a list of faults
+const pieces = build(model);        // every shape swapped into catalogue pieces in causal build order
+const report = inspect(pieces);     // { clipping, floating, offGrid, dangling }, each a list of faults
 ```
 
 A block is laid in a bond, course over course, so each bridges the seams of the one below. A
@@ -45,8 +45,8 @@ with two, two wheels and a Technic axle.
 
 | Function | What it does |
 |---|---|
-| `build(shapes)` | The pieces a model is made of, sub-assemblies posed in place. |
-| `inspect(pieces)` | Clipping (pieces sharing a cell, or overlapping across sub-assemblies), floating (pieces not joined to the root by studs, side studs, a hinge or an axle) and off-grid pieces. |
+| `build(shapes)` | The pieces a model is made of, ordered causally with sub-assemblies staged and posed (`dock`) in place. |
+| `inspect(pieces)` | Clipping (pieces sharing a cell, or overlapping across sub-assemblies), floating (pieces not joined to the root by studs, side studs, a hinge or an axle), off-grid pieces, and dangling arrivals (pieces or sub-assemblies scheduled before the joint holding them). |
 | `mustHold(pieces, name)` | Throws when `inspect` finds anything, for a figure to call at build. |
 | `body(piece)` | The piece's geometry for three.js, in its own frame. |
 | `partKey(piece)` | The shape's name in the part map: kind, size, height, and a wedge's hand, a bracket's flange or a hinge's fingers. |
