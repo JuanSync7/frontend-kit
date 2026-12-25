@@ -73,8 +73,12 @@ lid opens, a reel spins, a needle swings, a screen types, and a cabinet does not
 
 A loop has no seam: the frame at the cycle's end sits beside the frame at its start. Nothing is popped in or
 out (there is no `shown` window), so every track closes. A returning track's last key has its first key's
-value; `thereAndBack(keys, cycle)` writes that for you, telling the story in the cycle's first half and
-rewinding it in the second. A spin ends a whole number of periods on, eased (a ratchet clicks a tooth and
+value. From `returnFrom` (22 December 2026) a thing comes back by its own action in its own time, not as its
+story played backwards: `thenBack(keys, at, over)` holds the story's last value until `at`, then brings it back
+over `over` seconds (the press lifts, the drawer shuts, the screen clears). Nothing travels on a lane or runs a
+belt, which could only come back by reversing, and a drawn thing is cleared within `clearMax` s. Scenes drawn
+before that day used `thereAndBack(keys, cycle)`, which tells the story in the cycle's first half and rewinds
+it in the second. A spin ends a whole number of periods on, eased (a ratchet clicks a tooth and
 rests) or `ease: 'steady'` (a reel turns at one rate, keys at 0 and at the cycle). A mover that rides another
 (`rides`: a label on its card, a tape on its reel) has that mover's keys. `motion.lead` names the action the
 scene is about.
@@ -94,7 +98,8 @@ figure audit freezes, and an estimate of how much of the card changes, which mus
 `auditMotion` by `motionMargin`), `action` (a mover does only an action its part declares, within its declared
 range; a travelling part stands on a top and stays on it, so nothing slides across the bare floor; a rider
 keeps its host's keys), `loop` (every track closes as its action closes, and its rate over the last
-`loopEps` s of the cycle meets its rate over the first within `loopRate`), `lead` (`motion.lead` is an action
+`loopEps` s of the cycle meets its rate over the first within `loopRate`), `return` (from `returnFrom`: no track
+is its first half mirrored, nothing travels or runs, and a drawn thing is cleared within `clearMax` s), `lead` (`motion.lead` is an action
 a track does, and not every track is a slide or a travel), `hot` (one piece, the one the motion moves, nothing else in the signal),
 `signature` (from `varietyFrom` on: the part that shows the source's own distinctive thing, named with the
 noun the source uses and the part's labels hold) and `reuse` (a scene reuses at least two parts first drawn

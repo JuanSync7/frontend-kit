@@ -1,0 +1,952 @@
+{
+  "schema": "pen-ink-catalogue/1",
+  "parts": [
+    {
+      "id": "box",
+      "name": "Box",
+      "depicts": "A plain closed box: a crate, a parcel, a plinth",
+      "labels": [
+        "box",
+        "crate",
+        "parcel",
+        "block",
+        "plinth",
+        "case"
+      ],
+      "category": "block",
+      "stands": "floor",
+      "joins": [
+        {
+          "rel": "stands on",
+          "to": [
+            "ground",
+            "top"
+          ]
+        },
+        {
+          "rel": "rests on",
+          "to": [
+            "ground",
+            "top"
+          ]
+        }
+      ],
+      "offers": [
+        "top",
+        "side"
+      ],
+      "details": [],
+      "params": {
+        "w": {
+          "default": 200,
+          "min": 10,
+          "max": 2000,
+          "means": "along x, world units"
+        },
+        "d": {
+          "default": 140,
+          "min": 10,
+          "max": 2000,
+          "means": "along y, world units"
+        },
+        "h": {
+          "default": 120,
+          "min": 5,
+          "max": 2000,
+          "means": "height, world units"
+        }
+      }
+    },
+    {
+      "id": "book",
+      "name": "Closed book",
+      "depicts": "A closed hardback lying flat, its page block set in from the boards",
+      "labels": [
+        "book",
+        "hardback",
+        "volume",
+        "manual",
+        "notebook"
+      ],
+      "category": "block",
+      "stands": "floor",
+      "joins": [
+        {
+          "rel": "stands on",
+          "to": [
+            "ground",
+            "top"
+          ]
+        },
+        {
+          "rel": "rests on",
+          "to": [
+            "ground",
+            "top"
+          ]
+        }
+      ],
+      "offers": [
+        "top",
+        "side"
+      ],
+      "details": [],
+      "params": {
+        "w": {
+          "default": 160,
+          "min": 40,
+          "max": 600,
+          "means": "along x"
+        },
+        "d": {
+          "default": 230,
+          "min": 40,
+          "max": 600,
+          "means": "along y"
+        },
+        "h": {
+          "default": 30,
+          "min": 6,
+          "max": 120,
+          "means": "thickness"
+        }
+      }
+    },
+    {
+      "id": "vase",
+      "name": "Baluster vase",
+      "depicts": "A turned vase with a foot, a full belly, a narrow neck and a flared lip, painted with a key fret, a lotus band, neck flutes and a wave at the foot",
+      "labels": [
+        "vase",
+        "vessel",
+        "urn",
+        "jar",
+        "pot",
+        "pottery",
+        "ceramic"
+      ],
+      "category": "vessel",
+      "stands": "floor",
+      "joins": [
+        {
+          "rel": "stands on",
+          "to": [
+            "ground",
+            "top"
+          ]
+        },
+        {
+          "rel": "rests on",
+          "to": [
+            "ground",
+            "top"
+          ]
+        }
+      ],
+      "offers": [
+        "inside",
+        "rim"
+      ],
+      "details": [
+        "a vase holds water: stems stand in it and go down out of sight, they never start at the lip"
+      ],
+      "params": {
+        "height": {
+          "default": 258,
+          "min": 120,
+          "max": 600,
+          "means": "world units, foot to lip"
+        },
+        "belly": {
+          "default": 74,
+          "min": 50,
+          "max": 95,
+          "means": "widest radius, world units at the default height"
+        },
+        "pattern": {
+          "default": true,
+          "means": "paint the design on it"
+        }
+      }
+    },
+    {
+      "id": "rose",
+      "name": "Rose",
+      "depicts": "An open garden rose: a tight spiral of cupped petals at the heart, opening rings round it, tips turned back",
+      "labels": [
+        "rose",
+        "flower",
+        "bloom",
+        "blossom",
+        "garden"
+      ],
+      "category": "flower",
+      "stands": "free",
+      "joins": [
+        {
+          "rel": "stands in",
+          "to": [
+            "inside"
+          ]
+        },
+        {
+          "rel": "grows from",
+          "to": [
+            "ground"
+          ]
+        }
+      ],
+      "offers": [
+        "stem"
+      ],
+      "details": [],
+      "params": {
+        "head": {
+          "default": [
+            0,
+            0,
+            300
+          ],
+          "means": "where the head sits, from the stem base (world units)"
+        },
+        "facing": {
+          "default": [
+            0.3,
+            0.3,
+            1
+          ],
+          "means": "which way the head faces"
+        },
+        "size": {
+          "default": 1,
+          "min": 0.5,
+          "max": 2,
+          "means": "scale of the head"
+        },
+        "stem": {
+          "default": 2.2,
+          "min": 0.8,
+          "max": 6,
+          "means": "stem radius"
+        },
+        "turn": {
+          "default": 0,
+          "min": 0,
+          "max": 360,
+          "means": "spin of the head about its own axis, degrees"
+        },
+        "rise": {
+          "default": 0,
+          "min": 0,
+          "max": 2000,
+          "means": "how far the stem rises straight before it bends (out of a vase neck); 0 bends from 40% up"
+        },
+        "open": {
+          "default": 0.7,
+          "min": 0.2,
+          "max": 1,
+          "means": "how open the outer ring is"
+        }
+      }
+    },
+    {
+      "id": "tulip",
+      "name": "Tulip",
+      "depicts": "A tulip: six smooth petals in two rings, a deep cup whose tips turn in",
+      "labels": [
+        "tulip",
+        "flower",
+        "bulb",
+        "cup",
+        "spring"
+      ],
+      "category": "flower",
+      "stands": "free",
+      "joins": [
+        {
+          "rel": "stands in",
+          "to": [
+            "inside"
+          ]
+        },
+        {
+          "rel": "grows from",
+          "to": [
+            "ground"
+          ]
+        }
+      ],
+      "offers": [
+        "stem"
+      ],
+      "details": [],
+      "params": {
+        "head": {
+          "default": [
+            0,
+            0,
+            300
+          ],
+          "means": "where the head sits, from the stem base (world units)"
+        },
+        "facing": {
+          "default": [
+            0.3,
+            0.3,
+            1
+          ],
+          "means": "which way the head faces"
+        },
+        "size": {
+          "default": 1,
+          "min": 0.5,
+          "max": 2,
+          "means": "scale of the head"
+        },
+        "stem": {
+          "default": 2.2,
+          "min": 0.8,
+          "max": 6,
+          "means": "stem radius"
+        },
+        "turn": {
+          "default": 0,
+          "min": 0,
+          "max": 360,
+          "means": "spin of the head about its own axis, degrees"
+        },
+        "rise": {
+          "default": 0,
+          "min": 0,
+          "max": 2000,
+          "means": "how far the stem rises straight before it bends (out of a vase neck); 0 bends from 40% up"
+        }
+      }
+    },
+    {
+      "id": "daisy",
+      "name": "Daisy",
+      "depicts": "A daisy: a ring of narrow white rays round a domed, seeded centre",
+      "labels": [
+        "daisy",
+        "marguerite",
+        "chamomile",
+        "flower",
+        "wildflower"
+      ],
+      "category": "flower",
+      "stands": "free",
+      "joins": [
+        {
+          "rel": "stands in",
+          "to": [
+            "inside"
+          ]
+        },
+        {
+          "rel": "grows from",
+          "to": [
+            "ground"
+          ]
+        }
+      ],
+      "offers": [
+        "stem"
+      ],
+      "details": [],
+      "params": {
+        "head": {
+          "default": [
+            0,
+            0,
+            300
+          ],
+          "means": "where the head sits, from the stem base (world units)"
+        },
+        "facing": {
+          "default": [
+            0.3,
+            0.3,
+            1
+          ],
+          "means": "which way the head faces"
+        },
+        "size": {
+          "default": 1,
+          "min": 0.5,
+          "max": 2,
+          "means": "scale of the head"
+        },
+        "stem": {
+          "default": 2.2,
+          "min": 0.8,
+          "max": 6,
+          "means": "stem radius"
+        },
+        "turn": {
+          "default": 0,
+          "min": 0,
+          "max": 360,
+          "means": "spin of the head about its own axis, degrees"
+        },
+        "rise": {
+          "default": 0,
+          "min": 0,
+          "max": 2000,
+          "means": "how far the stem rises straight before it bends (out of a vase neck); 0 bends from 40% up"
+        },
+        "rays": {
+          "default": 21,
+          "min": 12,
+          "max": 34,
+          "means": "how many rays"
+        }
+      }
+    },
+    {
+      "id": "lily",
+      "name": "Lily",
+      "depicts": "A lily: six long pointed petals curling back, spotted near the throat, long stamens and a pistil",
+      "labels": [
+        "lily",
+        "stargazer",
+        "trumpet",
+        "flower",
+        "bloom"
+      ],
+      "category": "flower",
+      "stands": "free",
+      "joins": [
+        {
+          "rel": "stands in",
+          "to": [
+            "inside"
+          ]
+        },
+        {
+          "rel": "grows from",
+          "to": [
+            "ground"
+          ]
+        }
+      ],
+      "offers": [
+        "stem"
+      ],
+      "details": [],
+      "params": {
+        "head": {
+          "default": [
+            0,
+            0,
+            300
+          ],
+          "means": "where the head sits, from the stem base (world units)"
+        },
+        "facing": {
+          "default": [
+            0.3,
+            0.3,
+            1
+          ],
+          "means": "which way the head faces"
+        },
+        "size": {
+          "default": 1,
+          "min": 0.5,
+          "max": 2,
+          "means": "scale of the head"
+        },
+        "stem": {
+          "default": 2.2,
+          "min": 0.8,
+          "max": 6,
+          "means": "stem radius"
+        },
+        "turn": {
+          "default": 0,
+          "min": 0,
+          "max": 360,
+          "means": "spin of the head about its own axis, degrees"
+        },
+        "rise": {
+          "default": 0,
+          "min": 0,
+          "max": 2000,
+          "means": "how far the stem rises straight before it bends (out of a vase neck); 0 bends from 40% up"
+        }
+      }
+    },
+    {
+      "id": "lavender",
+      "name": "Lavender sprig",
+      "depicts": "A lavender sprig: a slim stem ending in a spike of small florets in whorls, smaller toward the tip",
+      "labels": [
+        "lavender",
+        "sprig",
+        "herb",
+        "spike",
+        "flower"
+      ],
+      "category": "flower",
+      "stands": "free",
+      "joins": [
+        {
+          "rel": "stands in",
+          "to": [
+            "inside"
+          ]
+        },
+        {
+          "rel": "grows from",
+          "to": [
+            "ground"
+          ]
+        }
+      ],
+      "offers": [
+        "stem"
+      ],
+      "details": [],
+      "params": {
+        "head": {
+          "default": [
+            0,
+            0,
+            300
+          ],
+          "means": "where the head sits, from the stem base (world units)"
+        },
+        "facing": {
+          "default": [
+            0.3,
+            0.3,
+            1
+          ],
+          "means": "which way the head faces"
+        },
+        "size": {
+          "default": 1,
+          "min": 0.5,
+          "max": 2,
+          "means": "scale of the head"
+        },
+        "stem": {
+          "default": 2.2,
+          "min": 0.8,
+          "max": 6,
+          "means": "stem radius"
+        },
+        "turn": {
+          "default": 0,
+          "min": 0,
+          "max": 360,
+          "means": "spin of the head about its own axis, degrees"
+        },
+        "rise": {
+          "default": 0,
+          "min": 0,
+          "max": 2000,
+          "means": "how far the stem rises straight before it bends (out of a vase neck); 0 bends from 40% up"
+        },
+        "whorls": {
+          "default": 9,
+          "min": 4,
+          "max": 14,
+          "means": "rings of florets up the spike"
+        }
+      }
+    },
+    {
+      "id": "leaf",
+      "name": "Leaf",
+      "depicts": "A lance-shaped leaf with a midrib and slanting veins, folded a little along its middle and drooping to its tip",
+      "labels": [
+        "leaf",
+        "foliage",
+        "greenery",
+        "blade",
+        "frond"
+      ],
+      "category": "leaf",
+      "stands": "free",
+      "joins": [
+        {
+          "rel": "grows from",
+          "to": [
+            "stem",
+            "twig",
+            "branch"
+          ]
+        }
+      ],
+      "offers": [],
+      "details": [
+        "a leaf grows from a stem or a twig, never from the vase or the air: its base touches what it grows from"
+      ],
+      "params": {
+        "length": {
+          "default": 90,
+          "min": 20,
+          "max": 300,
+          "means": "world units"
+        },
+        "width": {
+          "default": 22,
+          "min": 5,
+          "max": 120,
+          "means": "full width at the widest, world units"
+        },
+        "dir": {
+          "default": [
+            1,
+            0,
+            0.6
+          ],
+          "means": "which way it leaves its stem"
+        },
+        "droop": {
+          "default": 0.6,
+          "min": 0,
+          "max": 2,
+          "means": "how far it bends down toward the tip"
+        },
+        "fold": {
+          "default": 0.25,
+          "min": 0,
+          "max": 0.8,
+          "means": "V along the midrib"
+        },
+        "roll": {
+          "default": 0,
+          "min": -90,
+          "max": 90,
+          "means": "turn about its own midrib, degrees"
+        }
+      }
+    },
+    {
+      "id": "oak",
+      "name": "Oak tree",
+      "depicts": "A mature English oak grown in the open: a short massive trunk dividing low into a few huge crooked limbs that spread wide, and a broad rounded crown of foliage masses with sky between them",
+      "labels": [
+        "oak",
+        "tree",
+        "english oak",
+        "quercus",
+        "woodland",
+        "park tree"
+      ],
+      "category": "tree",
+      "stands": "floor",
+      "joins": [
+        {
+          "rel": "grows from",
+          "to": [
+            "ground"
+          ]
+        }
+      ],
+      "offers": [
+        "trunk",
+        "branch"
+      ],
+      "details": [
+        "a short, massive trunk that divides low into a few huge limbs (RBG Victoria: trunk dividing low, branches massive and wide-spreading)",
+        "the limbs are crooked, bending at elbows, and spread wide: the crown is broad and rounded, about as wide as the tree is tall or wider",
+        "the crown is open: large branches show between the foliage masses, and the outline against the sky is jagged, never smooth",
+        "the foliage hangs in masses carried by the boughs: domed and lit on top, dark and flatter underneath, the far masses darker than the near",
+        "grey-brown bark, deeply fissured in long vertical ridges; the trunk flares where it meets the ground",
+        "spring: catkins hang among fresh leaves; the crown is a little thinner than in summer"
+      ],
+      "params": {
+        "height": {
+          "default": 900,
+          "min": 200,
+          "max": 3000,
+          "means": "ground to the crown top, world units (cm)"
+        },
+        "spread": {
+          "default": 1.15,
+          "min": 0.7,
+          "max": 1.8,
+          "means": "crown width as a fraction of the height"
+        },
+        "trunk": {
+          "default": 0,
+          "min": 0,
+          "max": 300,
+          "means": "trunk radius; 0 takes 5.5% of the height"
+        },
+        "limbs": {
+          "default": 5,
+          "min": 3,
+          "max": 7,
+          "means": "massive limbs from where the trunk divides"
+        },
+        "season": {
+          "default": "summer",
+          "means": "spring, summer, autumn or winter"
+        },
+        "seed": {
+          "default": 5,
+          "min": 0,
+          "max": 9999,
+          "means": "which oak: the same seed grows the same tree"
+        }
+      }
+    },
+    {
+      "id": "meadow",
+      "name": "Meadow grass",
+      "depicts": "A round patch of meadow: a green ground hatched lightly, covered in blades of grass of every length, short turf with taller tufts",
+      "labels": [
+        "grass",
+        "meadow",
+        "lawn",
+        "field",
+        "turf",
+        "ground"
+      ],
+      "category": "ground",
+      "stands": "floor",
+      "joins": [
+        {
+          "rel": "grows from",
+          "to": [
+            "ground"
+          ]
+        }
+      ],
+      "offers": [],
+      "details": [
+        "grass is many blades of different lengths, leaning different ways, in tufts: never one even fringe",
+        "blades are darker where they grow thick and in the shade of the tree",
+        "roots and the feet of animals sink into it a little"
+      ],
+      "params": {
+        "radius": {
+          "default": 850,
+          "min": 100,
+          "max": 4000,
+          "means": "world units"
+        },
+        "blades": {
+          "default": 16000,
+          "min": 0,
+          "max": 150000,
+          "means": "how many blades (only where the usual frame sees the ground)"
+        },
+        "clear": {
+          "default": 60,
+          "min": 0,
+          "max": 400,
+          "means": "radius round the centre left bare (a trunk stands there)"
+        },
+        "seed": {
+          "default": 11,
+          "min": 0,
+          "max": 9999,
+          "means": "which meadow"
+        }
+      }
+    },
+    {
+      "id": "hole",
+      "name": "Bird hole",
+      "depicts": "A dark hole in a trunk where a branch once fell, its rim swollen with bark",
+      "labels": [
+        "hole",
+        "bird hole",
+        "hollow",
+        "knot hole",
+        "nest hole"
+      ],
+      "category": "detail",
+      "stands": "free",
+      "joins": [
+        {
+          "rel": "set into",
+          "to": [
+            "trunk",
+            "side",
+            "surface"
+          ]
+        }
+      ],
+      "offers": [
+        "rim"
+      ],
+      "details": [
+        "a hole is set into the trunk, dark inside, with a rim of bark that has grown round it"
+      ],
+      "params": {
+        "w": {
+          "default": 9,
+          "min": 3,
+          "max": 60,
+          "means": "half-width"
+        },
+        "h": {
+          "default": 12,
+          "min": 3,
+          "max": 80,
+          "means": "half-height"
+        }
+      }
+    },
+    {
+      "id": "rabbit",
+      "name": "Rabbit",
+      "depicts": "A wild rabbit sitting hunched: rounded back, haunches tucked under, long upright ears, a white scut",
+      "labels": [
+        "rabbit",
+        "bunny",
+        "hare",
+        "coney",
+        "animal"
+      ],
+      "category": "animal",
+      "stands": "floor",
+      "joins": [
+        {
+          "rel": "sits on",
+          "to": [
+            "ground",
+            "top",
+            "branch"
+          ]
+        },
+        {
+          "rel": "stands on",
+          "to": [
+            "ground",
+            "top",
+            "branch"
+          ]
+        }
+      ],
+      "offers": [
+        "top"
+      ],
+      "details": [
+        "ears as long as the head, upright or laid back",
+        "a white scut of a tail",
+        "sits hunched, haunches tucked under, forepaws together",
+        "eyes set on the side of the head"
+      ],
+      "params": {
+        "length": {
+          "default": 40,
+          "min": 15,
+          "max": 80,
+          "means": "nose to tail, world units (cm)"
+        },
+        "ears": {
+          "default": 10,
+          "min": -60,
+          "max": 40,
+          "means": "ears laid back (negative) or up, degrees from upright back"
+        }
+      }
+    },
+    {
+      "id": "squirrel",
+      "name": "Red squirrel",
+      "depicts": "A red squirrel sitting up on its haunches: tufted ears, white belly, forepaws held to its chest, a big bushy tail curled up its back",
+      "labels": [
+        "squirrel",
+        "red squirrel",
+        "rodent",
+        "animal",
+        "woodland"
+      ],
+      "category": "animal",
+      "stands": "floor",
+      "joins": [
+        {
+          "rel": "sits on",
+          "to": [
+            "ground",
+            "top",
+            "branch"
+          ]
+        },
+        {
+          "rel": "stands on",
+          "to": [
+            "ground",
+            "top",
+            "branch"
+          ]
+        }
+      ],
+      "offers": [],
+      "details": [
+        "the tail is as long as the body, bushy, curled up along the back",
+        "ear tufts in winter and spring",
+        "sits up on its haunches holding its forepaws to its chest",
+        "a white belly"
+      ],
+      "params": {
+        "length": {
+          "default": 22,
+          "min": 10,
+          "max": 40,
+          "means": "body and head, world units (cm); the tail is as long again"
+        }
+      }
+    },
+    {
+      "id": "bird",
+      "name": "Songbird",
+      "depicts": "A small songbird perched: round body, tail down, head up, a thin beak, legs gripping what it perches on (a robin or a blackbird)",
+      "labels": [
+        "bird",
+        "robin",
+        "blackbird",
+        "songbird",
+        "thrush",
+        "animal"
+      ],
+      "category": "animal",
+      "stands": "free",
+      "joins": [
+        {
+          "rel": "perches on",
+          "to": [
+            "branch",
+            "twig",
+            "rim",
+            "top"
+          ]
+        },
+        {
+          "rel": "stands on",
+          "to": [
+            "ground",
+            "top"
+          ]
+        }
+      ],
+      "offers": [],
+      "details": [
+        "a perched bird grips with its feet, its tail angled down, its head up",
+        "a robin has an orange face and breast; a blackbird is all black with a yellow beak and eye ring",
+        "drawn to size: a robin is about 14 cm, a blackbird about 25 cm"
+      ],
+      "params": {
+        "species": {
+          "default": "robin",
+          "means": "robin or blackbird"
+        },
+        "length": {
+          "default": 0,
+          "min": 0,
+          "max": 40,
+          "means": "beak to tail, world units (cm); 0 takes the species' own size"
+        }
+      }
+    }
+  ]
+}
