@@ -51,12 +51,16 @@ each size. Never colours, motion or content.
 |---|---|
 | `measureIn(document, spec, view, sizer)` | Each part's box, each size against its token, and whether the token really drives the size: the token is set 8 px larger in the browser and the size must follow, so a hardcoded value that happens to equal the token is caught. With a sizer, how each part sizes. |
 | `layout(measured, scale, lettering)` | The drawing: part outlines and numbers, dimensions in lanes clear of each other, notes for line widths, radii and offsets. For any renderer. |
+| `inWindow(measured, broken)` | A template cut down to draw. By default a broken view (ISO 128's interrupted view): the first window, then up to half a window from the top of each part, with the page between cut to a band `BREAK` px tall. Each band's top is listed in `breaks`; drawing the break lines is the renderer's job. `broken = false` gives the first window alone, for a live overlay on a frame one window tall. A component comes back unchanged. |
 | `render(overlay, drawing, origin, lettering)` | The drawing as DOM over a live component or page. |
 | `catalogue(specs, tokenFiles, sources)` | The translator's index: one row per size with its part in plain words, its token, where the token is defined, what it resolves to and what else reads it. |
 
 Measures: `width`, `max-width`, `height`, `min-height`, `inset-left`, `inset-right`, `padding-x`,
 `padding-y`, `gap`, and the notes `border`, `radius`, `edge-x`, `edge-y`, `font-size`. A part can be
 a pseudo-element (`pseudo: '::before'`).
+
+A project that renders its own drawing sheets can use the `SheetPlan` and `SheetOptions` types to
+say where a sheet put its drawing and its tables. The package does not render sheets.
 
 The worked use is [juansync.dev's blueprint lab](https://juansync.dev/lab/blueprints/): fifteen
 blueprints, an A3 sheet for each, and the index. The drawings are lettered with
