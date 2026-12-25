@@ -568,6 +568,133 @@
       "from": "2026-12-11-leanhardware"
     },
     {
+      "id": "proof-board",
+      "name": "Blackboard of cases",
+      "depicts": "A lecture-room blackboard on a stand, 1.7 m wide and 1.7 m high: a \"for all\" sign chalked at its left, twenty-four squares for the cases, a tray with two sticks of chalk and a duster, and an 18 by 19 cm card on a pin over one square of the top row. The squares are ticked a row at a time, and the card swings up over the board to mark the one case that breaks the claim",
+      "labels": [
+        "blackboard",
+        "chalkboard",
+        "proof",
+        "every case",
+        "all inputs",
+        "truth table",
+        "exhaustive",
+        "counterexample",
+        "theorem",
+        "lecture room",
+        "classroom",
+        "coverage"
+      ],
+      "category": "record",
+      "size": [
+        1.74,
+        0.54,
+        1.73
+      ],
+      "box": [
+        -0.87,
+        0,
+        -0.27,
+        0.87,
+        1.73,
+        0.27
+      ],
+      "foot": [
+        -0.87,
+        -0.27,
+        0.87,
+        0.27
+      ],
+      "stands": "floor",
+      "front": "z",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "row-1",
+          "does": [
+            {
+              "action": "tick",
+              "channel": "reveal",
+              "range": [
+                0,
+                1
+              ],
+              "by": "the board it is chalked on"
+            }
+          ],
+          "means": "the ticks of row 1 of the cases, chalked left to right"
+        },
+        {
+          "name": "row-2",
+          "does": [
+            {
+              "action": "tick",
+              "channel": "reveal",
+              "range": [
+                0,
+                1
+              ],
+              "by": "the board it is chalked on"
+            }
+          ],
+          "means": "the ticks of row 2 of the cases, chalked left to right"
+        },
+        {
+          "name": "row-3",
+          "does": [
+            {
+              "action": "tick",
+              "channel": "reveal",
+              "range": [
+                0,
+                1
+              ],
+              "by": "the board it is chalked on"
+            }
+          ],
+          "means": "the ticks of row 3 of the cases, chalked left to right"
+        },
+        {
+          "name": "row-4",
+          "does": [
+            {
+              "action": "tick",
+              "channel": "reveal",
+              "range": [
+                0,
+                1
+              ],
+              "by": "the board it is chalked on"
+            }
+          ],
+          "means": "the ticks of row 4 of the cases, chalked left to right"
+        },
+        {
+          "name": "flag",
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnZ",
+              "range": [
+                0,
+                3.1
+              ],
+              "by": "the pin it hangs from"
+            }
+          ],
+          "means": "the card on its pin: turnZ 0 hangs over its square, 3.1 stands raised above it"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "flag"
+      ],
+      "from": "2026-12-25-verilog2lean"
+    },
+    {
       "id": "figure-proof-desk",
       "name": "Figure proofing desk",
       "depicts": "A proofing desk, 64 by 96 cm and 88 cm high: on its top a 52 by 50 cm sheet with a figure, a bar chart, as it was drawn, a ruled rail, and a 30 cm wide proof of a printed column with the same chart at its print size between lines of text. A straightedge slides over the rail down the desk, and on it a gauge as wide as the column, 30 cm, comes to the chart’s labels",
