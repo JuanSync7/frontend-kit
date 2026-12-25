@@ -1,6 +1,6 @@
 {
   "name": "@juansync7/blueprint",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Blueprints for web components and pages: name every part, how it sizes and the design token behind each size, measure it as it renders, and draw it",
   "keywords": ["design system", "design tokens", "blueprint", "layout", "css", "measure", "documentation"],
   "license": "MIT",
