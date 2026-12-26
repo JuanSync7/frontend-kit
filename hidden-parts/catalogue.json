@@ -6144,6 +6144,105 @@
         "tag"
       ],
       "from": "2026-12-24-redhand"
+    },
+    {
+      "id": "grain-bin",
+      "name": "Farm grain bin with a level window",
+      "depicts": "A farmyard grain bin, 1 m square and 1.86 m high: a planked box on four braced legs over a tapered hopper with a sliding discharge gate, a pitched roof and a ladder. A tall window in its front shows the grain, a line at the brim marks the most it may hold, and a marker on the wall rides the level",
+      "labels": [
+        "grain bin",
+        "silo",
+        "sum",
+        "running total",
+        "budget",
+        "brim",
+        "capacity",
+        "accumulator",
+        "level",
+        "store",
+        "farm",
+        "harvest"
+      ],
+      "category": "storage",
+      "size": [
+        1.027,
+        1.04,
+        1.86
+      ],
+      "box": [
+        -0.51,
+        0,
+        -0.52,
+        0.517,
+        1.86,
+        0.52
+      ],
+      "foot": [
+        -0.5,
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "level",
+          "does": [
+            {
+              "action": "fill",
+              "channel": "scaleY",
+              "range": [
+                0,
+                1
+              ],
+              "by": "the walls of the bin that hold it"
+            }
+          ],
+          "means": "the grain seen through the window: scaleY 0..1 of a full column, 1 at the brim line"
+        },
+        {
+          "name": "mark",
+          "does": [
+            {
+              "action": "fill",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.9
+              ],
+              "by": "the grain it floats on",
+              "with": "level",
+              "times": 0.9
+            }
+          ],
+          "means": "the level marker on the front wall: moveY is the height of the grain (a full column times its scaleY)"
+        },
+        {
+          "name": "gate",
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveZ",
+              "range": [
+                0,
+                0.24
+              ],
+              "by": "the runners under the spout"
+            }
+          ],
+          "means": "the discharge gate under the spout: moveZ 0 shut, 0.24 drawn out to empty the bin"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "mark"
+      ],
+      "from": "2026-12-26-hoelder-budget-kernels"
     }
   ]
 }
