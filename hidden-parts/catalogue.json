@@ -6296,13 +6296,13 @@
               "action": "open",
               "channel": "turnY",
               "range": [
-                -1.2,
-                0
+                0,
+                1.2
               ],
               "by": "its strap hinges on the hinge post"
             }
           ],
-          "means": "the gate leaf: turnY 0 shut, −1.2 swung open toward the front"
+          "means": "the gate leaf: turnY 0 shut, 1.2 swung open toward the front"
         },
         {
           "name": "hook",
@@ -6311,13 +6311,13 @@
               "action": "swing",
               "channel": "turnZ",
               "range": [
-                -2.2,
-                0
+                0,
+                2.2
               ],
               "by": "its eye on the latch post"
             }
           ],
-          "means": "the long hook: turnZ 0 dropped over the staple, −2.2 thrown back off it"
+          "means": "the long hook: turnZ 0 dropped over the staple, 2.2 thrown back off it"
         },
         {
           "name": "tag",
@@ -6326,8 +6326,8 @@
               "action": "swing",
               "channel": "turnZ",
               "range": [
-                -2.2,
-                0
+                0,
+                2.2
               ],
               "by": "the hook it is tied to",
               "with": "hook",
