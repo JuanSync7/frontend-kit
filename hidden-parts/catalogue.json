@@ -6243,6 +6243,151 @@
         "mark"
       ],
       "from": "2026-12-26-hoelder-budget-kernels"
+    },
+    {
+      "id": "quay-gate",
+      "name": "Quay gate with a long hook",
+      "depicts": "A harbour quay gate 1.6 m high between two stone posts: a 1.32 m leaf, planked below and barred with iron above, on strap hinges, held shut by a 25 cm iron hook that drops over a staple, with a tag tied to the hook",
+      "labels": [
+        "gate",
+        "quay gate",
+        "hook",
+        "latch",
+        "stop hook",
+        "hold",
+        "keep in",
+        "release",
+        "let go",
+        "harbour",
+        "quay",
+        "dock gate"
+      ],
+      "category": "flow",
+      "size": [
+        1.7,
+        0.205,
+        1.66
+      ],
+      "box": [
+        -0.85,
+        0,
+        -0.09,
+        0.85,
+        1.66,
+        0.115
+      ],
+      "foot": [
+        -0.85,
+        -0.09,
+        0.85,
+        0.09
+      ],
+      "stands": "floor",
+      "front": "z",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "leaf",
+          "does": [
+            {
+              "action": "open",
+              "channel": "turnY",
+              "range": [
+                -1.2,
+                0
+              ],
+              "by": "its strap hinges on the hinge post"
+            }
+          ],
+          "means": "the gate leaf: turnY 0 shut, −1.2 swung open toward the front"
+        },
+        {
+          "name": "hook",
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnZ",
+              "range": [
+                -2.2,
+                0
+              ],
+              "by": "its eye on the latch post"
+            }
+          ],
+          "means": "the long hook: turnZ 0 dropped over the staple, −2.2 thrown back off it"
+        },
+        {
+          "name": "tag",
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnZ",
+              "range": [
+                -2.2,
+                0
+              ],
+              "by": "the hook it is tied to",
+              "with": "hook",
+              "times": 1
+            }
+          ],
+          "means": "the tag tied to the hook: swings with it (the same turnZ)"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "tag"
+      ],
+      "from": "2026-12-27-goodfence"
+    },
+    {
+      "id": "mooring-bollard",
+      "name": "Mooring bollard with rope",
+      "depicts": "A cast-iron mooring bollard 45 cm high, a flared head on a waisted body, with two turns of rope round it",
+      "labels": [
+        "mooring",
+        "bollard",
+        "quay",
+        "harbour",
+        "dock",
+        "berth",
+        "rope",
+        "tie up",
+        "port"
+      ],
+      "category": "item",
+      "size": [
+        0.3,
+        0.3,
+        0.46
+      ],
+      "box": [
+        -0.15,
+        0,
+        -0.15,
+        0.15,
+        0.46,
+        0.15
+      ],
+      "foot": [
+        -0.15,
+        -0.15,
+        0.15,
+        0.15
+      ],
+      "stands": "floor",
+      "front": "any",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [],
+      "carried": [],
+      "hot": [],
+      "from": "2026-12-27-goodfence"
     }
   ]
 }

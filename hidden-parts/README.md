@@ -230,6 +230,8 @@ case in the code), then the id, name and description. A part made for no one sce
 | `cord-switchboard` | Cord switchboard | switchboard, telephone exchange, outside call, api call, connection, operator, middleman, routing calls, phone line, patch board | 1.2 × 0.56 × 1.58 | floor | – | – | cord (connect); drops (open) | cord |
 | `high-jump` | High jump with its bar and mat | test, high jump, bar, crossbar, pass mark, standard, clear the bar, lowered bar, acceptance, height | 2.13 × 1.3 × 1.73 | floor | – | – | bar (lift); tag (lift) | tag |
 | `grain-bin` | Farm grain bin with a level window | grain bin, silo, sum, running total, budget, brim, capacity, accumulator, level, store, farm, harvest | 1.027 × 1.04 × 1.86 | floor | – | – | level (fill); mark (fill); gate (slide) | mark |
+| `quay-gate` | Quay gate with a long hook | gate, quay gate, hook, latch, stop hook, hold, keep in, release, let go, harbour, quay, dock gate | 1.7 × 0.205 × 1.66 | floor | – | – | leaf (open); hook (swing); tag (swing) | tag |
+| `mooring-bollard` | Mooring bollard with rope | mooring, bollard, quay, harbour, dock, berth, rope, tie up, port | 0.3 × 0.3 × 0.46 | floor | – | – | – | – |
 <!-- catalogue:end -->
 
 Pieces drawn inside parts, not placed on their own: `legs`, `padlock`, `drawerFront`, `slatsX`.
