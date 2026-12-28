@@ -3683,6 +3683,108 @@
       "from": "2026-12-08-relock"
     },
     {
+      "id": "type-cabinet",
+      "name": "Type cabinet",
+      "depicts": "A compositor’s type cabinet, 64 by 116 by 140 cm: twelve shallow type cases on runners, each front with a pull and an empty label holder, one case that runs out, is raised and is set on the top to show its compartments, a wide name label on its front",
+      "labels": [
+        "type cabinet",
+        "type case",
+        "skill library",
+        "library",
+        "collection",
+        "load on demand",
+        "compositor",
+        "printing",
+        "letterpress",
+        "print shop"
+      ],
+      "category": "storage",
+      "size": [
+        0.64,
+        1.16,
+        1.36
+      ],
+      "box": [
+        -0.32,
+        0,
+        -0.58,
+        0.32,
+        1.36,
+        0.58
+      ],
+      "foot": [
+        -0.32,
+        -0.58,
+        0.32,
+        0.58
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "case",
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveX",
+              "range": [
+                0,
+                0.52
+              ],
+              "by": "its runners in the cabinet"
+            },
+            {
+              "action": "lift",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.54
+              ],
+              "by": "the runners it is raised off"
+            }
+          ],
+          "means": "the working case: moveX 0..0.52 runs it out on its runners, moveY 0..0.54 raises it to the top, where moveX 0 sets it"
+        },
+        {
+          "name": "card",
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveX",
+              "range": [
+                0,
+                0.52
+              ],
+              "by": "its runners in the cabinet",
+              "with": "case",
+              "times": 1
+            },
+            {
+              "action": "lift",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.54
+              ],
+              "by": "the runners it is raised off",
+              "with": "case",
+              "times": 1
+            }
+          ],
+          "means": "the name label on the working case’s front: moves with it"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "card"
+      ],
+      "from": "2026-12-28-skillrouter"
+    },
+    {
       "id": "sewing-frame",
       "name": "Bookbinder’s sewing frame",
       "depicts": "A bookbinder’s sewing frame, 42 by 62 by 48 cm: a base board, two turned uprights with a crossbar, four cords stretched from the bar to the base, and behind them a pile of five sewn sections, 28 by 16 cm, spines to the cords. Each section carries a collating mark on its spine, one step along from the mark under it, so the marks run up the spine as a staircase and a missing or misplaced section shows at once. The next section is held up by its spine edge over the pile and turns down onto it, its own mark the next step",
