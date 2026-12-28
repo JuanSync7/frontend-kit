@@ -1,0 +1,29 @@
+# Are the pinned playbooks in .agents/skills the ones agent-kit released? An edited or missing copy fails; a newer
+# version, or a source that cannot be reached, only warns, so a release of agent-kit never turns this repo red.
+name: agent-kit
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1"
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: JuanSync7/agent-kit
+          ref: v1.0.0
+          path: .agent-kit-tool
+      - run: |
+          code=0
+          python3 .agent-kit-tool/tools/agent-kit-sync sync --check . || code=$?
+          case "$code" in
+            0) ;;
+            4) echo "::warning::a newer version of a pinned playbook is out; AGENTS.md says how to take it" ;;
+            5) echo "::warning::agent-kit could not be reached, so whether the copies are current is unknown" ;;
+            *) exit "$code" ;;
+          esac
