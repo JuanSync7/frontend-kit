@@ -230,6 +230,8 @@ case in the code), then the id, name and description. A part made for no one sce
 | `cord-switchboard` | Cord switchboard | switchboard, telephone exchange, outside call, api call, connection, operator, middleman, routing calls, phone line, patch board | 1.2 × 0.56 × 1.58 | floor | – | – | cord (connect); drops (open) | cord |
 | `high-jump` | High jump with its bar and mat | test, high jump, bar, crossbar, pass mark, standard, clear the bar, lowered bar, acceptance, height | 2.13 × 1.3 × 1.73 | floor | – | – | bar (lift); tag (lift) | tag |
 | `grain-bin` | Farm grain bin with a level window | grain bin, silo, sum, running total, budget, brim, capacity, accumulator, level, store, farm, harvest | 1.027 × 1.04 × 1.86 | floor | – | – | level (fill); mark (fill); gate (slide) | mark |
+| `hand-scroll` | Hand scroll with a fisherman, and its brush | scroll, hand scroll, painting, ink painting, landscape, shan shui, brush, ink, fisherman, endless, never seen whole, a stretch at a time | 1 × 0.44 × 0.08 | top | – | – | fisherman (scribble); brush (lift) | fisherman |
+| `dice-tray` | Dice tray with its cup and two dice | dice, die, dice tray, roll of the dice, random, randomness, chance, lottery, random number, seed, independent draw, luck | 0.56 × 0.4 × 0.162 | top | – | – | die (lift, spin) | die |
 <!-- catalogue:end -->
 
 Pieces drawn inside parts, not placed on their own: `legs`, `padlock`, `drawerFront`, `slatsX`.
