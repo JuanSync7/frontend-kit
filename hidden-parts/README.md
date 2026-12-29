@@ -233,6 +233,7 @@ case in the code), then the id, name and description. A part made for no one sce
 | `grain-bin` | Farm grain bin with a level window | grain bin, silo, sum, running total, budget, brim, capacity, accumulator, level, store, farm, harvest | 1.027 × 1.04 × 1.86 | floor | – | – | level (fill); mark (fill); gate (slide) | mark |
 | `quay-gate` | Quay gate with a long hook | gate, quay gate, hook, latch, stop hook, hold, keep in, release, let go, harbour, quay, dock gate | 1.7 × 0.205 × 1.66 | floor | – | – | leaf (open); hook (swing); tag (swing) | tag |
 | `mooring-bollard` | Mooring bollard with rope | mooring, bollard, quay, harbour, dock, berth, rope, tie up, port | 0.3 × 0.3 × 0.46 | floor | – | – | – | – |
+| `strawberry-glasshouse` | Strawberry glasshouse | glasshouse, greenhouse, strawberry, runner, propagation, source, provenance, lineage, derived from, memory, nursery, plants | 1.63 × 0.73 × 1.625 | floor | – | – | mother (lift); daughter (lift); runner (trace, lift) | runner |
 | `hand-scroll` | Hand scroll with a fisherman, and its brush | scroll, hand scroll, painting, ink painting, landscape, shan shui, brush, ink, fisherman, endless, never seen whole, a stretch at a time | 1 × 0.44 × 0.08 | top | – | – | fisherman (scribble); brush (lift) | fisherman |
 | `dice-tray` | Dice tray with its cup and two dice | dice, die, dice tray, roll of the dice, random, randomness, chance, lottery, random number, seed, independent draw, luck | 0.56 × 0.4 × 0.162 | top | – | – | die (lift, spin) | die |
 <!-- catalogue:end -->

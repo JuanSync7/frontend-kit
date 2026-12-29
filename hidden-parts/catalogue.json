@@ -2034,7 +2034,14 @@
       ],
       "stands": "floor",
       "front": "x",
-      "params": {},
+      "params": {
+        "handles": {
+          "default": 0,
+          "min": 0,
+          "max": 1,
+          "means": "1 puts a bar handle on each drawer front"
+        }
+      },
       "anchors": {
         "port": {
           "at": [
@@ -6490,6 +6497,116 @@
       "carried": [],
       "hot": [],
       "from": "2026-12-27-goodfence"
+    },
+    {
+      "id": "strawberry-glasshouse",
+      "name": "Strawberry glasshouse",
+      "depicts": "A grower’s glasshouse 1.6 m long, 70 cm deep and 1.6 m to the ridge with its front glass off: a low brick wall, glazing bars, a gabled roof, and a staging with three potted strawberries, a mother plant, a daughter joined to her by a runner and a second daughter whose runner is snipped",
+      "labels": [
+        "glasshouse",
+        "greenhouse",
+        "strawberry",
+        "runner",
+        "propagation",
+        "source",
+        "provenance",
+        "lineage",
+        "derived from",
+        "memory",
+        "nursery",
+        "plants"
+      ],
+      "category": "machine",
+      "size": [
+        1.63,
+        0.73,
+        1.625
+      ],
+      "box": [
+        -0.815,
+        0,
+        -0.365,
+        0.815,
+        1.625,
+        0.365
+      ],
+      "foot": [
+        -0.815,
+        -0.365,
+        0.815,
+        0.365
+      ],
+      "stands": "floor",
+      "front": "z",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "mother",
+          "does": [
+            {
+              "action": "lift",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.24
+              ],
+              "by": "the staging it stands on, by the grower’s hands"
+            }
+          ],
+          "means": "the mother pot: moveY 0 on the staging, up to 0.24 lifted out"
+        },
+        {
+          "name": "daughter",
+          "does": [
+            {
+              "action": "lift",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.24
+              ],
+              "by": "the staging it stands on, by the grower’s hands",
+              "with": "mother",
+              "times": 1
+            }
+          ],
+          "means": "the daughter joined by the runner: comes up with her mother"
+        },
+        {
+          "name": "runner",
+          "does": [
+            {
+              "action": "trace",
+              "channel": "reveal",
+              "range": [
+                0,
+                1
+              ],
+              "by": "the runner from the mother’s crown to the daughter’s pot"
+            },
+            {
+              "action": "lift",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.24
+              ],
+              "by": "the staging it stands on, by the grower’s hands",
+              "with": "mother",
+              "times": 1
+            }
+          ],
+          "means": "the runner from mother to daughter: traced along, and lifted with them"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "runner"
+      ],
+      "from": "2026-12-29-cascading-forgetting"
     },
     {
       "id": "hand-scroll",
