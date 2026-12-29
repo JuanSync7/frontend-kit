@@ -86,6 +86,11 @@ export const strawberryGlasshouse = definePart({
       k.box(-0.72, SU, -0.2, 0.72, ST, 0.2);
       for (const x of [-0.7, 0.66]) for (const z of [-0.18, 0.14]) k.box(x, 0, z, x + 0.04, SU, z + 0.04);
       k.line([[-0.72, SU + 0.02, 0.201], [0.72, SU + 0.02, 0.201]], 'faint'); // prettier-ignore
+      // A hand fork left lying on the staging: a handle, a neck and three tines.
+      k.box(-0.44, ST, -0.14, -0.34, ST + 0.025, -0.115);
+      k.line([[-0.34, ST + 0.012, -0.127], [-0.29, ST + 0.012, -0.127]], 'edge'); // prettier-ignore
+      k.line([[-0.29, ST + 0.012, -0.155], [-0.29, ST + 0.012, -0.099]], 'edge'); // prettier-ignore
+      for (const z of [-0.155, -0.127, -0.099]) k.line([[-0.29, ST + 0.012, z], [-0.24, ST + 0.012, z]], 'edge'); // prettier-ignore
       // The daughter whose runner is snipped: she stays, with her stub of it.
       k.at([FX, ST, 0], 0, () => plant(k, [[-0.07, 0.26, 0.03], [0.08, 0.3, -0.04], [0.04, 0.21, 0.09]])); // prettier-ignore
       runner(k, [[FX - 0.09, ST + PH, 0.09], [FX - 0.14, ST + 0.11, 0.15], [FX - 0.18, ST + 0.05, 0.17]], 'edge'); // prettier-ignore
