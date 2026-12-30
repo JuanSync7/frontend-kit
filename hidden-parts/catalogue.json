@@ -6762,6 +6762,117 @@
         "die"
       ],
       "from": "2026-12-27-drawing-with-dice-and-noise"
+    },
+    {
+      "id": "cue-gong",
+      "name": "Studio gong with a clockwork beater",
+      "depicts": "A studio tam-tam 96 cm across with a raised centre, hung by two cords in a 1.6 m floor frame on two wide feet, with a felt beater on a 62 cm arm that the clock above the frame lets fall, and a note card tied along the arm. The beater swings into the gong’s face and the gong sways on its cords",
+      "labels": [
+        "gong",
+        "tam-tam",
+        "strike",
+        "wake",
+        "wake-up call",
+        "alarm",
+        "clock",
+        "cue",
+        "signal",
+        "studio",
+        "percussion",
+        "beater"
+      ],
+      "category": "machine",
+      "size": [
+        1.48,
+        1.178,
+        1.87
+      ],
+      "box": [
+        -0.74,
+        0,
+        -0.46,
+        0.74,
+        1.87,
+        0.718
+      ],
+      "foot": [
+        -0.74,
+        -0.46,
+        0.74,
+        0.46
+      ],
+      "stands": "floor",
+      "front": "z",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "gong",
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnX",
+              "range": [
+                -0.2,
+                0.2
+              ],
+              "by": "its two cords from the top beam"
+            }
+          ],
+          "means": "the gong on its cords: turnX 0 hangs still, positive sways away from the beater"
+        },
+        {
+          "name": "beater",
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnX",
+              "range": [
+                0,
+                0.85
+              ],
+              "by": "its pivot on the bracket off the post"
+            }
+          ],
+          "means": "the beater: turnX 0 is drawn back, 0.85 has fallen onto the gong’s face"
+        },
+        {
+          "name": "note",
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnX",
+              "range": [
+                0,
+                0.85
+              ],
+              "by": "the arm it is tied along",
+              "with": "beater",
+              "times": 1
+            }
+          ],
+          "means": "the note card tied along the beater’s arm: swings with it (the same turnX)"
+        },
+        {
+          "name": "hand",
+          "does": [
+            {
+              "action": "spin",
+              "channel": "turnZ",
+              "period": 6.283,
+              "by": "the clock’s centre arbor"
+            }
+          ],
+          "means": "the clock’s hand: one turn a period"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "note"
+      ],
+      "from": "2026-12-30-croncierge"
     }
   ]
 }
