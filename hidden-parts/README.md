@@ -236,6 +236,8 @@ case in the code), then the id, name and description. A part made for no one sce
 | `strawberry-glasshouse` | Strawberry glasshouse | glasshouse, greenhouse, strawberry, runner, propagation, source, provenance, lineage, derived from, memory, nursery, plants | 1.63 × 0.73 × 1.625 | floor | – | – | mother (lift); daughter (lift); runner (trace, lift) | runner |
 | `hand-scroll` | Hand scroll with a fisherman, and its brush | scroll, hand scroll, painting, ink painting, landscape, shan shui, brush, ink, fisherman, endless, never seen whole, a stretch at a time | 1 × 0.44 × 0.08 | top | – | – | fisherman (scribble); brush (lift) | fisherman |
 | `dice-tray` | Dice tray with its cup and two dice | dice, die, dice tray, roll of the dice, random, randomness, chance, lottery, random number, seed, independent draw, luck | 0.56 × 0.4 × 0.162 | top | – | – | die (lift, spin) | die |
+| `packed-suitcase` | Packed suitcase on a luggage stand | suitcase, luggage, packing, squeeze, overfull, compaction, compression, summary, trim, hold luggage, left behind, travel | 0.74 × 0.595 × 1.09 | floor | – | – | lid (open) | – |
+| `cabin-bag` | Cabin bag with its front off and a travel wallet | cabin bag, carry-on, hand luggage, passport, travel wallet, keep with you, pinned, restore, must not lose, flight, packing, bag | 0.4 × 0.22 × 0.98 | floor | – | – | wallet (stack) | wallet |
 | `cue-gong` | Studio gong with a clockwork beater | gong, tam-tam, strike, wake, wake-up call, alarm, clock, cue, signal, studio, percussion, beater | 1.48 × 1.178 × 1.87 | floor | – | – | gong (swing); beater (swing); note (swing); hand (spin) | note |
 <!-- catalogue:end -->
 

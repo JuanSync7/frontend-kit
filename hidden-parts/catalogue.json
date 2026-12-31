@@ -6764,6 +6764,138 @@
       "from": "2026-12-27-drawing-with-dice-and-noise"
     },
     {
+      "id": "packed-suitcase",
+      "name": "Packed suitcase on a luggage stand",
+      "depicts": "A hard-shell suitcase 74 by 52 cm lying open on a folding luggage stand, folded clothes heaped above its rim, a sleeve hanging over the front and its lid standing up on the back hinge. The lid swings down onto the heap and cannot shut flat",
+      "labels": [
+        "suitcase",
+        "luggage",
+        "packing",
+        "squeeze",
+        "overfull",
+        "compaction",
+        "compression",
+        "summary",
+        "trim",
+        "hold luggage",
+        "left behind",
+        "travel"
+      ],
+      "category": "storage",
+      "size": [
+        0.74,
+        0.595,
+        1.09
+      ],
+      "box": [
+        -0.37,
+        0,
+        -0.32,
+        0.37,
+        1.09,
+        0.275
+      ],
+      "foot": [
+        -0.37,
+        -0.26,
+        0.37,
+        0.26
+      ],
+      "stands": "floor",
+      "front": "z",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "lid",
+          "does": [
+            {
+              "action": "open",
+              "channel": "turnX",
+              "range": [
+                0,
+                1
+              ],
+              "by": "the hinge along the back of its base"
+            }
+          ],
+          "means": "the lid: turnX 0 stands open, 1 rests on the heap"
+        }
+      ],
+      "carried": [],
+      "hot": [],
+      "from": "2026-12-31-pinback"
+    },
+    {
+      "id": "cabin-bag",
+      "name": "Cabin bag with its front off and a travel wallet",
+      "depicts": "A two-wheeled cabin bag 40 cm wide and 56 cm high with its handle drawn up and its front panel taken off, a travel wallet with the passport standing in an inside sleeve. The wallet is set down into the sleeve",
+      "labels": [
+        "cabin bag",
+        "carry-on",
+        "hand luggage",
+        "passport",
+        "travel wallet",
+        "keep with you",
+        "pinned",
+        "restore",
+        "must not lose",
+        "flight",
+        "packing",
+        "bag"
+      ],
+      "category": "storage",
+      "size": [
+        0.4,
+        0.22,
+        0.98
+      ],
+      "box": [
+        -0.2,
+        0,
+        -0.11,
+        0.2,
+        0.98,
+        0.11
+      ],
+      "foot": [
+        -0.2,
+        -0.11,
+        0.2,
+        0.11
+      ],
+      "stands": "floor",
+      "front": "z",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "wallet",
+          "does": [
+            {
+              "action": "stack",
+              "channel": "moveY",
+              "range": [
+                -0.2,
+                0
+              ],
+              "by": "the foot of the sleeve it is set into"
+            }
+          ],
+          "means": "the travel wallet: moveY 0 half out, -0.2 seated in its sleeve"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "wallet"
+      ],
+      "from": "2026-12-31-pinback"
+    },
+    {
       "id": "cue-gong",
       "name": "Studio gong with a clockwork beater",
       "depicts": "A studio tam-tam 96 cm across with a raised centre, hung by two cords in a 1.6 m floor frame on two wide feet, with a felt beater on a 62 cm arm that the clock above the frame lets fall, and a note card tied along the arm. The beater swings into the gong’s face and the gong sways on its cords",
