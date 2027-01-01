@@ -7005,6 +7005,90 @@
         "note"
       ],
       "from": "2026-12-30-croncierge"
+    },
+    {
+      "id": "terraced-row",
+      "name": "Model terrace with a passage through the middle house",
+      "depicts": "A model row of three terraced houses 1.76 m long on a plinth: two end houses with pitched roofs, chimneys, doors and windows, the middle one roofless with its front cut down to a sill, a hatch marked in the shared wall, a ledge on each side, and a covered passage with an upright tag on it. The passage is set down onto the ledges and joins the two end houses",
+      "labels": [
+        "terraced house",
+        "terrace",
+        "row of houses",
+        "shared wall",
+        "neighbour",
+        "pass through",
+        "feedthrough",
+        "hatch",
+        "abutment",
+        "blocks edge to edge",
+        "through the middle",
+        "model house"
+      ],
+      "category": "flow",
+      "size": [
+        1.76,
+        0.48,
+        0.945
+      ],
+      "box": [
+        -0.88,
+        0,
+        -0.24,
+        0.88,
+        0.945,
+        0.24
+      ],
+      "foot": [
+        -0.88,
+        -0.24,
+        0.88,
+        0.24
+      ],
+      "stands": "floor",
+      "front": "z",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "passage",
+          "does": [
+            {
+              "action": "stack",
+              "channel": "moveY",
+              "range": [
+                -0.42,
+                0
+              ],
+              "by": "the two ledges it is set onto"
+            }
+          ],
+          "means": "the covered passage: moveY 0 held above the middle house, -0.42 seated on the two ledges"
+        },
+        {
+          "name": "tag",
+          "does": [
+            {
+              "action": "stack",
+              "channel": "moveY",
+              "range": [
+                -0.42,
+                0
+              ],
+              "by": "the passage it stands on",
+              "with": "passage",
+              "times": 1
+            }
+          ],
+          "means": "the tag standing on the passage: moves with it (the same moveY)"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "tag"
+      ],
+      "from": "2027-01-01-abut"
     }
   ]
 }
