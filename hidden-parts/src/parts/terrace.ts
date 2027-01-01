@@ -10,7 +10,7 @@ const [HX, PX, HZ, B, EAVE, RIDGE] = [0.88, 0.3, 0.24, 0.03, 0.56, 0.8];
 /** The passage: where it sits, how high it is held before that, its half depth and its height. */
 const [SEAT, UP, PZ, PH] = [0.27, 0.42, 0.085, 0.14];
 /** The tag that stands on the passage: its half width, height and half thickness. */
-const [TX, TH, TZ] = [0.09, 0.1, 0.018];
+const [TX, TH, TZ] = [0.12, 0.13, 0.018];
 
 /** An end house: its walls, its roof with the ridge along the row, its chimney, and its door and windows. */
 const house = (k: Pen, s: 1 | -1): void => {
@@ -35,7 +35,7 @@ export const terracedRow = definePart({
   stands: 'floor',
   front: 'z',
   from: '2027-01-01-abut',
-  box: () => [-HX, 0, -HZ, HX, 0.945, HZ],
+  box: () => [-HX, 0, -HZ, HX, SEAT + UP + PH + TH, HZ],
   foot: () => [-HX, -HZ, HX, HZ],
   movers: () => {
     const set = act('stack', 'moveY', [-UP, 0], 'the two ledges it is set onto');

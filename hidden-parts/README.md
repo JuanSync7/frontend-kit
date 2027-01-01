@@ -239,7 +239,7 @@ case in the code), then the id, name and description. A part made for no one sce
 | `packed-suitcase` | Packed suitcase on a luggage stand | suitcase, luggage, packing, squeeze, overfull, compaction, compression, summary, trim, hold luggage, left behind, travel | 0.74 × 0.595 × 1.09 | floor | – | – | lid (open) | – |
 | `cabin-bag` | Cabin bag with its front off and a travel wallet | cabin bag, carry-on, hand luggage, passport, travel wallet, keep with you, pinned, restore, must not lose, flight, packing, bag | 0.4 × 0.22 × 0.98 | floor | – | – | wallet (stack) | wallet |
 | `cue-gong` | Studio gong with a clockwork beater | gong, tam-tam, strike, wake, wake-up call, alarm, clock, cue, signal, studio, percussion, beater | 1.48 × 1.178 × 1.87 | floor | – | – | gong (swing); beater (swing); note (swing); hand (spin) | note |
-| `terraced-row` | Model terrace with a passage through the middle house | terraced house, terrace, row of houses, shared wall, neighbour, pass through, feedthrough, hatch, abutment, blocks edge to edge, through the middle, model house | 1.76 × 0.48 × 0.945 | floor | – | – | passage (stack); tag (stack) | tag |
+| `terraced-row` | Model terrace with a passage through the middle house | terraced house, terrace, row of houses, shared wall, neighbour, pass through, feedthrough, hatch, abutment, blocks edge to edge, through the middle, model house | 1.76 × 0.48 × 0.96 | floor | – | – | passage (stack); tag (stack) | tag |
 <!-- catalogue:end -->
 
 Pieces drawn inside parts, not placed on their own: `legs`, `padlock`, `drawerFront`, `slatsX`.
