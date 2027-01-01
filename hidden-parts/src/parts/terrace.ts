@@ -66,7 +66,8 @@ export const terracedRow = definePart({
     });
     k.moving('tag', [0, y0, 0], () => {
       const ink = o.hot === 'tag' ? { fill: 'signal' as const, tier: toneOf(o, 'tag') } : {};
-      k.box(-TX, PH, -TZ, TX, PH + TH, TZ, ink);
+      // Left of the middle, clear of the right-hand roof once seated.
+      k.box(-TX - 0.07, PH, -TZ, TX - 0.07, PH + TH, TZ, ink);
     });
   },
 });
