@@ -568,6 +568,133 @@
       "from": "2026-12-11-leanhardware"
     },
     {
+      "id": "proof-board",
+      "name": "Blackboard of cases",
+      "depicts": "A lecture-room blackboard on a stand, 1.7 m wide and 1.7 m high: a \"for all\" sign chalked at its left, twenty-four squares for the cases, a tray with two sticks of chalk and a duster, and an 18 by 19 cm card on a pin over one square of the top row. The squares are ticked a row at a time, and the card swings up over the board to mark the one case that breaks the claim",
+      "labels": [
+        "blackboard",
+        "chalkboard",
+        "proof",
+        "every case",
+        "all inputs",
+        "truth table",
+        "exhaustive",
+        "counterexample",
+        "theorem",
+        "lecture room",
+        "classroom",
+        "coverage"
+      ],
+      "category": "record",
+      "size": [
+        1.74,
+        0.54,
+        1.73
+      ],
+      "box": [
+        -0.87,
+        0,
+        -0.27,
+        0.87,
+        1.73,
+        0.27
+      ],
+      "foot": [
+        -0.87,
+        -0.27,
+        0.87,
+        0.27
+      ],
+      "stands": "floor",
+      "front": "z",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "row-1",
+          "does": [
+            {
+              "action": "tick",
+              "channel": "reveal",
+              "range": [
+                0,
+                1
+              ],
+              "by": "the board it is chalked on"
+            }
+          ],
+          "means": "the ticks of row 1 of the cases, chalked left to right"
+        },
+        {
+          "name": "row-2",
+          "does": [
+            {
+              "action": "tick",
+              "channel": "reveal",
+              "range": [
+                0,
+                1
+              ],
+              "by": "the board it is chalked on"
+            }
+          ],
+          "means": "the ticks of row 2 of the cases, chalked left to right"
+        },
+        {
+          "name": "row-3",
+          "does": [
+            {
+              "action": "tick",
+              "channel": "reveal",
+              "range": [
+                0,
+                1
+              ],
+              "by": "the board it is chalked on"
+            }
+          ],
+          "means": "the ticks of row 3 of the cases, chalked left to right"
+        },
+        {
+          "name": "row-4",
+          "does": [
+            {
+              "action": "tick",
+              "channel": "reveal",
+              "range": [
+                0,
+                1
+              ],
+              "by": "the board it is chalked on"
+            }
+          ],
+          "means": "the ticks of row 4 of the cases, chalked left to right"
+        },
+        {
+          "name": "flag",
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnZ",
+              "range": [
+                0,
+                3.1
+              ],
+              "by": "the pin it hangs from"
+            }
+          ],
+          "means": "the card on its pin: turnZ 0 hangs over its square, 3.1 stands raised above it"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "flag"
+      ],
+      "from": "2026-12-25-verilog2lean"
+    },
+    {
       "id": "figure-proof-desk",
       "name": "Figure proofing desk",
       "depicts": "A proofing desk, 64 by 96 cm and 88 cm high: on its top a 52 by 50 cm sheet with a figure, a bar chart, as it was drawn, a ruled rail, and a 30 cm wide proof of a printed column with the same chart at its print size between lines of text. A straightedge slides over the rail down the desk, and on it a gauge as wide as the column, 30 cm, comes to the chart’s labels",
@@ -1907,7 +2034,14 @@
       ],
       "stands": "floor",
       "front": "x",
-      "params": {},
+      "params": {
+        "handles": {
+          "default": 0,
+          "min": 0,
+          "max": 1,
+          "means": "1 puts a bar handle on each drawer front"
+        }
+      },
       "anchors": {
         "port": {
           "at": [
@@ -3554,6 +3688,108 @@
         "clause"
       ],
       "from": "2026-12-08-relock"
+    },
+    {
+      "id": "type-cabinet",
+      "name": "Type cabinet",
+      "depicts": "A compositor’s type cabinet, 64 by 116 by 140 cm: twelve shallow type cases on runners, each front with a pull and an empty label holder, one case that runs out, is raised and is set on the top to show its compartments, a wide name label on its front",
+      "labels": [
+        "type cabinet",
+        "type case",
+        "skill library",
+        "library",
+        "collection",
+        "load on demand",
+        "compositor",
+        "printing",
+        "letterpress",
+        "print shop"
+      ],
+      "category": "storage",
+      "size": [
+        0.64,
+        1.16,
+        1.36
+      ],
+      "box": [
+        -0.32,
+        0,
+        -0.58,
+        0.32,
+        1.36,
+        0.58
+      ],
+      "foot": [
+        -0.32,
+        -0.58,
+        0.32,
+        0.58
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "case",
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveX",
+              "range": [
+                0,
+                0.52
+              ],
+              "by": "its runners in the cabinet"
+            },
+            {
+              "action": "lift",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.54
+              ],
+              "by": "the runners it is raised off"
+            }
+          ],
+          "means": "the working case: moveX 0..0.52 runs it out on its runners, moveY 0..0.54 raises it to the top, where moveX 0 sets it"
+        },
+        {
+          "name": "card",
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveX",
+              "range": [
+                0,
+                0.52
+              ],
+              "by": "its runners in the cabinet",
+              "with": "case",
+              "times": 1
+            },
+            {
+              "action": "lift",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.54
+              ],
+              "by": "the runners it is raised off",
+              "with": "case",
+              "times": 1
+            }
+          ],
+          "means": "the name label on the working case’s front: moves with it"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "card"
+      ],
+      "from": "2026-12-28-skillrouter"
     },
     {
       "id": "sewing-frame",
@@ -5855,6 +6091,1004 @@
         "sheet"
       ],
       "from": "2026-12-21-inference-end-to-end"
+    },
+    {
+      "id": "cord-switchboard",
+      "name": "Cord switchboard",
+      "depicts": "A hand-worked telephone exchange, 1.2 m wide and 1.58 m high: two side cheeks, a key shelf with a row of plugs and keys, an upright face with two rows of jacks and a row of lamps, a row of four drop shutters that fall open when a line wants an answer, and a cord plugged from the shelf up to a jack",
+      "labels": [
+        "switchboard",
+        "telephone exchange",
+        "outside call",
+        "api call",
+        "connection",
+        "operator",
+        "middleman",
+        "routing calls",
+        "phone line",
+        "patch board"
+      ],
+      "category": "machine",
+      "size": [
+        1.2,
+        0.56,
+        1.58
+      ],
+      "box": [
+        -0.6,
+        0,
+        -0.28,
+        0.6,
+        1.58,
+        0.28
+      ],
+      "foot": [
+        -0.6,
+        -0.28,
+        0.6,
+        0.28
+      ],
+      "stands": "floor",
+      "front": "z",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "cord",
+          "does": [
+            {
+              "action": "connect",
+              "channel": "reveal",
+              "range": [
+                0,
+                1
+              ],
+              "by": "its plug on the shelf and a jack on the face"
+            }
+          ],
+          "means": "the answering cord, drawn from the key shelf up to a jack as the line is connected"
+        },
+        {
+          "name": "drops",
+          "does": [
+            {
+              "action": "open",
+              "channel": "turnX",
+              "range": [
+                0,
+                1.5
+              ],
+              "by": "a hinge along its lower edge"
+            }
+          ],
+          "means": "the four drop shutters on one hinge line: turnX 0 is shut flat on the face, 1.5 has fallen open toward +z"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "cord"
+      ],
+      "from": "2026-12-23-makegood"
+    },
+    {
+      "id": "high-jump",
+      "name": "High jump with its bar and mat",
+      "depicts": "A practice high jump as on a school athletics field: two 1.7 m graduated uprights on weighted bases, a 1.97 m crossbar resting on a slider on each with a height card hung from its middle, a peg on each upright at the set height, and a 1.64 m landing mat 46 cm deep behind the bar",
+      "labels": [
+        "test",
+        "high jump",
+        "bar",
+        "crossbar",
+        "pass mark",
+        "standard",
+        "clear the bar",
+        "lowered bar",
+        "acceptance",
+        "height"
+      ],
+      "category": "machine",
+      "size": [
+        2.13,
+        1.3,
+        1.73
+      ],
+      "box": [
+        -1.065,
+        0,
+        -0.65,
+        1.065,
+        1.73,
+        0.65
+      ],
+      "foot": [
+        -1.065,
+        -0.65,
+        1.065,
+        0.65
+      ],
+      "stands": "floor",
+      "front": "z",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "bar",
+          "does": [
+            {
+              "action": "lift",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.45
+              ],
+              "by": "the sliders that carry it up the two uprights"
+            }
+          ],
+          "means": "the crossbar on its two sliders: moveY 0 let down, up to 0.45 back at the set height"
+        },
+        {
+          "name": "tag",
+          "does": [
+            {
+              "action": "lift",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.45
+              ],
+              "by": "the crossbar it hangs from",
+              "with": "bar",
+              "times": 1
+            }
+          ],
+          "means": "the height card hung from the bar: goes up with it (the same moveY)"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "tag"
+      ],
+      "from": "2026-12-24-redhand"
+    },
+    {
+      "id": "grain-bin",
+      "name": "Farm grain bin with a level window",
+      "depicts": "A farmyard grain bin, 1 m square and 1.86 m high: a planked box on four braced legs over a tapered hopper with a sliding discharge gate, a pitched roof and a ladder. A tall window in its front shows the grain, a line at the brim marks the most it may hold, and a marker on the wall rides the level",
+      "labels": [
+        "grain bin",
+        "silo",
+        "sum",
+        "running total",
+        "budget",
+        "brim",
+        "capacity",
+        "accumulator",
+        "level",
+        "store",
+        "farm",
+        "harvest"
+      ],
+      "category": "storage",
+      "size": [
+        1.027,
+        1.04,
+        1.86
+      ],
+      "box": [
+        -0.51,
+        0,
+        -0.52,
+        0.517,
+        1.86,
+        0.52
+      ],
+      "foot": [
+        -0.5,
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "level",
+          "does": [
+            {
+              "action": "fill",
+              "channel": "scaleY",
+              "range": [
+                0,
+                1
+              ],
+              "by": "the walls of the bin that hold it"
+            }
+          ],
+          "means": "the grain seen through the window: scaleY 0..1 of a full column, 1 at the brim line"
+        },
+        {
+          "name": "mark",
+          "does": [
+            {
+              "action": "fill",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.9
+              ],
+              "by": "the grain it floats on",
+              "with": "level",
+              "times": 0.9
+            }
+          ],
+          "means": "the level marker on the front wall: moveY is the height of the grain (a full column times its scaleY)"
+        },
+        {
+          "name": "gate",
+          "does": [
+            {
+              "action": "slide",
+              "channel": "moveZ",
+              "range": [
+                0,
+                0.24
+              ],
+              "by": "the runners under the spout"
+            }
+          ],
+          "means": "the discharge gate under the spout: moveZ 0 shut, 0.24 drawn out to empty the bin"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "mark"
+      ],
+      "from": "2026-12-26-hoelder-budget-kernels"
+    },
+    {
+      "id": "quay-gate",
+      "name": "Quay gate with a long hook",
+      "depicts": "A harbour quay gate 1.6 m high between two stone posts: a 1.32 m leaf, planked below and barred with iron above, on strap hinges, held shut by a 25 cm iron hook that drops over a staple, with a tag tied to the hook",
+      "labels": [
+        "gate",
+        "quay gate",
+        "hook",
+        "latch",
+        "stop hook",
+        "hold",
+        "keep in",
+        "release",
+        "let go",
+        "harbour",
+        "quay",
+        "dock gate"
+      ],
+      "category": "flow",
+      "size": [
+        1.7,
+        0.205,
+        1.66
+      ],
+      "box": [
+        -0.85,
+        0,
+        -0.09,
+        0.85,
+        1.66,
+        0.115
+      ],
+      "foot": [
+        -0.85,
+        -0.09,
+        0.85,
+        0.09
+      ],
+      "stands": "floor",
+      "front": "z",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "leaf",
+          "does": [
+            {
+              "action": "open",
+              "channel": "turnY",
+              "range": [
+                0,
+                1.2
+              ],
+              "by": "its strap hinges on the hinge post"
+            }
+          ],
+          "means": "the gate leaf: turnY 0 shut, 1.2 swung open toward the front"
+        },
+        {
+          "name": "hook",
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnZ",
+              "range": [
+                0,
+                2.2
+              ],
+              "by": "its eye on the latch post"
+            }
+          ],
+          "means": "the long hook: turnZ 0 dropped over the staple, 2.2 thrown back off it"
+        },
+        {
+          "name": "tag",
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnZ",
+              "range": [
+                0,
+                2.2
+              ],
+              "by": "the hook it is tied to",
+              "with": "hook",
+              "times": 1
+            }
+          ],
+          "means": "the tag tied to the hook: swings with it (the same turnZ)"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "tag"
+      ],
+      "from": "2026-12-27-goodfence"
+    },
+    {
+      "id": "mooring-bollard",
+      "name": "Mooring bollard with rope",
+      "depicts": "A cast-iron mooring bollard 45 cm high, a flared head on a waisted body, with two turns of rope round it",
+      "labels": [
+        "mooring",
+        "bollard",
+        "quay",
+        "harbour",
+        "dock",
+        "berth",
+        "rope",
+        "tie up",
+        "port"
+      ],
+      "category": "item",
+      "size": [
+        0.3,
+        0.3,
+        0.46
+      ],
+      "box": [
+        -0.15,
+        0,
+        -0.15,
+        0.15,
+        0.46,
+        0.15
+      ],
+      "foot": [
+        -0.15,
+        -0.15,
+        0.15,
+        0.15
+      ],
+      "stands": "floor",
+      "front": "any",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [],
+      "carried": [],
+      "hot": [],
+      "from": "2026-12-27-goodfence"
+    },
+    {
+      "id": "strawberry-glasshouse",
+      "name": "Strawberry glasshouse",
+      "depicts": "A grower’s glasshouse 1.6 m long, 70 cm deep and 1.6 m to the ridge with its front glass off: a low brick wall, glazing bars, a gabled roof, and a staging with three potted strawberries, a mother plant, a daughter joined to her by a runner and a second daughter whose runner is snipped",
+      "labels": [
+        "glasshouse",
+        "greenhouse",
+        "strawberry",
+        "runner",
+        "propagation",
+        "source",
+        "provenance",
+        "lineage",
+        "derived from",
+        "memory",
+        "nursery",
+        "plants"
+      ],
+      "category": "machine",
+      "size": [
+        1.63,
+        0.73,
+        1.625
+      ],
+      "box": [
+        -0.815,
+        0,
+        -0.365,
+        0.815,
+        1.625,
+        0.365
+      ],
+      "foot": [
+        -0.815,
+        -0.365,
+        0.815,
+        0.365
+      ],
+      "stands": "floor",
+      "front": "z",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "mother",
+          "does": [
+            {
+              "action": "lift",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.24
+              ],
+              "by": "the staging it stands on, by the grower’s hands"
+            }
+          ],
+          "means": "the mother pot: moveY 0 on the staging, up to 0.24 lifted out"
+        },
+        {
+          "name": "daughter",
+          "does": [
+            {
+              "action": "lift",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.24
+              ],
+              "by": "the staging it stands on, by the grower’s hands",
+              "with": "mother",
+              "times": 1
+            }
+          ],
+          "means": "the daughter joined by the runner: comes up with her mother"
+        },
+        {
+          "name": "runner",
+          "does": [
+            {
+              "action": "trace",
+              "channel": "reveal",
+              "range": [
+                0,
+                1
+              ],
+              "by": "the runner from the mother’s crown to the daughter’s pot"
+            },
+            {
+              "action": "lift",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.24
+              ],
+              "by": "the staging it stands on, by the grower’s hands",
+              "with": "mother",
+              "times": 1
+            }
+          ],
+          "means": "the runner from mother to daughter: traced along, and lifted with them"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "runner"
+      ],
+      "from": "2026-12-29-cascading-forgetting"
+    },
+    {
+      "id": "hand-scroll",
+      "name": "Hand scroll with a fisherman, and its brush",
+      "depicts": "A Chinese ink landscape on a hand scroll, 30 cm tall, lying on a table and unrolled an arm’s width (86 cm) between its two rolls: ridges, a round sun, strokes of water, and a fisherman a few strokes tall sitting in his boat. In front of it an ink stone, and a brush on its rest that is lifted to paint",
+      "labels": [
+        "scroll",
+        "hand scroll",
+        "painting",
+        "ink painting",
+        "landscape",
+        "shan shui",
+        "brush",
+        "ink",
+        "fisherman",
+        "endless",
+        "never seen whole",
+        "a stretch at a time"
+      ],
+      "category": "item",
+      "size": [
+        1,
+        0.44,
+        0.08
+      ],
+      "box": [
+        -0.5,
+        0,
+        -0.22,
+        0.5,
+        0.08,
+        0.22
+      ],
+      "foot": [
+        -0.5,
+        -0.22,
+        0.5,
+        0.22
+      ],
+      "stands": "top",
+      "front": "any",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "fisherman",
+          "does": [
+            {
+              "action": "scribble",
+              "channel": "reveal",
+              "range": [
+                0,
+                1
+              ],
+              "by": "the paper he is painted on"
+            }
+          ],
+          "means": "the fisherman in his boat, painted stroke by stroke as he is revealed"
+        },
+        {
+          "name": "brush",
+          "does": [
+            {
+              "action": "lift",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.25
+              ],
+              "by": "the rest it lies on"
+            }
+          ],
+          "means": "the brush: moveY 0 on its rest, up to 0.25 lifted in the hand to paint"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "fisherman"
+      ],
+      "from": "2026-12-27-a-painting-that-never-ends"
+    },
+    {
+      "id": "dice-tray",
+      "name": "Dice tray with its cup and two dice",
+      "depicts": "A wooden dice tray, 56 by 40 cm with a low wall, the leather cup the dice are shaken in, and two large 9 cm wooden dice of the kind thrown on a lawn. One lies as it fell, showing a one; the other is thrown up, turns once in the air and lands. One roll says nothing about the next",
+      "labels": [
+        "dice",
+        "die",
+        "dice tray",
+        "roll of the dice",
+        "random",
+        "randomness",
+        "chance",
+        "lottery",
+        "random number",
+        "seed",
+        "independent draw",
+        "luck"
+      ],
+      "category": "item",
+      "size": [
+        0.56,
+        0.4,
+        0.162
+      ],
+      "box": [
+        -0.28,
+        0,
+        -0.2,
+        0.28,
+        0.162,
+        0.2
+      ],
+      "foot": [
+        -0.28,
+        -0.2,
+        0.28,
+        0.2
+      ],
+      "stands": "top",
+      "front": "any",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "die",
+          "does": [
+            {
+              "action": "lift",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.35
+              ],
+              "by": "the tray it is thrown into"
+            },
+            {
+              "action": "spin",
+              "channel": "turnY",
+              "period": 6.283,
+              "by": "its own upright axis in the air"
+            }
+          ],
+          "means": "the thrown die: moveY 0 lying in the tray, up to 0.35 in the air; turnY a whole turn as it flies"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "die"
+      ],
+      "from": "2026-12-27-drawing-with-dice-and-noise"
+    },
+    {
+      "id": "packed-suitcase",
+      "name": "Packed suitcase on a luggage stand",
+      "depicts": "A hard-shell suitcase 74 by 52 cm lying open on a folding luggage stand, folded clothes heaped above its rim, a sleeve hanging over the front and its lid standing up on the back hinge. The lid swings down onto the heap and cannot shut flat",
+      "labels": [
+        "suitcase",
+        "luggage",
+        "packing",
+        "squeeze",
+        "overfull",
+        "compaction",
+        "compression",
+        "summary",
+        "trim",
+        "hold luggage",
+        "left behind",
+        "travel"
+      ],
+      "category": "storage",
+      "size": [
+        0.74,
+        0.595,
+        1.09
+      ],
+      "box": [
+        -0.37,
+        0,
+        -0.32,
+        0.37,
+        1.09,
+        0.275
+      ],
+      "foot": [
+        -0.37,
+        -0.26,
+        0.37,
+        0.26
+      ],
+      "stands": "floor",
+      "front": "z",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "lid",
+          "does": [
+            {
+              "action": "open",
+              "channel": "turnX",
+              "range": [
+                0,
+                1
+              ],
+              "by": "the hinge along the back of its base"
+            }
+          ],
+          "means": "the lid: turnX 0 stands open, 1 rests on the heap"
+        }
+      ],
+      "carried": [],
+      "hot": [],
+      "from": "2026-12-31-pinback"
+    },
+    {
+      "id": "cabin-bag",
+      "name": "Cabin bag with its front off and a travel wallet",
+      "depicts": "A two-wheeled cabin bag 40 cm wide and 56 cm high with its handle drawn up and its front panel taken off, a travel wallet with the passport standing in an inside sleeve. The wallet is set down into the sleeve",
+      "labels": [
+        "cabin bag",
+        "carry-on",
+        "hand luggage",
+        "passport",
+        "travel wallet",
+        "keep with you",
+        "pinned",
+        "restore",
+        "must not lose",
+        "flight",
+        "packing",
+        "bag"
+      ],
+      "category": "storage",
+      "size": [
+        0.4,
+        0.22,
+        0.98
+      ],
+      "box": [
+        -0.2,
+        0,
+        -0.11,
+        0.2,
+        0.98,
+        0.11
+      ],
+      "foot": [
+        -0.2,
+        -0.11,
+        0.2,
+        0.11
+      ],
+      "stands": "floor",
+      "front": "z",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "wallet",
+          "does": [
+            {
+              "action": "stack",
+              "channel": "moveY",
+              "range": [
+                -0.2,
+                0
+              ],
+              "by": "the foot of the sleeve it is set into"
+            }
+          ],
+          "means": "the travel wallet: moveY 0 half out, -0.2 seated in its sleeve"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "wallet"
+      ],
+      "from": "2026-12-31-pinback"
+    },
+    {
+      "id": "cue-gong",
+      "name": "Studio gong with a clockwork beater",
+      "depicts": "A studio tam-tam 96 cm across with a raised centre, hung by two cords in a 1.6 m floor frame on two wide feet, with a felt beater on a 62 cm arm that the clock above the frame lets fall, and a note card tied along the arm. The beater swings into the gong’s face and the gong sways on its cords",
+      "labels": [
+        "gong",
+        "tam-tam",
+        "strike",
+        "wake",
+        "wake-up call",
+        "alarm",
+        "clock",
+        "cue",
+        "signal",
+        "studio",
+        "percussion",
+        "beater"
+      ],
+      "category": "machine",
+      "size": [
+        1.48,
+        1.178,
+        1.87
+      ],
+      "box": [
+        -0.74,
+        0,
+        -0.46,
+        0.74,
+        1.87,
+        0.718
+      ],
+      "foot": [
+        -0.74,
+        -0.46,
+        0.74,
+        0.46
+      ],
+      "stands": "floor",
+      "front": "z",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "gong",
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnX",
+              "range": [
+                -0.2,
+                0.2
+              ],
+              "by": "its two cords from the top beam"
+            }
+          ],
+          "means": "the gong on its cords: turnX 0 hangs still, positive sways away from the beater"
+        },
+        {
+          "name": "beater",
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnX",
+              "range": [
+                0,
+                0.85
+              ],
+              "by": "its pivot on the bracket off the post"
+            }
+          ],
+          "means": "the beater: turnX 0 is drawn back, 0.85 has fallen onto the gong’s face"
+        },
+        {
+          "name": "note",
+          "does": [
+            {
+              "action": "swing",
+              "channel": "turnX",
+              "range": [
+                0,
+                0.85
+              ],
+              "by": "the arm it is tied along",
+              "with": "beater",
+              "times": 1
+            }
+          ],
+          "means": "the note card tied along the beater’s arm: swings with it (the same turnX)"
+        },
+        {
+          "name": "hand",
+          "does": [
+            {
+              "action": "spin",
+              "channel": "turnZ",
+              "period": 6.283,
+              "by": "the clock’s centre arbor"
+            }
+          ],
+          "means": "the clock’s hand: one turn a period"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "note"
+      ],
+      "from": "2026-12-30-croncierge"
+    },
+    {
+      "id": "terraced-row",
+      "name": "Model terrace with a passage through the middle house",
+      "depicts": "A model row of three terraced houses 1.76 m long on a plinth: two end houses with pitched roofs, chimneys, doors and windows, the middle one roofless with its front cut down to a sill, a hatch marked in the shared wall, a ledge on each side, and a covered passage with an upright tag on it. The passage is set down onto the ledges and joins the two end houses",
+      "labels": [
+        "terraced house",
+        "terrace",
+        "row of houses",
+        "shared wall",
+        "neighbour",
+        "pass through",
+        "feedthrough",
+        "hatch",
+        "abutment",
+        "blocks edge to edge",
+        "through the middle",
+        "model house"
+      ],
+      "category": "flow",
+      "size": [
+        1.76,
+        0.48,
+        0.96
+      ],
+      "box": [
+        -0.88,
+        0,
+        -0.24,
+        0.88,
+        0.96,
+        0.24
+      ],
+      "foot": [
+        -0.88,
+        -0.24,
+        0.88,
+        0.24
+      ],
+      "stands": "floor",
+      "front": "z",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "passage",
+          "does": [
+            {
+              "action": "stack",
+              "channel": "moveY",
+              "range": [
+                -0.42,
+                0
+              ],
+              "by": "the two ledges it is set onto"
+            }
+          ],
+          "means": "the covered passage: moveY 0 held above the middle house, -0.42 seated on the two ledges"
+        },
+        {
+          "name": "tag",
+          "does": [
+            {
+              "action": "stack",
+              "channel": "moveY",
+              "range": [
+                -0.42,
+                0
+              ],
+              "by": "the passage it stands on",
+              "with": "passage",
+              "times": 1
+            }
+          ],
+          "means": "the tag standing on the passage: moves with it (the same moveY)"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "tag"
+      ],
+      "from": "2027-01-01-abut"
     }
   ]
 }
