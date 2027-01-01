@@ -26,7 +26,7 @@ if (!LIB || !existsSync(join(LIB, 'parts'))) {
 const TABLE = JSON.parse(readFileSync(join(ROOT, 'parts/ldraw-parts.json'), 'utf8')).parts;
 const LDU = 1 / 20; // one stud is 20 LDraw units; a plate is 8
 const PLATE = 0.4;
-const UNDER = ['inv45']; // shapes told apart by their underside
+const UNDER = ['inv45', 'inv33']; // shapes told apart by their underside
 const BEYOND = ['bracket', 'hinge', 'wedge', 'bar']; // shapes with something past their cells, or short of them
 const TOL = 0.05; // studs: the mean height difference our piece may show against the real part
 
