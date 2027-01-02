@@ -5901,6 +5901,90 @@
       "from": "2026-12-21-how-i-draw-figures"
     },
     {
+      "id": "water-cross-connection",
+      "name": "Waste drum piped to the drinking tank",
+      "depicts": "A drinking-water tank 50 cm across and 90 cm high with a tap and a glass under it, a hooped waste drum 60 cm high beside it, and a removable U-shaped pipe seated on a flange on each, which joins the two and has a warning tag hanging from its middle; the pipe lifts straight off",
+      "labels": [
+        "pipe",
+        "plumbing",
+        "water tank",
+        "drinking water",
+        "waste",
+        "cross connection",
+        "forbidden link",
+        "wrong join",
+        "dependency",
+        "contamination",
+        "tap",
+        "drum"
+      ],
+      "category": "machine",
+      "size": [
+        0.6,
+        1.24,
+        1.135
+      ],
+      "box": [
+        -0.3,
+        0,
+        -0.62,
+        0.3,
+        1.135,
+        0.62
+      ],
+      "foot": [
+        -0.3,
+        -0.62,
+        0.3,
+        0.62
+      ],
+      "stands": "floor",
+      "front": "x",
+      "params": {},
+      "anchors": {},
+      "tops": {},
+      "bays": {},
+      "movers": [
+        {
+          "name": "link",
+          "does": [
+            {
+              "action": "lift",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.34
+              ],
+              "by": "the two flanges it sits on"
+            }
+          ],
+          "means": "the joining pipe: moveY 0 seated on both flanges, 0.34 lifted clear of them"
+        },
+        {
+          "name": "tag",
+          "does": [
+            {
+              "action": "lift",
+              "channel": "moveY",
+              "range": [
+                0,
+                0.34
+              ],
+              "by": "the pipe it hangs from",
+              "with": "link",
+              "times": 1
+            }
+          ],
+          "means": "the warning tag on its string, riding the pipe"
+        }
+      ],
+      "carried": [],
+      "hot": [
+        "tag"
+      ],
+      "from": "2027-01-02-dependency-cruiser"
+    },
+    {
       "id": "upright-piano",
       "name": "Upright piano",
       "depicts": "An upright piano, 1.48 m wide, 60 cm deep and 1.2 m high: the case with its top lid, the music desk and fallboard over a keyboard of 52 white and 36 black keys, and two cheeks either side of the keys. A key gives the same note every time it is pressed, which is what lets a player improvise on it; three keys are held down as a chord",
